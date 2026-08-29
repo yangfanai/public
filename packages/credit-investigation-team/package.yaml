@@ -1,0 +1,31 @@
+id: credit-investigation-team
+version: 1.0.0
+name: 授信调查与报告辅助团队
+type: multi-agent-team
+language: zh-CN
+entrypoint: SKILL.md
+status: ready
+independent: true
+inputs:
+  - 授信需求与调查范围
+  - 企业和财务材料
+  - 用户提供的报告模板
+outputs:
+  - 授信调查报告草稿
+  - 材料与证据索引
+  - 企业、财务和风险分析底稿
+  - 独立复核报告
+required_runtime_capabilities:
+  - text_reading
+  - structured_reasoning
+optional_runtime_capabilities:
+  - document_reading
+  - spreadsheet_reading
+  - web_research
+  - document_generation
+forbidden_default_actions:
+  - submit_credit_system
+  - approve_credit
+  - change_rating
+  - decide_limit_or_pricing
+  - external_send

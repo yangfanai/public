@@ -1,0 +1,6 @@
+interface:
+  display_name: "授信调查与报告辅助团队"
+  short_description: "以证据索引为核心完成企业、财务、风险分析和授信报告草稿"
+  default_prompt: "请根据我提供的授信需求、企业材料和报告模板，建立证据索引并完成授信调查报告辅助工作。"
+policy:
+  allow_implicit_invocation: true

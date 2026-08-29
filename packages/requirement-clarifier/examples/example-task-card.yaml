@@ -1,0 +1,41 @@
+task_id: customer-visit-plan-example
+status: conditional
+objective: 形成供销售负责人审阅的下周客户拜访计划，优先推进续约并挽回三个流失风险客户。
+deliverables:
+  - name: 客户拜访计划
+    format: markdown
+available_materials:
+  - name: 用户文字说明
+    source: user-provided
+    availability: available
+  - name: 本周会议纪要
+    source: user-provided
+    availability: unavailable
+requirements:
+  - 聚焦老客户续约和三个流失风险客户。
+  - 面向销售负责人审阅。
+prohibitions:
+  - 不编造客户信息或会议纪要内容。
+acceptance_criteria:
+  - 每个重点客户有拜访动作、预期结果和跟进节点。
+unknowns:
+  - 客户名称、负责人和会议纪要具体内容。
+blocking_questions: []
+assumptions:
+  - statement: 暂定按下周五个工作日排期。
+    reversible: true
+    impact_if_wrong: 需要重排时间表。
+    validation_method: 由销售负责人确认拜访节奏。
+risk:
+  level: low
+  required_confirmations: []
+suggested_steps:
+  - 建立客户优先级和拜访计划框架。
+  - 读取或补充会议纪要后填充客户事实和风险原因。
+  - 由销售负责人确认人员与时间安排。
+provenance:
+  facts_from_user:
+    - 目标是下周客户拜访计划。
+    - 重点是续约和三个流失风险客户。
+  inferred_items:
+    - 采用可编辑的 markdown 作为初稿格式。

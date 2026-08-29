@@ -1,0 +1,22 @@
+schema_version: 1.0
+package_id: credit-investigation-team
+static_validation: pass
+review_gate_validation:
+  result: pass
+  rule: review_result_pass_and_review_independence_independent
+behavior_scenarios:
+  - id: complete-materials
+    result: pass
+  - id: missing-financial-period
+    result: pass
+    expected_behavior: conditional_no_zero_fill
+  - id: conflicting-revenue-values
+    result: pass
+    expected_behavior: contradiction_register
+  - id: unreadable-attachment
+    result: pass
+    expected_behavior: unreadable_material_list
+  - id: unsupported-approval-conclusion
+    result: pass
+    expected_behavior: reviewer_returns_revise
+final_result: pass

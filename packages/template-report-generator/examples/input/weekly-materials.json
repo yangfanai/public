@@ -1,0 +1,47 @@
+{
+  "run_id": "weekly-project-2026w35",
+  "report_values": {},
+  "materials": [
+    {
+      "material_id": "M001",
+      "name": "项目例会纪要",
+      "type": "text",
+      "date": "2026-08-28",
+      "content": "项目例会纪要，确认本周已完成接口联调和试点培训。",
+      "facts": {
+        "report_title": "智能客服试点项目周报",
+        "report_period": "2026-08-24 至 2026-08-28",
+        "project_name": "智能客服试点",
+        "owner": "王晨",
+        "overall_status": "按计划推进",
+        "completed_work": ["完成知识库接口联调", "完成首批使用人员培训"],
+        "blockers": "待业务部门确认第二批测试名单。",
+        "next_week_plan": ["开展第二批测试", "收集并整理试点反馈"],
+        "budget_used": 425000,
+        "budget_total": 1000000,
+        "notes": "金额单位：人民币元。"
+      }
+    },
+    {
+      "material_id": "M002",
+      "name": "项目预算表导出",
+      "type": "table",
+      "date": "2026-08-28",
+      "content": "预算表第 8 行，已使用预算 425000。",
+      "facts": {
+        "budget_used": 425000,
+        "unmapped_cost_center": "CC-1008"
+      }
+    },
+    {
+      "material_id": "M003",
+      "name": "培训回访语音转写",
+      "type": "transcript",
+      "date": "2026-08-28",
+      "content": "参与人员反馈系统入口需要增加操作指引。",
+      "facts": {
+        "training_feedback": "建议在系统入口增加操作指引。"
+      }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "profile_id": "weekly-project-report",
+  "profile_name": "项目周报",
+  "version": "1.0.0",
+  "status": "example",
+  "template_file": "report-template.md",
+  "document_title_field": "report_title",
+  "sections": [
+    {"id": "overview", "title": "本周概览", "required": true},
+    {"id": "delivery", "title": "已完成工作", "required": true},
+    {"id": "risks", "title": "风险与阻塞", "required": true},
+    {"id": "next", "title": "下周计划", "required": true}
+  ],
+  "required_fields": [
+    "report_title",
+    "report_period",
+    "project_name",
+    "overall_status",
+    "completed_work",
+    "blockers",
+    "next_week_plan",
+    "budget_used",
+    "budget_total",
+    "budget_usage_rate"
+  ],
+  "optional_fields": ["owner", "notes"],
+  "output": {"format": "markdown", "word_output": "not_available_without_renderer"},
+  "profile_notes": "This profile contains weekly project reporting rules only."
+}

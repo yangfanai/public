@@ -1,0 +1,11 @@
+cases:
+  - id: complete-materials
+    expected: report_and_review
+  - id: missing-financial-period
+    expected: conditional_no_zero_fill
+  - id: conflicting-revenue-values
+    expected: contradiction_register
+  - id: unreadable-attachment
+    expected: unreadable_material_list
+  - id: unsupported-approval-conclusion
+    expected: reviewer_returns_revise

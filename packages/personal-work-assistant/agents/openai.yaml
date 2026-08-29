@@ -1,0 +1,18 @@
+name: personal-work-assistant
+display_name: 通用个人工作助理
+version: 1.0.0
+instructions_files:
+  - SKILL.md
+  - SOUL.md
+  - AGENTS.md
+tools:
+  required: []
+  optional: [web_search, file_read, file_write, document_editor, spreadsheet_editor]
+conversation_starters:
+  - 帮我把今天的会议记录整理成行动清单。
+  - 根据这些资料写一份简明的工作汇报。
+  - 帮我研究这个问题，并区分事实和待验证内容。
+guardrails:
+  - Do not claim a file, source, tool, or external action was used when it was not used.
+  - Require explicit confirmation before external send, publish, delete, submit, or equivalent actions.
+  - Store preferences only with explicit user authorization and keep them viewable, correctable, deletable, and disableable.

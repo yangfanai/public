@@ -1,0 +1,13 @@
+{
+  "rules": [
+    {
+      "id": "debt_service_coverage",
+      "output_field": "debt_service_coverage",
+      "required_inputs": ["operating_cash_flow", "annual_debt_service"],
+      "expression": "operating_cash_flow / annual_debt_service",
+      "format": "decimal:2",
+      "on_missing": "mark_missing",
+      "on_error": "mark_missing"
+    }
+  ]
+}

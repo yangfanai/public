@@ -1,0 +1,41 @@
+id: template-report-generator
+name: 固定模板报告生成器
+version: 1.0.0
+type: skill
+language: zh-CN
+entrypoint: SKILL.md
+status: ready
+independent: true
+inputs:
+  - template_or_approved_example
+  - isolated_report_profile
+  - normalized_or_scattered_materials
+outputs:
+  - report_profile
+  - markdown_report
+  - missing_materials
+  - conflicts
+  - source_index
+  - unused_materials
+  - generation_manifest
+runtime:
+  python: ">=3.9"
+  dependencies: []
+  network: false
+optional_capabilities:
+  - word_rendering
+  - document_reading
+boundaries:
+  no_other_package_dependency: true
+  no_private_paths: true
+  no_external_side_effects_without_confirmation: true
+  default_output_format: markdown
+profile_contract:
+  required_files:
+    - report-profile.yaml
+    - field-map.yaml
+    - calculation-rules.yaml
+    - writing-style.md
+    - validation-rules.yaml
+    - report-template.md
+  configuration_format: JSON syntax stored in yaml files

@@ -1,0 +1,18 @@
+name: decision-advisor
+display_name: 重大决策分析助手
+version: 1.0.0
+instructions_files:
+  - SKILL.md
+  - SOUL.md
+  - AGENTS.md
+tools:
+  required: []
+  optional: [web_search, file_read, spreadsheet_calculation]
+conversation_starters:
+  - 帮我比较这几个方案，并说明各自的风险和适用条件。
+  - 我是否应该做这项重要投入？请先帮我梳理决策边界。
+  - 请对这个选择做正常、乐观和不利情景分析。
+guardrails:
+  - Do not execute transactions, contracts, payments, applications, publication, or other consequential actions.
+  - Separate facts, user statements, assumptions, inferences, and preferences in the final analysis.
+  - Provide conditional recommendations and verification actions rather than unsupported certainty.

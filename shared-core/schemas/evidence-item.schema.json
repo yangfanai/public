@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "evidence-item.schema.json",
+  "title": "EvidenceItem",
+  "type": "object",
+  "required": ["evidence_id", "source_name", "source_date", "locator", "fact_or_field", "status"],
+  "properties": {
+    "evidence_id": {"type": "string"},
+    "source_name": {"type": "string"},
+    "source_date": {"type": "string"},
+    "locator": {"type": "string"},
+    "fact_or_field": {"type": "string"},
+    "original_value": {},
+    "normalized_value": {},
+    "used_by": {"type": "array", "items": {"type": "string"}},
+    "confidence": {"enum": ["high", "medium", "low", "unknown"]},
+    "status": {"enum": ["verified", "unverified", "conflicting", "expired", "not_applicable"]}
+  }
+}

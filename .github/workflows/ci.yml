@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Validate independent packages
+        run: python3 scripts/validate_packages.py
+
+      - name: Build release archives
+        run: python3 scripts/build_packages.py
+
+      - name: Run suite contract tests
+        run: python3 -m unittest discover -s tests -p 'test_*.py'
+
+      - name: Verify release checksums
+        working-directory: dist
+        run: sha256sum --check SHA256SUMS.txt
+

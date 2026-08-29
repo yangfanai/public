@@ -1,0 +1,20 @@
+run_id: ""
+package_version: 1.0.0
+task_status: conditional
+report_version: ""
+review_result: conditional
+review_independence: not_run
+artifacts:
+  task_card: ""
+  material_register: ""
+  evidence_index: ""
+  company_investigation: ""
+  financial_analysis: ""
+  risk_analysis: ""
+  contradiction_register: ""
+  report: ""
+  independent_review: ""
+open_items: []
+human_confirmation:
+  required: true
+  status: pending

@@ -1,0 +1,62 @@
+review_id: credit-review-example
+mode: review-only
+conclusion: revise
+review_scope:
+  deliverable_name: 授信调查报告
+  deliverable_version: draft-1
+  original_requirement_summary: 分析经营、现金流、偿债来源和主要风险，并为关键数字提供来源。
+roles:
+  reviewer_role: independent_reviewer
+  author_role: report_author
+  repairer_role: null
+  re_reviewer_role: null
+  independence_status: independent
+coverage_matrix:
+  - requirement: 分析经营
+    location: 摘要
+    result: partial
+    evidence: 仅有营业收入增长描述。
+  - requirement: 分析现金流和偿债来源
+    location: 未见
+    result: missing
+    evidence: 未展示经营性现金流、负债或偿债来源。
+  - requirement: 关键数字有来源
+    location: 未见
+    result: missing
+    evidence: 未列财务报表页码或系统记录。
+findings:
+  - finding_id: F-001
+    severity: blocker
+    category: completeness
+    location: 经营与还款来源分析
+    description: 未分析经营性现金流、债务结构和偿债来源，不能支持额度建议。
+    evidence: 待验收成果摘要未包含上述内容。
+    suggested_fix: 补充现金流、负债、偿债来源和相关风险分析，并关联底稿或来源。
+    fix_owner: report_author
+    status: open
+  - finding_id: F-002
+    severity: major
+    category: accuracy
+    location: 财务数据
+    description: 营业收入及增速没有页码或系统来源，暂不能核验。
+    evidence: 报告未列来源；财务报表原件未提供。
+    suggested_fix: 关联经核验财务报表的名称、日期、页码和计算过程。
+    fix_owner: report_author
+    status: open
+missing_materials:
+  - material: 2025 年财务报表原件
+    impact: 收入增速和现金流无法核验。
+    status: missing
+  - material: 授信申请材料
+    impact: 授信用途和偿债安排无法核验。
+    status: missing
+verification:
+  tools_available: []
+  checks_not_run: [财务报表页码核验, 现金流计算复核]
+  unverified_claims: [2025 年营业收入 1.2 亿元, 同比增长 35%, 现金流良好]
+repair_cycle:
+  revised_deliverable_reference: null
+  finding_to_change_map: []
+  second_review_conclusion: null
+  second_review_independence_status: null
+next_action: 退回作者补充材料与分析后，安排独立复核。

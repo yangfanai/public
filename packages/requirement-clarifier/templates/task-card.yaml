@@ -1,0 +1,35 @@
+task_id: "<unique-id>"
+status: ready # ready | conditional | blocked
+objective: "<one-sentence outcome>"
+deliverables:
+  - name: "<deliverable>"
+    format: "<format>"
+available_materials:
+  - name: "<material>"
+    source: "user-provided | tool-read | unavailable"
+    availability: available # available | unavailable | partial
+requirements:
+  - "<priority requirement>"
+prohibitions:
+  - "<prohibited action or content>"
+acceptance_criteria:
+  - "<testable condition>"
+unknowns:
+  - "<non-blocking missing information>"
+blocking_questions:
+  - question: "<0 to 3 only>"
+    decision_impact: "<what changes if unanswered>"
+assumptions:
+  - statement: "<temporary assumption>"
+    reversible: true
+    impact_if_wrong: "<consequence>"
+    validation_method: "<how to confirm>"
+risk:
+  level: low # low | medium | high
+  required_confirmations: []
+suggested_steps:
+  - "<step>"
+provenance:
+  facts_from_user: []
+  inferred_items: []
+  generated_at: "<ISO-8601 timestamp if available>"

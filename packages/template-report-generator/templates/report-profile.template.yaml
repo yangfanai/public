@@ -1,0 +1,13 @@
+{
+  "profile_id": "replace-with-kebab-case-id",
+  "profile_name": "待确认报告名称",
+  "version": "0.1.0",
+  "status": "needs_confirmation",
+  "template_file": "report-template.md",
+  "document_title_field": "report_title",
+  "sections": [],
+  "required_fields": [],
+  "optional_fields": [],
+  "output": {"format": "markdown", "word_output": "not_available_without_renderer"},
+  "profile_notes": "Created from a supplied template or example. Confirm inferred fields and rules before production use."
+}

@@ -1,0 +1,26 @@
+suite_name: public-agent-suite
+version: 1.0.0
+language: zh-CN
+packages:
+  - id: requirement-clarifier
+    type: skill
+    path: packages/requirement-clarifier
+  - id: deliverable-reviewer
+    type: skill
+    path: packages/deliverable-reviewer
+  - id: personal-work-assistant
+    type: agent
+    path: packages/personal-work-assistant
+  - id: decision-advisor
+    type: agent
+    path: packages/decision-advisor
+  - id: template-report-generator
+    type: skill
+    path: packages/template-report-generator
+  - id: credit-investigation-team
+    type: multi-agent-team
+    path: packages/credit-investigation-team
+release:
+  output_directory: dist
+  independent_archives: true
+  hard_cross_package_dependencies: forbidden

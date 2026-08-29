@@ -1,0 +1,36 @@
+schema_version: 1.0
+workflow_id: credit-investigation-report
+stages:
+  - id: task-compilation
+    owner: credit-task-lead
+    output: task-card.md
+  - id: material-registration
+    owner: material-curator
+    depends_on: [task-compilation]
+    outputs: [material-register.csv, evidence-index.csv]
+  - id: parallel-investigation
+    owners: [company-investigator, financial-analyst, credit-risk-analyst]
+    depends_on: [material-registration]
+    outputs: [company-investigation.md, financial-analysis.md, risk-analysis.md]
+  - id: cross-check
+    owner: credit-task-lead
+    depends_on: [parallel-investigation]
+    output: contradiction-register.md
+  - id: report-drafting
+    owner: credit-report-writer
+    depends_on: [cross-check]
+    output: credit-investigation-report.md
+  - id: independent-review
+    owner: independent-credit-reviewer
+    depends_on: [report-drafting]
+    output: independent-review.md
+  - id: human-confirmation-package
+    owner: credit-task-lead
+    depends_on: [independent-review]
+    output: completion-manifest.yaml
+failure_routes:
+  missing_external_evidence: conditional
+  internal_fixable_error: revise_once
+  unrecoverable_or_unauthorized: blocked
+  reviewer_pass_and_independent: human_confirmation
+  reviewer_pass_but_degraded: conditional

@@ -1,0 +1,45 @@
+# Public Agent Suite
+
+[![CI](https://github.com/kay2332git/public-agent-suite/actions/workflows/ci.yml/badge.svg)](https://github.com/kay2332git/public-agent-suite/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/kay2332git/public-agent-suite)](https://github.com/kay2332git/public-agent-suite/releases/latest)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+面向公开分享的六个独立智能体产品。每个产品都可以单独安装、单独运行并完成其承诺的工作；组合安装只提供可选增强，不形成硬依赖。
+
+最新可安装 ZIP 请从[GitHub Releases](https://github.com/kay2332git/public-agent-suite/releases/latest)下载。仓库中的`packages/`保存可审查源码，发布附件由固定构建脚本从源码生成。
+
+## Products
+
+| Package | 中文名称 | 形态 | 独立交付物 |
+|---|---|---|---|
+| `requirement-clarifier` | 需求澄清与任务编译器 | Skill | 任务卡、待补信息、可逆假设 |
+| `deliverable-reviewer` | 成果验收与质量复核器 | Skill | 验收报告、问题清单、复核结论 |
+| `personal-work-assistant` | 通用个人工作助理 | Agent | 日常工作成果、任务状态和确认清单 |
+| `decision-advisor` | 重大决策分析助手 | Agent | 情景化决策备忘录和验证动作 |
+| `template-report-generator` | 固定模板报告生成器 | Skill | 报告配置、正式报告和异常清单 |
+| `credit-investigation-team` | 授信调查与报告辅助团队 | Multi-agent team | 授信调查报告及完整证据底稿 |
+
+## Distribution Rule
+
+- `packages/<name>/` 是产品源目录。
+- `shared-core/` 只用于开发维护，发布包不得引用该目录。
+- `scripts/build_packages.py` 将每个产品复制到隔离目录、检查跨包引用并生成独立 ZIP。
+- `dist/` 中每个 ZIP 都应在空目录内通过自己的测试。
+
+## Quick Validation
+
+```bash
+python3 scripts/validate_packages.py
+python3 scripts/build_packages.py
+python3 -m unittest discover -s tests -p 'test_*.py'
+```
+
+## Runtime Support
+
+核心说明保持运行时中立。每个产品分别提供 Codex、OpenClaw 和 WorkBuddy 映射说明；适配文件不能改变核心职责、证据要求和质量门。
+
+## Release Artifacts
+
+`dist/`包含六个可单独分发的 ZIP、`SHA256SUMS.txt`和`release-manifest.json`。每个 ZIP 解压后只有一个产品根目录，已内嵌自身所需的 Schema、模板、示例、测试和运行时适配说明。
+
+测试范围和限制见`VALIDATION.md`。提示词型产品的场景文件属于契约测试，不等同于真实模型前向执行；固定报告引擎和授信证据校验器包含可重复运行的脚本级行为测试。

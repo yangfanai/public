@@ -1,0 +1,48 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Validate and build
+        run: |
+          python3 scripts/validate_packages.py
+          python3 scripts/build_packages.py
+          python3 -m unittest discover -s tests -p 'test_*.py'
+          cd dist
+          sha256sum --check SHA256SUMS.txt
+
+      - name: Build suite bundle
+        run: |
+          zip -qr "public-agent-suite-${GITHUB_REF_NAME}-bundle.zip" \
+            README.md SUITE_SPEC.md RELEASE_CHECKLIST.md VALIDATION.md \
+            package-index.yaml LICENSE dist
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" \
+            --title "Public Agent Suite ${GITHUB_REF_NAME}" \
+            --generate-notes \
+            dist/*.zip \
+            dist/SHA256SUMS.txt \
+            dist/release-manifest.json \
+            "public-agent-suite-${GITHUB_REF_NAME}-bundle.zip"
+

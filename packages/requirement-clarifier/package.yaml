@@ -1,0 +1,30 @@
+id: requirement-clarifier
+name: 需求澄清与任务编译器
+version: 1.0.0
+type: skill
+language: zh-CN
+release_status: public
+entrypoint: SKILL.md
+inputs:
+  - natural_language_request
+  - optional_materials
+outputs:
+  - human_task_card
+  - task-card.yaml
+  - blocking_questions
+  - reversible_assumptions
+capabilities:
+  - requirement_compilation
+  - risk_aware_questioning
+  - execution_scoping
+tool_requirements:
+  required: []
+  optional:
+    - file_reading
+    - web_research
+degradation:
+  no_tools: Produce a conditional task card from conversation content only and declare unavailable materials.
+independence:
+  external_package_dependencies: []
+  private_data_dependencies: []
+license: MIT

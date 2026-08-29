@@ -1,0 +1,9 @@
+{
+  "rules": [
+    {"id": "required-fields", "type": "required_fields", "severity": "blocker"},
+    {"id": "conflicts", "type": "no_unresolved_conflicts", "severity": "blocker"},
+    {"id": "provenance", "type": "source_index_for_required_fields", "severity": "blocker"},
+    {"id": "calculation", "type": "declared_calculations_complete", "severity": "major"}
+  ],
+  "ready_when": ["no_missing_required_fields", "no_conflicts", "calculations_complete"]
+}

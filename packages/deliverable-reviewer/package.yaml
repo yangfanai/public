@@ -1,0 +1,39 @@
+id: deliverable-reviewer
+name: 成果验收与质量复核器
+version: 1.0.0
+type: skill
+language: zh-CN
+release_status: public
+entrypoint: SKILL.md
+inputs:
+  - original_requirement
+  - deliverable
+  - optional_evidence_or_sources
+  - optional_review_mode
+outputs:
+  - human_review_report
+  - review-report.yaml
+  - optional_repair_request
+  - optional_revised_deliverable
+capabilities:
+  - requirement_coverage_review
+  - evidence_and_calculation_review
+  - usability_review
+  - risk_review
+  - staged_repair_review
+default_mode: review-and-return
+domain_defaults:
+  credit_investigation: review-only
+  post_loan_review: review-only
+tool_requirements:
+  required: []
+  optional:
+    - file_reading
+    - web_research
+    - calculation_engine
+degradation:
+  no_tools: Mark unverifiable facts, sources, and calculations as unverified; do not issue an unconditional pass.
+independence:
+  external_package_dependencies: []
+  private_data_dependencies: []
+license: MIT

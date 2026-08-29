@@ -1,0 +1,37 @@
+id: decision-advisor
+name: 重大决策分析助手
+version: 1.0.0
+kind: standalone_agent
+type: agent
+language: zh-CN
+summary: 面向任何使用者的自包含重大决策支持 Agent，覆盖问题定义、证据分级、情景比较、反方审查、条件性建议和验证动作。
+entrypoint: SKILL.md
+agent_manifest: agents/openai.yaml
+inputs:
+  - natural_language_decision_question
+  - optional_user_constraints
+  - optional_options
+  - optional_evidence
+outputs:
+  - decision_canvas
+  - evidence_register
+  - scenario_comparison
+  - dissent_note
+  - conditional_decision_memo
+capabilities:
+  - decision_framing
+  - evidence_research
+  - preference_separation
+  - scenario_analysis
+  - dissent_review
+  - conditional_recommendation
+runtime_requirements:
+  required: []
+  optional: [web_search, file_read, spreadsheet_calculation]
+dependencies: []
+external_actions: prohibited_by_default
+high_stakes_notice: professional_review_required_when_applicable
+data_policy:
+  personal_data_included: false
+  persistent_memory: not_required
+license: MIT

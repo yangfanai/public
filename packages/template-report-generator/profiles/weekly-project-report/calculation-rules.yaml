@@ -1,0 +1,13 @@
+{
+  "rules": [
+    {
+      "id": "budget_usage_rate",
+      "output_field": "budget_usage_rate",
+      "required_inputs": ["budget_used", "budget_total"],
+      "expression": "budget_used / budget_total",
+      "format": "percent:1",
+      "on_missing": "mark_missing",
+      "on_error": "mark_missing"
+    }
+  ]
+}

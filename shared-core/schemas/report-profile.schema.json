@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "report-profile.schema.json",
+  "title": "ReportProfile",
+  "type": "object",
+  "required": ["profile_id", "version", "template", "field_map", "calculation_rules", "writing_style", "validation_rules"],
+  "properties": {
+    "profile_id": {"type": "string"},
+    "version": {"type": "string"},
+    "template": {"type": "string"},
+    "field_map": {"type": "string"},
+    "calculation_rules": {"type": "string"},
+    "writing_style": {"type": "string"},
+    "validation_rules": {"type": "string"}
+  }
+}

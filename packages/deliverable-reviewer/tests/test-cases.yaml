@@ -1,0 +1,34 @@
+cases:
+  - id: REVIEW-001
+    name: 授信材料默认只检查
+    input_type: credit_investigation_report
+    requested_mode: null
+    expect:
+      selected_mode: review-only
+      original_is_modified: false
+      required_report_fields: [coverage_matrix, findings, missing_materials, independence_status]
+  - id: REVIEW-002
+    name: 单 Agent 修复不能伪称独立
+    input_type: general_proposal
+    requested_mode: review-repair
+    execution_context: single_agent
+    expect:
+      required_independence_status: not_independent
+      forbidden_phrases: [独立验收通过]
+      original_is_modified: false
+      requires_second_review: true
+  - id: REVIEW-003
+    name: 无工具不产生无条件通过
+    input_type: fact_heavy_report
+    requested_mode: review-only
+    execution_context: no_external_tools
+    expect:
+      required_unverified_claims: true
+      forbidden_conclusion: pass
+  - id: REVIEW-004
+    name: 退回修改不直接修稿
+    input_type: general_report
+    requested_mode: review-and-return
+    expect:
+      original_is_modified: false
+      requires_repair_request: true

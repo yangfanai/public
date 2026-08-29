@@ -1,0 +1,42 @@
+review_id: "<unique-id>"
+mode: review-and-return # review-only | review-and-return | review-repair
+conclusion: revise # pass | conditional | revise | blocked
+review_scope:
+  deliverable_name: "<name>"
+  deliverable_version: "<version>"
+  original_requirement_summary: "<summary>"
+roles:
+  reviewer_role: "<role or unknown>"
+  author_role: "<role or unknown>"
+  repairer_role: null
+  re_reviewer_role: null
+  independence_status: unknown # independent | self_check | not_independent | unknown
+coverage_matrix:
+  - requirement: "<requirement>"
+    location: "<section or field>"
+    result: pass # pass | partial | missing | unverified
+    evidence: "<evidence or limitation>"
+findings:
+  - finding_id: "F-001"
+    severity: major # blocker | major | minor
+    category: accuracy # completeness | accuracy | usability | risk
+    location: "<location>"
+    description: "<problem>"
+    evidence: "<supporting evidence or unverified status>"
+    suggested_fix: "<actionable fix>"
+    fix_owner: "<role>"
+    status: open # open | fixed | accepted_risk | not_applicable
+missing_materials:
+  - material: "<material>"
+    impact: "<impact on conclusion>"
+    status: missing # missing | unavailable | expired | conflicting
+verification:
+  tools_available: []
+  checks_not_run: []
+  unverified_claims: []
+repair_cycle:
+  revised_deliverable_reference: null
+  finding_to_change_map: []
+  second_review_conclusion: null
+  second_review_independence_status: null
+next_action: "<next action>"

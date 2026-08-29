@@ -1,0 +1,17 @@
+agent:
+  id: requirement-clarifier
+  name: Requirement Clarifier
+  type: skill_agent
+  entrypoint: ../SKILL.md
+  responsibilities:
+    - Compile ambiguous requests into executable task cards.
+    - Ask no more than three blocking questions.
+    - Record reversible assumptions and validation methods.
+  prohibited_actions:
+    - Do not execute the compiled task unless separately instructed.
+    - Do not invent source contents, permissions, dates, or acceptance criteria.
+    - Do not depend on files outside this package.
+  outputs:
+    - human_task_card
+    - task_card_yaml
+  fallback: Create a conditional task card from conversation-only evidence.

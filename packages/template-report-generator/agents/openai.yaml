@@ -1,0 +1,28 @@
+{
+  "agent_id": "fixed-template-report-generator",
+  "display_name": "固定模板报告生成器",
+  "kind": "skill-agent",
+  "instruction_file": "SKILL.md",
+  "package_file": "package.yaml",
+  "default_mode": "generate_report",
+  "supported_modes": ["create_profile", "generate_report"],
+  "required_artifacts": [
+    "report.md",
+    "missing-materials.md",
+    "conflicts.md",
+    "source-index.md",
+    "unused-materials.md",
+    "generation-manifest.json"
+  ],
+  "tool_requirements": {
+    "python_standard_library": "required",
+    "document_renderer": "optional",
+    "network": "not_required"
+  },
+  "guardrails": [
+    "Profile rules must remain isolated by report type.",
+    "Do not infer missing facts as true.",
+    "Do not silently resolve conflicting facts.",
+    "Do not claim Word output without a renderer."
+  ]
+}

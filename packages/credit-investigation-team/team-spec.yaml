@@ -1,0 +1,35 @@
+schema_version: 1.0
+team_id: credit-investigation-team
+status: ready
+entry_agent: credit-task-lead
+final_integrator: credit-task-lead
+final_reviewer: independent-credit-reviewer
+agents:
+  - id: credit-task-lead
+    role: 授信调查任务负责人
+    owns: [task-card.md, completion-manifest.yaml]
+  - id: material-curator
+    role: 材料管理员
+    owns: [material-register.csv, evidence-index.csv]
+  - id: company-investigator
+    role: 企业调查员
+    owns: [company-investigation.md]
+  - id: financial-analyst
+    role: 财务分析员
+    owns: [financial-analysis.md]
+  - id: credit-risk-analyst
+    role: 授信风险分析员
+    owns: [risk-analysis.md]
+  - id: credit-report-writer
+    role: 授信报告撰写员
+    owns: [credit-investigation-report.md]
+  - id: independent-credit-reviewer
+    role: 独立复核员
+    owns: [independent-review.md]
+shared_artifacts:
+  - contradiction-register.md
+  - completion-manifest.yaml
+quality_gate:
+  executable_result: pass
+  reviewer_mode: review-only
+  human_confirmation_required: true

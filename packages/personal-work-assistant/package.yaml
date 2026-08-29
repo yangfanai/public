@@ -1,0 +1,39 @@
+id: personal-work-assistant
+name: 通用个人工作助理
+version: 1.0.0
+kind: standalone_agent
+type: agent
+language: zh-CN
+summary: 面向任何使用者的自包含日常工作 Agent，内置任务澄清、规划、资料处理、研究、写作和自检。
+entrypoint: SKILL.md
+agent_manifest: agents/openai.yaml
+inputs:
+  - natural_language_task
+  - optional_user_materials
+outputs:
+  - task_card
+  - work_plan
+  - requested_deliverable
+  - limitations_and_review
+capabilities:
+  - task_clarification
+  - planning
+  - material_processing
+  - research
+  - writing
+  - self_review
+  - user_authorized_preferences
+runtime_requirements:
+  required: []
+  optional:
+    - web_search
+    - file_read_write
+    - document_tools
+    - spreadsheet_tools
+data_policy:
+  personal_data_included: false
+  persistent_preferences: opt_in_only
+  preference_controls: [view, correct, delete, disable]
+external_actions: explicit_confirmation_required
+dependencies: []
+license: MIT

@@ -1,0 +1,14 @@
+{
+  "run_id": "replace-with-run-id",
+  "report_values": {},
+  "materials": [
+    {
+      "material_id": "M001",
+      "name": "source document name",
+      "type": "text|table|transcript|data",
+      "date": "YYYY-MM-DD",
+      "content": "optional original excerpt",
+      "facts": {"field_id": "extracted value"}
+    }
+  ]
+}

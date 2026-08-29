@@ -1,0 +1,16 @@
+{
+  "fields": [
+    {"id": "report_title", "label": "报告标题", "required": true, "source_keys": ["report_title"], "default": "授信调查报告"},
+    {"id": "investigation_date", "label": "调查日期", "required": true, "source_keys": ["investigation_date"]},
+    {"id": "enterprise_name", "label": "企业名称", "required": true, "source_keys": ["enterprise_name"]},
+    {"id": "credit_purpose", "label": "授信用途", "required": true, "source_keys": ["credit_purpose"]},
+    {"id": "operating_summary", "label": "经营情况", "required": true, "source_keys": ["operating_summary"]},
+    {"id": "repayment_source", "label": "还款来源", "required": true, "source_keys": ["repayment_source"]},
+    {"id": "operating_cash_flow", "label": "经营现金流", "required": true, "source_keys": ["operating_cash_flow"]},
+    {"id": "annual_debt_service", "label": "年度债务偿还额", "required": true, "source_keys": ["annual_debt_service"]},
+    {"id": "debt_service_coverage", "label": "债务偿还覆盖率", "required": true, "source_keys": [], "calculated": true},
+    {"id": "guarantee_summary", "label": "担保措施", "required": false, "source_keys": ["guarantee_summary"]},
+    {"id": "risk_items", "label": "风险与待核实事项", "required": true, "source_keys": ["risk_items"]},
+    {"id": "reviewer_note", "label": "复核提示", "required": false, "source_keys": ["reviewer_note"]}
+  ]
+}

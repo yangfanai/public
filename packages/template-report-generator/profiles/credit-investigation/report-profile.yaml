@@ -1,0 +1,29 @@
+{
+  "profile_id": "credit-investigation",
+  "profile_name": "授信调查报告（示例）",
+  "version": "1.0.0",
+  "status": "example_requires_organization_review",
+  "template_file": "report-template.md",
+  "document_title_field": "report_title",
+  "sections": [
+    {"id": "subject", "title": "调查对象与范围", "required": true},
+    {"id": "operations", "title": "经营与还款来源", "required": true},
+    {"id": "financials", "title": "财务分析", "required": true},
+    {"id": "risks", "title": "风险与待核实事项", "required": true}
+  ],
+  "required_fields": [
+    "report_title",
+    "investigation_date",
+    "enterprise_name",
+    "credit_purpose",
+    "operating_summary",
+    "repayment_source",
+    "operating_cash_flow",
+    "annual_debt_service",
+    "debt_service_coverage",
+    "risk_items"
+  ],
+  "optional_fields": ["guarantee_summary", "reviewer_note"],
+  "output": {"format": "markdown", "word_output": "not_available_without_renderer"},
+  "profile_notes": "Example only. It must not be used as an approval, pricing, rating, or credit-decision template without organization approval."
+}

@@ -1,0 +1,16 @@
+{
+  "fields": [
+    {"id": "report_title", "label": "报告标题", "required": true, "source_keys": ["report_title"], "default": "项目周报"},
+    {"id": "report_period", "label": "报告周期", "required": true, "source_keys": ["report_period"]},
+    {"id": "project_name", "label": "项目名称", "required": true, "source_keys": ["project_name"]},
+    {"id": "owner", "label": "项目负责人", "required": false, "source_keys": ["owner"]},
+    {"id": "overall_status", "label": "总体状态", "required": true, "source_keys": ["overall_status"]},
+    {"id": "completed_work", "label": "已完成工作", "required": true, "source_keys": ["completed_work"]},
+    {"id": "blockers", "label": "风险与阻塞", "required": true, "source_keys": ["blockers"]},
+    {"id": "next_week_plan", "label": "下周计划", "required": true, "source_keys": ["next_week_plan"]},
+    {"id": "budget_used", "label": "已使用预算", "required": true, "source_keys": ["budget_used"]},
+    {"id": "budget_total", "label": "预算总额", "required": true, "source_keys": ["budget_total"]},
+    {"id": "budget_usage_rate", "label": "预算使用率", "required": true, "source_keys": [], "calculated": true},
+    {"id": "notes", "label": "备注", "required": false, "source_keys": ["notes"]}
+  ]
+}
