@@ -24,6 +24,12 @@ jobs:
       - name: Validate independent packages
         run: python3 scripts/validate_packages.py
 
+      - name: Build and validate agent catalog
+        run: |
+          python3 scripts/validate_catalog.py
+          python3 scripts/build_catalog.py
+          git diff --exit-code -- docs/catalog.json
+
       - name: Build release archives
         run: python3 scripts/build_packages.py
 
@@ -33,4 +39,3 @@ jobs:
       - name: Verify release checksums
         working-directory: dist
         run: sha256sum --check SHA256SUMS.txt
-

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Yangfan Public Agent Catalog</title>
+    <meta name="description" content="面向 Codex、OpenClaw 和 WorkBuddy 的公开 Agent、Skill 与多智能体团队目录。">
+    <meta name="theme-color" content="#101418">
+    <link rel="canonical" href="https://yangfanai.github.io/public/">
+    <link rel="stylesheet" href="./styles.css">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": "Yangfan Public Agent Catalog",
+        "url": "https://yangfanai.github.io/public/",
+        "description": "公开 Agent、Skill 与多智能体团队目录",
+        "inLanguage": "zh-CN",
+        "isPartOf": {
+          "@type": "SoftwareSourceCode",
+          "name": "Yangfan Public Agent Repository",
+          "codeRepository": "https://github.com/yangfanai/public"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#catalog">跳到产品目录</a>
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="返回首页">
+        <span class="brand-mark">YF</span>
+        <span>
+          <strong>Public Agent Catalog</strong>
+          <small>by Yangfan</small>
+        </span>
+      </a>
+      <nav aria-label="主导航">
+        <a href="#catalog">产品</a>
+        <a href="https://github.com/yangfanai/public">源码</a>
+        <a href="https://github.com/yangfanai/public/releases/latest">下载</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">AGENT-READABLE · HUMAN-USABLE</p>
+          <h1 id="hero-title">让 Agent 找得到，<br>让使用者拿来就用。</h1>
+          <p class="hero-summary">六个独立、可移植、可验证的 Agent 产品。每个包都包含角色说明、安装提示、模板、示例、Schema 和运行时适配。</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#catalog">浏览全部产品</a>
+            <a class="button button-secondary" href="https://github.com/yangfanai/public/releases/latest">下载最新套件</a>
+          </div>
+        </div>
+        <aside class="agent-entry" aria-labelledby="agent-entry-title">
+          <p class="panel-label">FOR AGENTS</p>
+          <h2 id="agent-entry-title">统一机器入口</h2>
+          <p>把这个链接交给 Agent，它会先读取目录，再按需求选择产品。</p>
+          <code id="catalog-url">https://raw.githubusercontent.com/yangfanai/public/main/agent-catalog.json</code>
+          <button class="copy-button" id="copy-catalog" type="button">复制 Catalog 链接</button>
+          <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+        </aside>
+      </section>
+
+      <section class="catalog-section" id="catalog" aria-labelledby="catalog-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">CATALOG</p>
+            <h2 id="catalog-title">选择适合当前任务的产品</h2>
+          </div>
+          <p id="catalog-count">正在读取目录...</p>
+        </div>
+
+        <div class="filters" aria-label="产品筛选">
+          <label class="search-box">
+            <span class="visually-hidden">搜索产品</span>
+            <input id="search" type="search" placeholder="搜索用途、能力或交付物" autocomplete="off">
+          </label>
+          <div class="filter-buttons" id="kind-filters" aria-label="按产品类型筛选">
+            <button class="filter-button active" type="button" data-kind="all" aria-pressed="true">全部</button>
+            <button class="filter-button" type="button" data-kind="skill" aria-pressed="false">Skill</button>
+            <button class="filter-button" type="button" data-kind="agent" aria-pressed="false">Agent</button>
+            <button class="filter-button" type="button" data-kind="multi-agent-team" aria-pressed="false">团队</button>
+          </div>
+        </div>
+
+        <div class="catalog-grid" id="catalog-grid" aria-live="polite"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <h3>没有匹配的产品</h3>
+          <p>换一个更宽泛的任务描述，或切回“全部”。</p>
+        </div>
+        <noscript>
+          <p class="error-state">此目录需要 JavaScript 读取机器 Catalog。你仍可前往 GitHub Releases 下载全部产品。</p>
+        </noscript>
+      </section>
+
+      <section class="how-it-works" aria-labelledby="flow-title">
+        <div>
+          <p class="eyebrow">ONE LINK, TWO AUDIENCES</p>
+          <h2 id="flow-title">同一份数据，服务 Agent 和使用者</h2>
+        </div>
+        <ol>
+          <li><span>01</span><strong>发现</strong><p>Agent 读取 Catalog，避免递归加载整个仓库。</p></li>
+          <li><span>02</span><strong>匹配</strong><p>根据适用场景、能力和交付物选择产品。</p></li>
+          <li><span>03</span><strong>交付</strong><p>向使用者展示详情页，并提供最新版本 ZIP。</p></li>
+        </ol>
+      </section>
+    </main>
+
+    <footer>
+      <p>Yangfan Public Agent Catalog · MIT License</p>
+      <div>
+        <a href="https://github.com/yangfanai/public/blob/main/VALIDATION.md">验证报告</a>
+        <a href="https://github.com/yangfanai/public/blob/main/SECURITY.md">安全说明</a>
+        <a href="https://github.com/yangfanai/public/releases/latest">Releases</a>
+      </div>
+    </footer>
+
+    <template id="package-card-template">
+      <article class="package-card">
+        <div class="card-meta">
+          <span class="kind-badge"></span>
+          <span class="version"></span>
+        </div>
+        <h3></h3>
+        <p class="package-id"></p>
+        <p class="summary"></p>
+        <div class="use-cases"></div>
+        <div class="card-footer">
+          <a class="button button-primary download-link">下载 ZIP</a>
+          <a class="text-link source-link">查看源码</a>
+          <button class="text-link raw-link" type="button">复制 Skill 链接</button>
+        </div>
+      </article>
+    </template>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>

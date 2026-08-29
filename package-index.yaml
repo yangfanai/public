@@ -1,6 +1,9 @@
-suite_name: public-agent-suite
+suite_name: public
 version: 1.0.0
 language: zh-CN
+repository: yangfanai/public
+catalog: agent-catalog.json
+pages: https://yangfanai.github.io/public/
 packages:
   - id: requirement-clarifier
     type: skill

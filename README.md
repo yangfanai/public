@@ -1,12 +1,21 @@
 # Public Agent Suite
 
-[![CI](https://github.com/kay2332git/public-agent-suite/actions/workflows/ci.yml/badge.svg)](https://github.com/kay2332git/public-agent-suite/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/kay2332git/public-agent-suite)](https://github.com/kay2332git/public-agent-suite/releases/latest)
+[![CI](https://github.com/yangfanai/public/actions/workflows/ci.yml/badge.svg)](https://github.com/yangfanai/public/actions/workflows/ci.yml)
+[![Pages](https://github.com/yangfanai/public/actions/workflows/pages.yml/badge.svg)](https://yangfanai.github.io/public/)
+[![Release](https://img.shields.io/github/v/release/yangfanai/public)](https://github.com/yangfanai/public/releases/latest)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 面向公开分享的六个独立智能体产品。每个产品都可以单独安装、单独运行并完成其承诺的工作；组合安装只提供可选增强，不形成硬依赖。
 
-最新可安装 ZIP 请从[GitHub Releases](https://github.com/kay2332git/public-agent-suite/releases/latest)下载。仓库中的`packages/`保存可审查源码，发布附件由固定构建脚本从源码生成。
+最新可安装 ZIP 请从[GitHub Releases](https://github.com/yangfanai/public/releases/latest)下载。仓库中的`packages/`保存可审查源码，发布附件由固定构建脚本从源码生成。
+
+## Unified Entry
+
+- 用户浏览入口：[Yangfan Public Agent Catalog](https://yangfanai.github.io/public/)
+- Agent 机器入口：[agent-catalog.json](https://raw.githubusercontent.com/yangfanai/public/main/agent-catalog.json)
+- 仓库导航规则：[`AGENTS.md`](AGENTS.md)
+
+其他 Agent 应先读取`agent-catalog.json`，按`use_when`和`capabilities`选择产品，再向用户返回对应的详情页和最新 ZIP。不要递归加载整个仓库。
 
 ## Products
 

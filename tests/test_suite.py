@@ -32,6 +32,9 @@ class SuiteContractTests(unittest.TestCase):
         dist = ROOT / "dist"
         if not dist.exists():
             self.skipTest("build packages before archive isolation test")
+        manifest = json.loads((dist / "release-manifest.json").read_text())
+        self.assertEqual("public", manifest["suite"])
+        self.assertEqual("1.0.0", manifest["version"])
         for archive in dist.glob("*.zip"):
             with tempfile.TemporaryDirectory() as temp:
                 with zipfile.ZipFile(archive) as handle:
@@ -83,6 +86,27 @@ class SuiteContractTests(unittest.TestCase):
         self.assertIn(".personal-work-assistant/preferences.yaml", preference)
         self.assertNotIn("独立反方观点", decision_readme)
         self.assertIn("不冒充独立审计", decision_skill)
+
+    def test_agent_catalog_covers_all_packages(self):
+        validator = load_validator()
+        catalog = json.loads((ROOT / "agent-catalog.json").read_text())
+        entries = {entry["id"]: entry for entry in catalog["packages"]}
+        self.assertEqual(set(validator.package_ids()), set(entries))
+        self.assertEqual("yangfanai/public", catalog["repository"])
+        for package_id, entry in entries.items():
+            self.assertEqual(
+                f"https://yangfanai.github.io/public/#{package_id}",
+                entry["links"]["page"],
+            )
+            self.assertTrue(entry["links"]["download_latest"].endswith(f"{package_id}-v{entry['version']}.zip"))
+
+    def test_pages_catalog_matches_canonical_catalog(self):
+        canonical = json.loads((ROOT / "agent-catalog.json").read_text())
+        pages = json.loads((ROOT / "docs" / "catalog.json").read_text())
+        self.assertEqual(canonical, pages)
+        html = (ROOT / "docs" / "index.html").read_text()
+        self.assertIn("./catalog.json", (ROOT / "docs" / "app.js").read_text())
+        self.assertIn("https://yangfanai.github.io/public/", html)
 
 
 if __name__ == "__main__":

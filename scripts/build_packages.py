@@ -16,6 +16,7 @@ from validate_packages import ROOT, PACKAGES, package_ids, read_version, validat
 
 DIST = ROOT / "dist"
 SCHEMAS = ROOT / "shared-core" / "schemas"
+SUITE_NAME = "public"
 
 
 def build_one(package_id: str) -> Path:
@@ -40,7 +41,12 @@ def build_one(package_id: str) -> Path:
 
 def main() -> int:
     built: list[Path] = []
-    for package_id in package_ids():
+    ids = package_ids()
+    versions = {read_version(PACKAGES / package_id) for package_id in ids}
+    if len(versions) != 1:
+        raise RuntimeError(f"package versions must match for a suite release: {sorted(versions)}")
+    suite_version = versions.pop()
+    for package_id in ids:
         built.append(build_one(package_id))
     records = []
     checksum_lines = []
@@ -50,8 +56,8 @@ def main() -> int:
         checksum_lines.append(f"{digest}  {archive.name}")
     (DIST / "SHA256SUMS.txt").write_text("\n".join(checksum_lines) + "\n", encoding="utf-8")
     manifest = {
-        "suite": "public-agent-suite",
-        "version": "1.0.0",
+        "suite": SUITE_NAME,
+        "version": suite_version,
         "built_at": datetime.now(timezone.utc).isoformat(),
         "archives": records,
     }
