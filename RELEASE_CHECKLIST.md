@@ -26,8 +26,16 @@
 
 ## Release Commands
 
+以下流程用于准备一个**新版本**。先同步递增六个 package 和`package-index.yaml`版本，使用确定性构建得到新摘要并写入 Catalog，再创建同版本 tag。已发布的`v1.0.0`使用历史构建字节，不能用新的确定性编码重发；门禁拒绝这种重发属于预期安全行为。
+
 ```bash
+python3 -m pip install --requirement requirements-validation.txt
 python3 scripts/validate_packages.py
+python3 scripts/validate_catalog.py
+python3 scripts/validate_schema.py
+python3 scripts/build_catalog.py
 python3 scripts/build_packages.py
+VERSION=$(awk '/^version:/ {print $2; exit}' package-index.yaml)
+python3 scripts/validate_release.py --tag "v${VERSION}"
 python3 -m unittest discover -s tests -p 'test_*.py'
 ```

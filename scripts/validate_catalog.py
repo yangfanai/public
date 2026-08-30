@@ -12,7 +12,11 @@ from validate_packages import package_ids, read_version
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG_PATH = ROOT / "agent-catalog.json"
-PAGES_CATALOG = ROOT / "docs" / "catalog.json"
+SCHEMA_PATH = ROOT / "agent-catalog.schema.json"
+PAGES_CATALOGS = (ROOT / "docs" / "catalog.json", ROOT / "docs" / "agent-catalog.json")
+PAGES_SCHEMA = ROOT / "docs" / "agent-catalog.schema.json"
+PAGES_INDEX = ROOT / "docs" / "index.html"
+PAGES_PACKAGES = ROOT / "docs" / "packages"
 REPOSITORY = "yangfanai/public"
 PAGES_BASE = "https://yangfanai.github.io/public/"
 REPO_BASE = f"https://github.com/{REPOSITORY}"
@@ -27,13 +31,41 @@ def validate() -> list[str]:
     except (OSError, json.JSONDecodeError) as exc:
         return [f"cannot read catalog: {exc}"]
 
-    for field in ("schema_version", "catalog_id", "name", "repository", "human_url", "catalog_url", "release_url", "packages"):
+    for field in (
+        "$schema",
+        "schema_version",
+        "catalog_version",
+        "updated_at",
+        "catalog_id",
+        "name",
+        "repository",
+        "human_url",
+        "catalog_url",
+        "public_catalog_url",
+        "schema_url",
+        "llms_txt_url",
+        "release_url",
+        "selection_protocol",
+        "security",
+        "packages",
+    ):
         if field not in catalog:
             errors.append(f"catalog missing {field}")
     if catalog.get("repository") != REPOSITORY:
         errors.append("repository mismatch")
     if catalog.get("human_url") != PAGES_BASE:
         errors.append("human_url mismatch")
+    if catalog.get("public_catalog_url") != f"{PAGES_BASE}agent-catalog.json":
+        errors.append("public_catalog_url mismatch")
+    if catalog.get("schema_url") != f"{PAGES_BASE}agent-catalog.schema.json":
+        errors.append("schema_url mismatch")
+    if catalog.get("$schema") != catalog.get("schema_url"):
+        errors.append("$schema must match schema_url")
+    if catalog.get("schema_version") != "1.1":
+        errors.append("unsupported schema_version")
+    security = catalog.get("security", {})
+    if security.get("download_grants_permissions") is not False:
+        errors.append("catalog must state that downloads do not grant permissions")
 
     entries = catalog.get("packages", [])
     if not isinstance(entries, list):
@@ -52,7 +84,21 @@ def validate() -> list[str]:
         if package_id not in expected_ids:
             errors.append(f"unknown package id: {package_id}")
             continue
-        for field in ("name_zh", "kind", "version", "summary", "use_when", "capabilities", "outputs", "runtimes", "links"):
+        for field in (
+            "name_zh",
+            "kind",
+            "version",
+            "license",
+            "summary",
+            "use_when",
+            "capabilities",
+            "outputs",
+            "runtimes",
+            "entrypoint",
+            "install",
+            "integrity",
+            "links",
+        ):
             if not entry.get(field):
                 errors.append(f"{package_id}: missing {field}")
         if entry.get("version") != read_version(package_dir):
@@ -62,16 +108,32 @@ def validate() -> list[str]:
                 errors.append(f"{package_id}: missing local {relative}")
         links = entry.get("links", {})
         expected_links = {
-            "page": f"{PAGES_BASE}#{package_id}",
+            "page": f"{PAGES_BASE}packages/{package_id}/",
+            "collection_anchor": f"{PAGES_BASE}#{package_id}",
             "source": f"{REPO_BASE}/tree/main/packages/{package_id}",
+            "entrypoint_raw": f"{RAW_BASE}/main/packages/{package_id}/SKILL.md",
+            "entrypoint_raw_pinned": f"{RAW_BASE}/v{entry.get('version')}/packages/{package_id}/SKILL.md",
             "skill_raw": f"{RAW_BASE}/main/packages/{package_id}/SKILL.md",
             "skill_raw_pinned": f"{RAW_BASE}/v{entry.get('version')}/packages/{package_id}/SKILL.md",
             "manifest_raw": f"{RAW_BASE}/main/packages/{package_id}/package.yaml",
+            "manifest_raw_pinned": f"{RAW_BASE}/v{entry.get('version')}/packages/{package_id}/package.yaml",
             "download_latest": f"{REPO_BASE}/releases/latest/download/{package_id}-v{entry.get('version')}.zip",
+            "download_pinned": f"{REPO_BASE}/releases/download/v{entry.get('version')}/{package_id}-v{entry.get('version')}.zip",
+            "checksums": f"{REPO_BASE}/releases/download/v{entry.get('version')}/SHA256SUMS.txt",
         }
         for name, expected in expected_links.items():
             if links.get(name) != expected:
                 errors.append(f"{package_id}: invalid {name}")
+        if entry.get("entrypoint") != {"path": "SKILL.md", "media_type": "text/markdown"}:
+            errors.append(f"{package_id}: invalid entrypoint contract")
+        install = entry.get("install", {})
+        if install.get("archive_root") != package_id or install.get("verification") != "sha256":
+            errors.append(f"{package_id}: invalid install contract")
+        integrity = entry.get("integrity", {})
+        if integrity.get("algorithm") != "sha256" or not re.fullmatch(
+            r"[a-f0-9]{64}", integrity.get("archive_sha256", "")
+        ):
+            errors.append(f"{package_id}: invalid archive SHA-256")
 
     missing = expected_ids - seen
     extra = seen - expected_ids
@@ -80,18 +142,67 @@ def validate() -> list[str]:
     if extra:
         errors.append(f"catalog has extra packages: {sorted(extra)}")
 
-    if PAGES_CATALOG.is_file():
+    for pages_catalog_path in PAGES_CATALOGS:
+        if not pages_catalog_path.is_file():
+            errors.append(f"missing {pages_catalog_path.relative_to(ROOT)}")
+            continue
         try:
-            pages_catalog = json.loads(PAGES_CATALOG.read_text(encoding="utf-8"))
+            pages_catalog = json.loads(pages_catalog_path.read_text(encoding="utf-8"))
             if pages_catalog != catalog:
-                errors.append("docs/catalog.json is stale; run scripts/build_catalog.py")
+                errors.append(f"{pages_catalog_path.relative_to(ROOT)} is stale; run scripts/build_catalog.py")
         except json.JSONDecodeError as exc:
-            errors.append(f"invalid docs/catalog.json: {exc}")
+            errors.append(f"invalid {pages_catalog_path.relative_to(ROOT)}: {exc}")
+
+    try:
+        schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
+        if schema.get("$id") != catalog.get("schema_url"):
+            errors.append("schema $id mismatch")
+        if not PAGES_SCHEMA.is_file() or PAGES_SCHEMA.read_text(encoding="utf-8") != SCHEMA_PATH.read_text(encoding="utf-8"):
+            errors.append("docs/agent-catalog.schema.json is stale; run scripts/build_catalog.py")
+    except (OSError, json.JSONDecodeError) as exc:
+        errors.append(f"cannot read catalog schema: {exc}")
+
+    if PAGES_INDEX.is_file():
+        html_text = PAGES_INDEX.read_text(encoding="utf-8")
+        static_ids = set(re.findall(r'<article class="package-card" id="([a-z0-9-]+)"', html_text))
+        if static_ids != seen:
+            errors.append("docs/index.html static catalog is stale; run scripts/build_catalog.py")
+        for required in ("./agent-catalog.json", "./agent-catalog.schema.json", "./llms.txt"):
+            if required not in html_text:
+                errors.append(f"docs/index.html missing machine entry: {required}")
     else:
-        errors.append("missing docs/catalog.json")
+        errors.append("missing docs/index.html")
+
+    for filename in ("llms.txt", "llms-full.txt"):
+        path = ROOT / "docs" / filename
+        text = path.read_text(encoding="utf-8") if path.is_file() else ""
+        if not text:
+            errors.append(f"missing docs/{filename}")
+        for package_id in seen:
+            if package_id not in text:
+                errors.append(f"docs/{filename} missing package: {package_id}")
+
+    sitemap = ROOT / "docs" / "sitemap.xml"
+    sitemap_text = sitemap.read_text(encoding="utf-8") if sitemap.is_file() else ""
+    for entry in entries:
+        package_id = entry.get("id", "")
+        detail_page = PAGES_PACKAGES / package_id / "index.html"
+        detail_text = detail_page.read_text(encoding="utf-8") if detail_page.is_file() else ""
+        if not detail_text:
+            errors.append(f"missing generated detail page: {package_id}")
+            continue
+        for value in (
+            entry["links"]["entrypoint_raw_pinned"],
+            entry["links"]["download_pinned"],
+            entry["integrity"]["archive_sha256"],
+        ):
+            if value not in detail_text:
+                errors.append(f"{package_id}: generated detail page missing {value}")
+        if entry["links"]["page"] not in sitemap_text:
+            errors.append(f"sitemap missing package page: {package_id}")
 
     public_files = list(ROOT.glob("*"))
-    public_files.extend((ROOT / "docs").glob("*"))
+    public_files.extend((ROOT / "docs").rglob("*"))
     public_files.extend((ROOT / ".github" / "workflows").glob("*"))
     for path in public_files:
         if not path.is_file() or path.suffix.lower() not in {

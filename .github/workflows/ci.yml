@@ -21,14 +21,19 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Install validation dependencies
+        run: python3 -m pip install --requirement requirements-validation.txt
+
       - name: Validate independent packages
         run: python3 scripts/validate_packages.py
 
       - name: Build and validate agent catalog
         run: |
           python3 scripts/validate_catalog.py
+          python3 scripts/validate_schema.py
           python3 scripts/build_catalog.py
-          git diff --exit-code -- docs/catalog.json
+          git diff --exit-code -- docs
+          test -z "$(git status --porcelain --untracked-files=all -- docs)"
 
       - name: Build release archives
         run: python3 scripts/build_packages.py

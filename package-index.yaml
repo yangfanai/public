@@ -26,4 +26,6 @@ packages:
 release:
   output_directory: dist
   independent_archives: true
+  byte_reproducible_archives: true
+  catalog_digest_gate: true
   hard_cross_package_dependencies: forbidden

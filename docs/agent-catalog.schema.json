@@ -1,0 +1,179 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yangfanai.github.io/public/agent-catalog.schema.json",
+  "title": "Yangfan Public Agent Catalog",
+  "description": "Machine-readable discovery contract for the Yangfan public Agent, Skill, and multi-agent team catalog.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "catalog_version",
+    "updated_at",
+    "catalog_id",
+    "name",
+    "language",
+    "repository",
+    "human_url",
+    "catalog_url",
+    "public_catalog_url",
+    "schema_url",
+    "release_url",
+    "license",
+    "selection_protocol",
+    "security",
+    "packages"
+  ],
+  "properties": {
+    "$schema": {"type": "string", "format": "uri"},
+    "schema_version": {"const": "1.1"},
+    "catalog_version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "updated_at": {"type": "string", "format": "date"},
+    "catalog_id": {"type": "string", "minLength": 1},
+    "name": {"type": "string", "minLength": 1},
+    "language": {"type": "string", "minLength": 2},
+    "repository": {"const": "yangfanai/public"},
+    "human_url": {"type": "string", "format": "uri"},
+    "catalog_url": {"type": "string", "format": "uri"},
+    "public_catalog_url": {"type": "string", "format": "uri"},
+    "schema_url": {"type": "string", "format": "uri"},
+    "llms_txt_url": {"type": "string", "format": "uri"},
+    "release_url": {"type": "string", "format": "uri"},
+    "license": {"type": "string", "minLength": 1},
+    "compatibility": {
+      "type": "object",
+      "properties": {
+        "minor_versions_are_additive": {"type": "boolean"},
+        "unknown_fields_should_be_ignored": {"type": "boolean"}
+      },
+      "required": ["minor_versions_are_additive", "unknown_fields_should_be_ignored"]
+    },
+    "security": {
+      "type": "object",
+      "properties": {
+        "download_grants_permissions": {"const": false},
+        "runtime_controls_tools_and_permissions": {"const": true},
+        "external_actions_require_user_authorization": {"const": true}
+      },
+      "required": [
+        "download_grants_permissions",
+        "runtime_controls_tools_and_permissions",
+        "external_actions_require_user_authorization"
+      ]
+    },
+    "selection_protocol": {
+      "type": "array",
+      "minItems": 3,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "packages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/package"}
+    }
+  },
+  "$defs": {
+    "nonEmptyStrings": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "package": {
+      "type": "object",
+      "required": [
+        "id",
+        "name_zh",
+        "kind",
+        "version",
+        "license",
+        "summary",
+        "use_when",
+        "capabilities",
+        "outputs",
+        "runtimes",
+        "entrypoint",
+        "install",
+        "integrity",
+        "links"
+      ],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+        "name_zh": {"type": "string", "minLength": 1},
+        "kind": {"enum": ["skill", "agent", "multi-agent-team"]},
+        "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+        "license": {"type": "string", "minLength": 1},
+        "summary": {"type": "string", "minLength": 1},
+        "use_when": {"$ref": "#/$defs/nonEmptyStrings"},
+        "capabilities": {"$ref": "#/$defs/nonEmptyStrings"},
+        "outputs": {"$ref": "#/$defs/nonEmptyStrings"},
+        "runtimes": {"$ref": "#/$defs/nonEmptyStrings"},
+        "entrypoint": {
+          "type": "object",
+          "required": ["path", "media_type"],
+          "properties": {
+            "path": {"const": "SKILL.md"},
+            "media_type": {"const": "text/markdown"}
+          }
+        },
+        "install": {
+          "type": "object",
+          "required": ["format", "archive_root", "verification"],
+          "properties": {
+            "format": {"const": "zip"},
+            "archive_root": {"type": "string", "minLength": 1},
+            "verification": {"const": "sha256"}
+          }
+        },
+        "integrity": {
+          "type": "object",
+          "required": ["algorithm", "archive_sha256"],
+          "properties": {
+            "algorithm": {"const": "sha256"},
+            "archive_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$",
+              "description": "Authoritative digest of the published versioned archive."
+            }
+          }
+        },
+        "links": {
+          "type": "object",
+          "required": [
+            "page",
+            "collection_anchor",
+            "source",
+            "entrypoint_raw",
+            "entrypoint_raw_pinned",
+            "manifest_raw",
+            "manifest_raw_pinned",
+            "download_latest",
+            "download_pinned",
+            "checksums"
+          ],
+          "additionalProperties": {"type": "string", "format": "uri"},
+          "properties": {
+            "page": {"type": "string", "format": "uri"},
+            "collection_anchor": {"type": "string", "format": "uri"},
+            "source": {"type": "string", "format": "uri"},
+            "entrypoint_raw": {"type": "string", "format": "uri"},
+            "entrypoint_raw_pinned": {"type": "string", "format": "uri"},
+            "skill_raw": {"type": "string", "format": "uri"},
+            "skill_raw_pinned": {"type": "string", "format": "uri"},
+            "manifest_raw": {"type": "string", "format": "uri"},
+            "manifest_raw_pinned": {"type": "string", "format": "uri"},
+            "download_latest": {
+              "type": "string",
+              "format": "uri",
+              "description": "Mutable latest-release convenience URL retained for schema 1.0 compatibility; cached catalogs should prefer download_pinned."
+            },
+            "download_pinned": {
+              "type": "string",
+              "format": "uri",
+              "description": "Version-addressed archive URL. Verify archive_sha256; this field alone does not assert immutable-release enforcement."
+            },
+            "checksums": {"type": "string", "format": "uri"}
+          }
+        }
+      }
+    }
+  }
+}

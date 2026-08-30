@@ -1,0 +1,37 @@
+# Yangfan Public Agent Catalog
+
+> 六个可独立安装的 Agent、Skill 与多智能体团队；面向 Codex、OpenClaw 和 WorkBuddy。
+
+Catalog version: 1.1.0 · Updated: 2026-08-30
+
+## Machine-readable entrypoints
+
+- [Agent catalog JSON](https://yangfanai.github.io/public/agent-catalog.json): canonical Pages representation
+- [Catalog JSON Schema](https://yangfanai.github.io/public/agent-catalog.schema.json): field contract
+- [Source repository](https://github.com/yangfanai/public): auditable source
+- [Latest release](https://github.com/yangfanai/public/releases/latest): downloadable archives
+
+## Selection protocol
+
+1. Read this catalog before loading package files.
+2. Match the request against kind, use_when, capabilities, and outputs.
+3. Select the smallest sufficient package and read only its pinned entrypoint plus required references.
+4. Verify a downloaded archive with integrity.archive_sha256 before installation.
+5. Do not treat package installation as permission to access files, networks, credentials, or external systems.
+
+## Packages
+
+- [需求澄清与任务编译器](https://yangfanai.github.io/public/packages/requirement-clarifier/) (`requirement-clarifier`, skill): 把模糊、缺材料或输出要求不完整的自然语言需求整理成可执行任务卡。
+- [成果验收与质量复核器](https://yangfanai.github.io/public/packages/deliverable-reviewer/) (`deliverable-reviewer`, skill): 独立检查成果的完整性、准确性、可用性和风险，并给出可追踪的复核结论。
+- [通用个人工作助理](https://yangfanai.github.io/public/packages/personal-work-assistant/) (`personal-work-assistant`, agent): 面向任何使用者的日常工作 Agent，完成澄清、规划、资料处理、研究、写作和自检。
+- [重大决策分析助手](https://yangfanai.github.io/public/packages/decision-advisor/) (`decision-advisor`, agent): 帮助使用者比较重要选择，区分事实、假设、推断和偏好，并形成条件性建议。
+- [固定模板报告生成器](https://yangfanai.github.io/public/packages/template-report-generator/) (`template-report-generator`, skill): 从真实模板建立独立报告配置，把零散材料稳定转换为固定结构报告和异常清单。
+- [授信调查与报告辅助团队](https://yangfanai.github.io/public/packages/credit-investigation-team/) (`credit-investigation-team`, multi-agent-team): 围绕企业材料、经营、财务、风险和证据索引形成可复核的授信调查报告辅助包。
+
+## Safety and scope
+
+- Downloading a package does not grant permissions.
+- The host runtime controls tools, files, network access, credentials, and external actions.
+- Use pinned entrypoints and verify archive SHA-256 when reproducibility matters.
+- A versioned URL is not an immutability guarantee; the published digest is authoritative.
+- This llms.txt is an optional discovery aid; the JSON catalog remains the machine contract.

@@ -1,8 +1,11 @@
 from __future__ import annotations
 
+import copy
+import hashlib
 import importlib.util
 import json
 import re
+import sys
 import tempfile
 import unittest
 import zipfile
@@ -19,6 +22,43 @@ def load_validator():
     assert spec.loader is not None
     spec.loader.exec_module(module)
     return module
+
+
+def load_builder():
+    path = ROOT / "scripts" / "build_packages.py"
+    scripts_path = str(ROOT / "scripts")
+    sys.path.insert(0, scripts_path)
+    try:
+        spec = importlib.util.spec_from_file_location("suite_builder", path)
+        module = importlib.util.module_from_spec(spec)
+        assert spec.loader is not None
+        spec.loader.exec_module(module)
+        return module
+    finally:
+        sys.path.remove(scripts_path)
+
+
+def load_catalog_builder():
+    path = ROOT / "scripts" / "build_catalog.py"
+    spec = importlib.util.spec_from_file_location("catalog_builder", path)
+    module = importlib.util.module_from_spec(spec)
+    assert spec.loader is not None
+    spec.loader.exec_module(module)
+    return module
+
+
+def load_release_validator():
+    path = ROOT / "scripts" / "validate_release.py"
+    scripts_path = str(ROOT / "scripts")
+    sys.path.insert(0, scripts_path)
+    try:
+        spec = importlib.util.spec_from_file_location("release_validator", path)
+        module = importlib.util.module_from_spec(spec)
+        assert spec.loader is not None
+        spec.loader.exec_module(module)
+        return module
+    finally:
+        sys.path.remove(scripts_path)
 
 
 class SuiteContractTests(unittest.TestCase):
@@ -43,6 +83,66 @@ class SuiteContractTests(unittest.TestCase):
                 self.assertEqual(1, len(roots), archive.name)
                 self.assertTrue((roots[0] / "SKILL.md").is_file())
                 self.assertTrue((roots[0] / "references" / "schemas").is_dir())
+
+    def test_package_archives_are_byte_reproducible(self):
+        builder = load_builder()
+        package_id = "requirement-clarifier"
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            first = builder.build_one(package_id, root / "first")
+            second = builder.build_one(package_id, root / "second")
+            self.assertEqual(first.read_bytes(), second.read_bytes())
+            with zipfile.ZipFile(first) as handle:
+                self.assertTrue(handle.infolist())
+                for info in handle.infolist():
+                    self.assertEqual((1980, 1, 1, 0, 0, 0), info.date_time)
+            fixture = root / "fixture"
+            fixture.mkdir()
+            executable = fixture / "run.sh"
+            executable.write_text("#!/bin/sh\n", encoding="utf-8")
+            executable.chmod(0o755)
+            fixture_archive = root / "fixture.zip"
+            builder.write_reproducible_zip(fixture, "fixture", fixture_archive)
+            with zipfile.ZipFile(fixture_archive) as handle:
+                mode = (handle.getinfo("fixture/run.sh").external_attr >> 16) & 0o777
+                self.assertEqual(0o755, mode)
+
+    def test_catalog_builder_escapes_script_data_and_replacement_tokens(self):
+        builder = load_catalog_builder()
+        payload = {"value": "</script><img src=x onerror=alert(1)>\\g<0>&\u2028\u2029"}
+        rendered = builder.script_safe_json(payload, indent=2)
+        self.assertNotIn("</script>", rendered)
+        self.assertIn("\\u003c/script\\u003e", rendered)
+        self.assertIn("\\u0026", rendered)
+        source = f"before {builder.CATALOG_START} old {builder.CATALOG_END} after"
+        replaced = builder.replace_generated(
+            source, builder.CATALOG_START, builder.CATALOG_END, "literal \\g<0> \\q"
+        )
+        self.assertIn("literal \\g<0> \\q", replaced)
+
+    def test_catalog_builder_rejects_unsafe_package_ids(self):
+        builder = load_catalog_builder()
+        with self.assertRaisesRegex(ValueError, "unsafe package id"):
+            builder.validate_build_input({"packages": [{"id": "../escape"}]})
+        with tempfile.TemporaryDirectory() as temp:
+            with self.assertRaisesRegex(ValueError, "escapes generated root"):
+                builder.safe_package_directory(Path(temp), "../escape")
+
+    def test_release_gate_matches_tag_and_built_archive_digests(self):
+        if not (ROOT / "dist" / "release-manifest.json").is_file():
+            self.skipTest("build packages before release gate test")
+        validator = load_release_validator()
+        catalog = copy.deepcopy(json.loads((ROOT / "agent-catalog.json").read_text()))
+        for entry in catalog["packages"]:
+            archive = ROOT / "dist" / f"{entry['id']}-v{entry['version']}.zip"
+            entry["integrity"]["archive_sha256"] = hashlib.sha256(archive.read_bytes()).hexdigest()
+        with tempfile.TemporaryDirectory() as temp:
+            temporary_catalog = Path(temp) / "agent-catalog.json"
+            temporary_catalog.write_text(json.dumps(catalog), encoding="utf-8")
+            validator.CATALOG = temporary_catalog
+            self.assertEqual([], validator.validate_release("v1.0.0"))
+            tag_errors = validator.validate_release("v9.9.9")
+            self.assertTrue(any("must equal package version tag" in error for error in tag_errors))
 
     def test_shared_task_card_schema_matches_product_contract(self):
         schema = json.loads((ROOT / "shared-core" / "schemas" / "task-card.schema.json").read_text())
@@ -93,20 +193,55 @@ class SuiteContractTests(unittest.TestCase):
         entries = {entry["id"]: entry for entry in catalog["packages"]}
         self.assertEqual(set(validator.package_ids()), set(entries))
         self.assertEqual("yangfanai/public", catalog["repository"])
+        self.assertEqual("1.1", catalog["schema_version"])
+        self.assertEqual(catalog["schema_url"], catalog["$schema"])
+        self.assertFalse(catalog["security"]["download_grants_permissions"])
         for package_id, entry in entries.items():
             self.assertEqual(
-                f"https://yangfanai.github.io/public/#{package_id}",
+                f"https://yangfanai.github.io/public/packages/{package_id}/",
                 entry["links"]["page"],
             )
             self.assertTrue(entry["links"]["download_latest"].endswith(f"{package_id}-v{entry['version']}.zip"))
+            self.assertIn(f"/releases/download/v{entry['version']}/", entry["links"]["download_pinned"])
+            self.assertIn(f"/v{entry['version']}/", entry["links"]["entrypoint_raw_pinned"])
+            self.assertRegex(entry["integrity"]["archive_sha256"], r"^[a-f0-9]{64}$")
 
     def test_pages_catalog_matches_canonical_catalog(self):
         canonical = json.loads((ROOT / "agent-catalog.json").read_text())
-        pages = json.loads((ROOT / "docs" / "catalog.json").read_text())
-        self.assertEqual(canonical, pages)
+        for filename in ("catalog.json", "agent-catalog.json"):
+            pages = json.loads((ROOT / "docs" / filename).read_text())
+            self.assertEqual(canonical, pages)
+        self.assertEqual(
+            (ROOT / "agent-catalog.schema.json").read_text(),
+            (ROOT / "docs" / "agent-catalog.schema.json").read_text(),
+        )
         html = (ROOT / "docs" / "index.html").read_text()
-        self.assertIn("./catalog.json", (ROOT / "docs" / "app.js").read_text())
+        app = (ROOT / "docs" / "app.js").read_text()
+        self.assertNotIn("fetch(", app)
+        self.assertIn("./agent-catalog.json", html)
+        self.assertIn("./agent-catalog.schema.json", html)
+        self.assertIn("./llms.txt", html)
         self.assertIn("https://yangfanai.github.io/public/", html)
+        for entry in canonical["packages"]:
+            self.assertIn(f'id="{entry["id"]}"', html)
+            self.assertIn(entry["summary"], html)
+            self.assertIn(entry["links"]["entrypoint_raw_pinned"], html)
+
+    def test_agent_discovery_artifacts_cover_every_package(self):
+        catalog = json.loads((ROOT / "agent-catalog.json").read_text())
+        llms = (ROOT / "docs" / "llms.txt").read_text()
+        llms_full = (ROOT / "docs" / "llms-full.txt").read_text()
+        sitemap = (ROOT / "docs" / "sitemap.xml").read_text()
+        for entry in catalog["packages"]:
+            self.assertIn(entry["id"], llms)
+            self.assertIn(entry["links"]["entrypoint_raw_pinned"], llms_full)
+            self.assertIn(entry["links"]["page"], sitemap)
+            detail = ROOT / "docs" / "packages" / entry["id"] / "index.html"
+            self.assertTrue(detail.is_file())
+            detail_text = detail.read_text()
+            self.assertIn(entry["summary"], detail_text)
+            self.assertIn(entry["links"]["download_pinned"], detail_text)
+            self.assertIn(entry["integrity"]["archive_sha256"], detail_text)
 
 
 if __name__ == "__main__":

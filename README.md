@@ -12,10 +12,15 @@
 ## Unified Entry
 
 - 用户浏览入口：[Yangfan Public Agent Catalog](https://yangfanai.github.io/public/)
-- Agent 机器入口：[agent-catalog.json](https://raw.githubusercontent.com/yangfanai/public/main/agent-catalog.json)
+- Agent 机器入口：[Pages JSON Catalog](https://yangfanai.github.io/public/agent-catalog.json)
+- 字段契约：[JSON Schema](https://yangfanai.github.io/public/agent-catalog.schema.json)
+- 轻量发现入口：[llms.txt](https://yangfanai.github.io/public/llms.txt)（社区约定，不替代 JSON Catalog）
+- 源仓库 Catalog：[agent-catalog.json](https://raw.githubusercontent.com/yangfanai/public/main/agent-catalog.json)
 - 仓库导航规则：[`AGENTS.md`](AGENTS.md)
 
-其他 Agent 应先读取`agent-catalog.json`，按`use_when`和`capabilities`选择产品，再向用户返回对应的详情页和最新 ZIP。不要递归加载整个仓库。
+其他 Agent 应先读取`agent-catalog.json`，按`kind`、`use_when`、`capabilities`和`outputs`选择最小充分产品，再读取`entrypoint_raw_pinned`。下载时优先使用`download_pinned`并核对`integrity.archive_sha256`。不要递归加载整个仓库，也不要把安装视为任何权限授权。
+
+Pages 首页在首个 HTML 响应中静态包含全部六个产品，因此无 JavaScript 抓取器也能读取名称、用途、版本入口和下载链接。每个产品另有稳定详情页；JavaScript 只用于搜索、筛选和复制增强。版本 URL 不等同于不可变发布，复现性以发布的 SHA-256 为准。
 
 ## Products
 
@@ -38,7 +43,10 @@
 ## Quick Validation
 
 ```bash
+python3 -m pip install --requirement requirements-validation.txt
 python3 scripts/validate_packages.py
+python3 scripts/validate_schema.py
+python3 scripts/build_catalog.py
 python3 scripts/build_packages.py
 python3 -m unittest discover -s tests -p 'test_*.py'
 ```
@@ -49,6 +57,6 @@ python3 -m unittest discover -s tests -p 'test_*.py'
 
 ## Release Artifacts
 
-`dist/`包含六个可单独分发的 ZIP、`SHA256SUMS.txt`和`release-manifest.json`。每个 ZIP 解压后只有一个产品根目录，已内嵌自身所需的 Schema、模板、示例、测试和运行时适配说明。
+`dist/`包含六个可单独分发的 ZIP、`SHA256SUMS.txt`和`release-manifest.json`。每个 ZIP 解压后只有一个产品根目录，已内嵌自身所需的 Schema、模板、示例、测试和运行时适配说明。ZIP 使用排序路径、固定时间戳、规范化且保留可执行语义的权限和无压缩写入，保证同一源码跨次构建得到相同字节；发布工作流还会阻断 tag、包版本、Catalog 摘要与实际 ZIP 不一致的发布。
 
 测试范围和限制见`VALIDATION.md`。提示词型产品的场景文件属于契约测试，不等同于真实模型前向执行；固定报告引擎和授信证据校验器包含可重复运行的脚本级行为测试。

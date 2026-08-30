@@ -20,13 +20,19 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Install validation dependencies
+        run: python3 -m pip install --requirement requirements-validation.txt
+
       - name: Validate and build
         run: |
           python3 scripts/validate_packages.py
           python3 scripts/validate_catalog.py
+          python3 scripts/validate_schema.py
           python3 scripts/build_catalog.py
-          git diff --exit-code -- docs/catalog.json
+          git diff --exit-code -- docs
+          test -z "$(git status --porcelain --untracked-files=all -- docs)"
           python3 scripts/build_packages.py
+          python3 scripts/validate_release.py --tag "${GITHUB_REF_NAME}"
           python3 -m unittest discover -s tests -p 'test_*.py'
           cd dist
           sha256sum --check SHA256SUMS.txt
@@ -34,7 +40,7 @@ jobs:
       - name: Build suite bundle
         run: |
           zip -qr "public-${GITHUB_REF_NAME}-bundle.zip" \
-            README.md AGENTS.md agent-catalog.json SUITE_SPEC.md \
+            README.md AGENTS.md agent-catalog.json agent-catalog.schema.json SUITE_SPEC.md \
             RELEASE_CHECKLIST.md VALIDATION.md package-index.yaml LICENSE dist
 
       - name: Create GitHub Release

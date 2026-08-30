@@ -4,25 +4,94 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Yangfan Public Agent Catalog</title>
-    <meta name="description" content="面向 Codex、OpenClaw 和 WorkBuddy 的公开 Agent、Skill 与多智能体团队目录。">
+    <meta name="description" content="六个可独立安装、可验证的公开 Agent、Skill 与多智能体团队；提供 JSON Catalog、版本入口和 SHA-256 校验。">
+    <meta name="robots" content="index,follow,max-snippet:-1">
     <meta name="theme-color" content="#101418">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Yangfan Public Agent Catalog">
+    <meta property="og:description" content="Agent-readable, human-usable：可发现、可选择、可验证的公开 Agent 产品目录。">
+    <meta property="og:url" content="https://yangfanai.github.io/public/">
+    <meta property="og:image" content="https://yangfanai.github.io/public/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Yangfan Public Agent Catalog — Agent-readable · Human-usable">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Yangfan Public Agent Catalog">
+    <meta name="twitter:description" content="六个可独立安装的 Agent、Skill 与多智能体团队。">
+    <meta name="twitter:image" content="https://yangfanai.github.io/public/og.png">
+    <meta name="twitter:image:alt" content="Yangfan Public Agent Catalog — Agent-readable · Human-usable">
     <link rel="canonical" href="https://yangfanai.github.io/public/">
+    <link rel="alternate" type="application/json" title="Agent catalog" href="./agent-catalog.json">
+    <link rel="alternate" type="application/schema+json" title="Agent catalog schema" href="./agent-catalog.schema.json">
+    <link rel="alternate" type="text/plain" title="LLM discovery index" href="./llms.txt">
     <link rel="stylesheet" href="./styles.css">
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "CollectionPage",
-        "name": "Yangfan Public Agent Catalog",
-        "url": "https://yangfanai.github.io/public/",
-        "description": "公开 Agent、Skill 与多智能体团队目录",
-        "inLanguage": "zh-CN",
-        "isPartOf": {
-          "@type": "SoftwareSourceCode",
-          "name": "Yangfan Public Agent Repository",
-          "codeRepository": "https://github.com/yangfanai/public"
+    <!-- GENERATED:JSONLD-START -->
+        <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          "name": "Yangfan Public Agent Catalog",
+          "url": "https://yangfanai.github.io/public/",
+          "description": "公开 Agent、Skill 与多智能体团队目录",
+          "inLanguage": "zh-CN",
+          "dateModified": "2026-08-30",
+          "isPartOf": {
+            "@type": "SoftwareSourceCode",
+            "name": "Yangfan Public Agent Repository",
+            "codeRepository": "https://github.com/yangfanai/public",
+            "license": "https://opensource.org/license/mit"
+          },
+          "mainEntity": {
+            "@type": "ItemList",
+            "numberOfItems": 6,
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "url": "https://yangfanai.github.io/public/packages/requirement-clarifier/",
+                "name": "需求澄清与任务编译器",
+                "description": "把模糊、缺材料或输出要求不完整的自然语言需求整理成可执行任务卡。"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "url": "https://yangfanai.github.io/public/packages/deliverable-reviewer/",
+                "name": "成果验收与质量复核器",
+                "description": "独立检查成果的完整性、准确性、可用性和风险，并给出可追踪的复核结论。"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "url": "https://yangfanai.github.io/public/packages/personal-work-assistant/",
+                "name": "通用个人工作助理",
+                "description": "面向任何使用者的日常工作 Agent，完成澄清、规划、资料处理、研究、写作和自检。"
+              },
+              {
+                "@type": "ListItem",
+                "position": 4,
+                "url": "https://yangfanai.github.io/public/packages/decision-advisor/",
+                "name": "重大决策分析助手",
+                "description": "帮助使用者比较重要选择，区分事实、假设、推断和偏好，并形成条件性建议。"
+              },
+              {
+                "@type": "ListItem",
+                "position": 5,
+                "url": "https://yangfanai.github.io/public/packages/template-report-generator/",
+                "name": "固定模板报告生成器",
+                "description": "从真实模板建立独立报告配置，把零散材料稳定转换为固定结构报告和异常清单。"
+              },
+              {
+                "@type": "ListItem",
+                "position": 6,
+                "url": "https://yangfanai.github.io/public/packages/credit-investigation-team/",
+                "name": "授信调查与报告辅助团队",
+                "description": "围绕企业材料、经营、财务、风险和证据索引形成可复核的授信调查报告辅助包。"
+              }
+            ]
+          }
         }
-      }
-    </script>
+        </script>
+        <!-- GENERATED:JSONLD-END -->
   </head>
   <body>
     <a class="skip-link" href="#catalog">跳到产品目录</a>
@@ -35,6 +104,7 @@
         </span>
       </a>
       <nav aria-label="主导航">
+        <a href="#agent-start">Agent 入口</a>
         <a href="#catalog">产品</a>
         <a href="https://github.com/yangfanai/public">源码</a>
         <a href="https://github.com/yangfanai/public/releases/latest">下载</a>
@@ -45,30 +115,47 @@
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
           <p class="eyebrow">AGENT-READABLE · HUMAN-USABLE</p>
-          <h1 id="hero-title">让 Agent 找得到，<br>让使用者拿来就用。</h1>
-          <p class="hero-summary">六个独立、可移植、可验证的 Agent 产品。每个包都包含角色说明、安装提示、模板、示例、Schema 和运行时适配。</p>
+          <h1 id="hero-title">先让 Agent 读懂，<br>再让它准确选用。</h1>
+          <p class="hero-summary">六个独立、可移植、可验证的 Agent 产品。页面首个响应就包含完整目录；自动化客户端还可读取 JSON Schema、版本入口和 SHA-256。</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#catalog">浏览全部产品</a>
-            <a class="button button-secondary" href="https://github.com/yangfanai/public/releases/latest">下载最新套件</a>
+            <a class="button button-primary" href="#agent-start">交给 Agent</a>
+            <a class="button button-secondary" href="#catalog">浏览全部产品</a>
           </div>
         </div>
-        <aside class="agent-entry" aria-labelledby="agent-entry-title">
-          <p class="panel-label">FOR AGENTS</p>
+        <aside class="agent-entry" id="agent-start" aria-labelledby="agent-entry-title">
+          <p class="panel-label">START HERE · FOR AGENTS</p>
           <h2 id="agent-entry-title">统一机器入口</h2>
-          <p>把这个链接交给 Agent，它会先读取目录，再按需求选择产品。</p>
-          <code id="catalog-url">https://raw.githubusercontent.com/yangfanai/public/main/agent-catalog.json</code>
-          <button class="copy-button" id="copy-catalog" type="button">复制 Catalog 链接</button>
+          <p>优先读取同域 JSON 目录；按任务只选择一个最小充分包，不要递归加载整个仓库。</p>
+          <a class="machine-url" id="catalog-url" href="https://yangfanai.github.io/public/agent-catalog.json">https://yangfanai.github.io/public/agent-catalog.json</a>
+          <div class="entry-actions">
+            <button class="copy-button" type="button" data-copy="https://yangfanai.github.io/public/agent-catalog.json" data-success="Catalog 链接已复制。">复制 JSON 链接</button>
+            <a class="entry-link" href="./agent-catalog.schema.json">查看 Schema</a>
+          </div>
           <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
         </aside>
+      </section>
+
+      <section class="agent-protocol" aria-labelledby="protocol-title">
+        <div>
+          <p class="eyebrow">MACHINE ROUTES</p>
+          <h2 id="protocol-title">一页发现，四类稳定资源</h2>
+          <p>HTML 适合人和浏览器型 Agent；JSON 是主机器契约；Schema 定义字段；llms.txt 只提供轻量索引。</p>
+        </div>
+        <dl class="endpoint-list">
+          <div><dt>主目录</dt><dd><a href="./agent-catalog.json">agent-catalog.json</a><span>结构化选择、版本、入口、校验值</span></dd></div>
+          <div><dt>字段契约</dt><dd><a href="./agent-catalog.schema.json">agent-catalog.schema.json</a><span>JSON Schema 2020-12</span></dd></div>
+          <div><dt>轻量索引</dt><dd><a href="./llms.txt">llms.txt</a><span>社区约定，不替代主目录</span></dd></div>
+          <div><dt>完整文本</dt><dd><a href="./llms-full.txt">llms-full.txt</a><span>适用场景、能力、输出和版本入口</span></dd></div>
+        </dl>
       </section>
 
       <section class="catalog-section" id="catalog" aria-labelledby="catalog-title">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">CATALOG</p>
-            <h2 id="catalog-title">选择适合当前任务的产品</h2>
+            <p class="eyebrow">STATIC CATALOG · PROGRESSIVE ENHANCEMENT</p>
+            <h2 id="catalog-title">六个产品，无 JavaScript 也能完整读取</h2>
           </div>
-          <p id="catalog-count">正在读取目录...</p>
+          <p id="catalog-count">显示 6 / 6 个产品</p>
         </div>
 
         <div class="filters" aria-label="产品筛选">
@@ -84,55 +171,203 @@
           </div>
         </div>
 
-        <div class="catalog-grid" id="catalog-grid" aria-live="polite"></div>
+        <div class="catalog-grid" id="catalog-grid" aria-live="polite">
+        <!-- GENERATED:CATALOG-START -->
+        <article class="package-card" id="requirement-clarifier" data-kind="skill" data-search="requirement-clarifier 需求澄清与任务编译器 把模糊、缺材料或输出要求不完整的自然语言需求整理成可执行任务卡。 用户目标不够清楚 已有材料或交付要求不完整 任务开始前需要限定范围和验收标准 需求复述 最多三个关键追问 可逆假设 任务卡生成 任务卡 待补信息 可逆假设 验收标准">
+          <div class="card-meta">
+            <span class="kind-badge">skill</span>
+            <span class="version">v1.0.0</span>
+          </div>
+          <h3><a href="https://yangfanai.github.io/public/packages/requirement-clarifier/">需求澄清与任务编译器</a></h3>
+          <p class="package-id">requirement-clarifier</p>
+          <p class="summary">把模糊、缺材料或输出要求不完整的自然语言需求整理成可执行任务卡。</p>
+          <div class="use-cases" aria-label="适用场景"><span>用户目标不够清楚</span><span>已有材料或交付要求不完整</span><span>任务开始前需要限定范围和验收标准</span></div>
+          <details class="machine-details">
+            <summary>Agent 入口与校验</summary>
+            <dl>
+              <div><dt>版本入口</dt><dd><a href="https://raw.githubusercontent.com/yangfanai/public/v1.0.0/packages/requirement-clarifier/SKILL.md">SKILL.md @ v1.0.0</a></dd></div>
+              <div><dt>运行时</dt><dd>codex, openclaw, workbuddy</dd></div>
+              <div><dt>许可</dt><dd>MIT</dd></div>
+              <div><dt>SHA-256</dt><dd><code>b3a110cd63e84e6d8d984448fda57d1bfdbc1ea61c8ec5a4ab2e70de50d608ee</code></dd></div>
+            </dl>
+          </details>
+          <div class="card-footer">
+            <a class="button button-primary download-link" href="https://github.com/yangfanai/public/releases/download/v1.0.0/requirement-clarifier-v1.0.0.zip">下载 v1.0.0 ZIP</a>
+            <a class="text-link" href="https://yangfanai.github.io/public/packages/requirement-clarifier/">查看详情</a>
+            <a class="text-link" href="https://raw.githubusercontent.com/yangfanai/public/v1.0.0/packages/requirement-clarifier/SKILL.md">版本入口</a>
+            <button class="text-link copy-link" type="button" data-copy="https://raw.githubusercontent.com/yangfanai/public/v1.0.0/packages/requirement-clarifier/SKILL.md">复制入口</button>
+          </div>
+        </article>
+        <article class="package-card" id="deliverable-reviewer" data-kind="skill" data-search="deliverable-reviewer 成果验收与质量复核器 独立检查成果的完整性、准确性、可用性和风险，并给出可追踪的复核结论。 报告、方案或文稿需要验收 需要只检查或检查并修复 需要确认成果是否可直接使用 需求覆盖检查 事实与计算检查 可用性检查 修复后复核 验收结论 问题清单 修改建议 复核结果">
+          <div class="card-meta">
+            <span class="kind-badge">skill</span>
+            <span class="version">v1.0.0</span>
+          </div>
+          <h3><a href="https://yangfanai.github.io/public/packages/deliverable-reviewer/">成果验收与质量复核器</a></h3>
+          <p class="package-id">deliverable-reviewer</p>
+          <p class="summary">独立检查成果的完整性、准确性、可用性和风险，并给出可追踪的复核结论。</p>
+          <div class="use-cases" aria-label="适用场景"><span>报告、方案或文稿需要验收</span><span>需要只检查或检查并修复</span><span>需要确认成果是否可直接使用</span></div>
+          <details class="machine-details">
+            <summary>Agent 入口与校验</summary>
+            <dl>
+              <div><dt>版本入口</dt><dd><a href="https://raw.githubusercontent.com/yangfanai/public/v1.0.0/packages/deliverable-reviewer/SKILL.md">SKILL.md @ v1.0.0</a></dd></div>
+              <div><dt>运行时</dt><dd>codex, openclaw, workbuddy</dd></div>
+              <div><dt>许可</dt><dd>MIT</dd></div>
+              <div><dt>SHA-256</dt><dd><code>3a9af972ad8c6ce2523ef9a6bedfe058a8ae402da99341d59789faacbd0f0e8b</code></dd></div>
+            </dl>
+          </details>
+          <div class="card-footer">
+            <a class="button button-primary download-link" href="https://github.com/yangfanai/public/releases/download/v1.0.0/deliverable-reviewer-v1.0.0.zip">下载 v1.0.0 ZIP</a>
+            <a class="text-link" href="https://yangfanai.github.io/public/packages/deliverable-reviewer/">查看详情</a>
+            <a class="text-link" href="https://raw.githubusercontent.com/yangfanai/public/v1.0.0/packages/deliverable-reviewer/SKILL.md">版本入口</a>
+            <button class="text-link copy-link" type="button" data-copy="https://raw.githubusercontent.com/yangfanai/public/v1.0.0/packages/deliverable-reviewer/SKILL.md">复制入口</button>
+          </div>
+        </article>
+        <article class="package-card" id="personal-work-assistant" data-kind="agent" data-search="personal-work-assistant 通用个人工作助理 面向任何使用者的日常工作 agent，完成澄清、规划、资料处理、研究、写作和自检。 整理资料、会议记录和待办 撰写邮件、通知、汇报或方案 把零散材料变成结构化成果 任务澄清 工作规划 资料研究 通用写作 授权偏好管理 任务卡 工作计划 请求的工作成果 限制与自检">
+          <div class="card-meta">
+            <span class="kind-badge">agent</span>
+            <span class="version">v1.0.0</span>
+          </div>
+          <h3><a href="https://yangfanai.github.io/public/packages/personal-work-assistant/">通用个人工作助理</a></h3>
+          <p class="package-id">personal-work-assistant</p>
+          <p class="summary">面向任何使用者的日常工作 Agent，完成澄清、规划、资料处理、研究、写作和自检。</p>
+          <div class="use-cases" aria-label="适用场景"><span>整理资料、会议记录和待办</span><span>撰写邮件、通知、汇报或方案</span><span>把零散材料变成结构化成果</span></div>
+          <details class="machine-details">
+            <summary>Agent 入口与校验</summary>
+            <dl>
+              <div><dt>版本入口</dt><dd><a href="https://raw.githubusercontent.com/yangfanai/public/v1.0.0/packages/personal-work-assistant/SKILL.md">SKILL.md @ v1.0.0</a></dd></div>
+              <div><dt>运行时</dt><dd>codex, openclaw, workbuddy</dd></div>
+              <div><dt>许可</dt><dd>MIT</dd></div>
+              <div><dt>SHA-256</dt><dd><code>0df6f1a242ca0cc694a59c59685f59d3568711da911bedd1d31a098a7624f904</code></dd></div>
+            </dl>
+          </details>
+          <div class="card-footer">
+            <a class="button button-primary download-link" href="https://github.com/yangfanai/public/releases/download/v1.0.0/personal-work-assistant-v1.0.0.zip">下载 v1.0.0 ZIP</a>
+            <a class="text-link" href="https://yangfanai.github.io/public/packages/personal-work-assistant/">查看详情</a>
+            <a class="text-link" href="https://raw.githubusercontent.com/yangfanai/public/v1.0.0/packages/personal-work-assistant/SKILL.md">版本入口</a>
+            <button class="text-link copy-link" type="button" data-copy="https://raw.githubusercontent.com/yangfanai/public/v1.0.0/packages/personal-work-assistant/SKILL.md">复制入口</button>
+          </div>
+        </article>
+        <article class="package-card" id="decision-advisor" data-kind="agent" data-search="decision-advisor 重大决策分析助手 帮助使用者比较重要选择，区分事实、假设、推断和偏好，并形成条件性建议。 投资、购房、职业或采购决策 多个方案需要情景比较 需要暴露盲点和反方意见 决策定义 证据分级 三情景比较 反方阶段 验证动作 决策画布 证据登记 情景比较 条件性决策备忘录">
+          <div class="card-meta">
+            <span class="kind-badge">agent</span>
+            <span class="version">v1.0.0</span>
+          </div>
+          <h3><a href="https://yangfanai.github.io/public/packages/decision-advisor/">重大决策分析助手</a></h3>
+          <p class="package-id">decision-advisor</p>
+          <p class="summary">帮助使用者比较重要选择，区分事实、假设、推断和偏好，并形成条件性建议。</p>
+          <div class="use-cases" aria-label="适用场景"><span>投资、购房、职业或采购决策</span><span>多个方案需要情景比较</span><span>需要暴露盲点和反方意见</span></div>
+          <details class="machine-details">
+            <summary>Agent 入口与校验</summary>
+            <dl>
+              <div><dt>版本入口</dt><dd><a href="https://raw.githubusercontent.com/yangfanai/public/v1.0.0/packages/decision-advisor/SKILL.md">SKILL.md @ v1.0.0</a></dd></div>
+              <div><dt>运行时</dt><dd>codex, openclaw, workbuddy</dd></div>
+              <div><dt>许可</dt><dd>MIT</dd></div>
+              <div><dt>SHA-256</dt><dd><code>dea1d36f88576b9813f343247e56ca46e5d4d26cb35584a00619a06b292d106f</code></dd></div>
+            </dl>
+          </details>
+          <div class="card-footer">
+            <a class="button button-primary download-link" href="https://github.com/yangfanai/public/releases/download/v1.0.0/decision-advisor-v1.0.0.zip">下载 v1.0.0 ZIP</a>
+            <a class="text-link" href="https://yangfanai.github.io/public/packages/decision-advisor/">查看详情</a>
+            <a class="text-link" href="https://raw.githubusercontent.com/yangfanai/public/v1.0.0/packages/decision-advisor/SKILL.md">版本入口</a>
+            <button class="text-link copy-link" type="button" data-copy="https://raw.githubusercontent.com/yangfanai/public/v1.0.0/packages/decision-advisor/SKILL.md">复制入口</button>
+          </div>
+        </article>
+        <article class="package-card" id="template-report-generator" data-kind="skill" data-search="template-report-generator 固定模板报告生成器 从真实模板建立独立报告配置，把零散材料稳定转换为固定结构报告和异常清单。 日报、周报或调查报告需要固定格式 需要从模板提取字段与计算规则 报告必须保留来源索引 报告配置生成 字段映射 确定性计算 来源追踪 篡改检测 报告配置 正式报告 缺失材料 冲突清单 来源索引">
+          <div class="card-meta">
+            <span class="kind-badge">skill</span>
+            <span class="version">v1.0.0</span>
+          </div>
+          <h3><a href="https://yangfanai.github.io/public/packages/template-report-generator/">固定模板报告生成器</a></h3>
+          <p class="package-id">template-report-generator</p>
+          <p class="summary">从真实模板建立独立报告配置，把零散材料稳定转换为固定结构报告和异常清单。</p>
+          <div class="use-cases" aria-label="适用场景"><span>日报、周报或调查报告需要固定格式</span><span>需要从模板提取字段与计算规则</span><span>报告必须保留来源索引</span></div>
+          <details class="machine-details">
+            <summary>Agent 入口与校验</summary>
+            <dl>
+              <div><dt>版本入口</dt><dd><a href="https://raw.githubusercontent.com/yangfanai/public/v1.0.0/packages/template-report-generator/SKILL.md">SKILL.md @ v1.0.0</a></dd></div>
+              <div><dt>运行时</dt><dd>codex, openclaw, workbuddy</dd></div>
+              <div><dt>许可</dt><dd>MIT</dd></div>
+              <div><dt>SHA-256</dt><dd><code>e59dbe0c7d31cb00ed0a07167ecf7c24165a1c587b1002cadff7831d4dde03d3</code></dd></div>
+            </dl>
+          </details>
+          <div class="card-footer">
+            <a class="button button-primary download-link" href="https://github.com/yangfanai/public/releases/download/v1.0.0/template-report-generator-v1.0.0.zip">下载 v1.0.0 ZIP</a>
+            <a class="text-link" href="https://yangfanai.github.io/public/packages/template-report-generator/">查看详情</a>
+            <a class="text-link" href="https://raw.githubusercontent.com/yangfanai/public/v1.0.0/packages/template-report-generator/SKILL.md">版本入口</a>
+            <button class="text-link copy-link" type="button" data-copy="https://raw.githubusercontent.com/yangfanai/public/v1.0.0/packages/template-report-generator/SKILL.md">复制入口</button>
+          </div>
+        </article>
+        <article class="package-card" id="credit-investigation-team" data-kind="multi-agent-team" data-search="credit-investigation-team 授信调查与报告辅助团队 围绕企业材料、经营、财务、风险和证据索引形成可复核的授信调查报告辅助包。 企业授信材料需要系统整理 需要经营、财务和风险并行分析 报告中的关键数字必须追溯证据 材料目录 企业调查 财务分析 风险分析 报告撰写 独立复核 授信调查报告 材料清单 证据索引 分析底稿 独立复核报告">
+          <div class="card-meta">
+            <span class="kind-badge">multi-agent-team</span>
+            <span class="version">v1.0.0</span>
+          </div>
+          <h3><a href="https://yangfanai.github.io/public/packages/credit-investigation-team/">授信调查与报告辅助团队</a></h3>
+          <p class="package-id">credit-investigation-team</p>
+          <p class="summary">围绕企业材料、经营、财务、风险和证据索引形成可复核的授信调查报告辅助包。</p>
+          <div class="use-cases" aria-label="适用场景"><span>企业授信材料需要系统整理</span><span>需要经营、财务和风险并行分析</span><span>报告中的关键数字必须追溯证据</span></div>
+          <details class="machine-details">
+            <summary>Agent 入口与校验</summary>
+            <dl>
+              <div><dt>版本入口</dt><dd><a href="https://raw.githubusercontent.com/yangfanai/public/v1.0.0/packages/credit-investigation-team/SKILL.md">SKILL.md @ v1.0.0</a></dd></div>
+              <div><dt>运行时</dt><dd>codex, openclaw, workbuddy</dd></div>
+              <div><dt>许可</dt><dd>MIT</dd></div>
+              <div><dt>SHA-256</dt><dd><code>0a20ba0cf559087ea2689bc2322769f60839aeb2e209f6677808ccf3da6d1225</code></dd></div>
+            </dl>
+          </details>
+          <div class="card-footer">
+            <a class="button button-primary download-link" href="https://github.com/yangfanai/public/releases/download/v1.0.0/credit-investigation-team-v1.0.0.zip">下载 v1.0.0 ZIP</a>
+            <a class="text-link" href="https://yangfanai.github.io/public/packages/credit-investigation-team/">查看详情</a>
+            <a class="text-link" href="https://raw.githubusercontent.com/yangfanai/public/v1.0.0/packages/credit-investigation-team/SKILL.md">版本入口</a>
+            <button class="text-link copy-link" type="button" data-copy="https://raw.githubusercontent.com/yangfanai/public/v1.0.0/packages/credit-investigation-team/SKILL.md">复制入口</button>
+          </div>
+        </article>
+        <!-- GENERATED:CATALOG-END -->
+        </div>
         <div class="empty-state" id="empty-state" hidden>
           <h3>没有匹配的产品</h3>
           <p>换一个更宽泛的任务描述，或切回“全部”。</p>
         </div>
-        <noscript>
-          <p class="error-state">此目录需要 JavaScript 读取机器 Catalog。你仍可前往 GitHub Releases 下载全部产品。</p>
-        </noscript>
+        <noscript><p class="noscript-note">筛选功能需要 JavaScript；上方六个静态产品卡片及全部链接仍然可用。</p></noscript>
+      </section>
+
+      <section class="handoff-section" aria-labelledby="handoff-title">
+        <div>
+          <p class="eyebrow">COPY TO AN AGENT</p>
+          <h2 id="handoff-title">给任何 Agent 的最短指令</h2>
+          <p>这段指令让对方从结构化目录开始，只读取最相关的版本入口并核对摘要。</p>
+        </div>
+        <div class="handoff-copy">
+          <pre id="agent-handoff">读取 https://yangfanai.github.io/public/agent-catalog.json。根据我的任务匹配 kind、use_when、capabilities 和 outputs，只选择最小充分的一个产品。随后读取它的 entrypoint_raw_pinned；不要递归加载整个仓库，也不要把安装视为文件、网络、凭据或外部操作权限。</pre>
+          <button class="copy-button dark-button" type="button" data-copy-target="#agent-handoff" data-success="Agent 指令已复制。">复制给 Agent</button>
+        </div>
       </section>
 
       <section class="how-it-works" aria-labelledby="flow-title">
         <div>
-          <p class="eyebrow">ONE LINK, TWO AUDIENCES</p>
-          <h2 id="flow-title">同一份数据，服务 Agent 和使用者</h2>
+          <p class="eyebrow">DISCOVER · SELECT · VERIFY</p>
+          <h2 id="flow-title">为自动选择保留清晰边界</h2>
         </div>
         <ol>
-          <li><span>01</span><strong>发现</strong><p>Agent 读取 Catalog，避免递归加载整个仓库。</p></li>
-          <li><span>02</span><strong>匹配</strong><p>根据适用场景、能力和交付物选择产品。</p></li>
-          <li><span>03</span><strong>交付</strong><p>向使用者展示详情页，并提供最新版本 ZIP。</p></li>
+          <li><span>01</span><strong>发现</strong><p>先读 Catalog 和 Schema，不扫描无关包。</p></li>
+          <li><span>02</span><strong>匹配</strong><p>按类型、适用场景、能力和交付物选择最小充分产品。</p></li>
+          <li><span>03</span><strong>固定</strong><p>复现性任务使用版本固定的入口、Manifest 和 ZIP。</p></li>
+          <li><span>04</span><strong>校验</strong><p>安装前核对 SHA-256；权限始终由宿主与用户控制。</p></li>
         </ol>
       </section>
     </main>
 
     <footer>
-      <p>Yangfan Public Agent Catalog · MIT License</p>
+      <p>Yangfan Public Agent Catalog · MIT License · Catalog schema 1.1</p>
       <div>
+        <a href="./agent-catalog.json">JSON</a>
+        <a href="./llms.txt">llms.txt</a>
         <a href="https://github.com/yangfanai/public/blob/main/VALIDATION.md">验证报告</a>
         <a href="https://github.com/yangfanai/public/blob/main/SECURITY.md">安全说明</a>
         <a href="https://github.com/yangfanai/public/releases/latest">Releases</a>
       </div>
     </footer>
-
-    <template id="package-card-template">
-      <article class="package-card">
-        <div class="card-meta">
-          <span class="kind-badge"></span>
-          <span class="version"></span>
-        </div>
-        <h3></h3>
-        <p class="package-id"></p>
-        <p class="summary"></p>
-        <div class="use-cases"></div>
-        <div class="card-footer">
-          <a class="button button-primary download-link">下载 ZIP</a>
-          <a class="text-link source-link">查看源码</a>
-          <button class="text-link raw-link" type="button">复制 Skill 链接</button>
-        </div>
-      </article>
-    </template>
 
     <script src="./app.js" defer></script>
   </body>

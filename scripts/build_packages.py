@@ -8,6 +8,7 @@ import sys
 import tempfile
 import hashlib
 import json
+import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -17,9 +18,26 @@ from validate_packages import ROOT, PACKAGES, package_ids, read_version, validat
 DIST = ROOT / "dist"
 SCHEMAS = ROOT / "shared-core" / "schemas"
 SUITE_NAME = "public"
+ZIP_TIMESTAMP = (1980, 1, 1, 0, 0, 0)
 
 
-def build_one(package_id: str) -> Path:
+def write_reproducible_zip(source_root: Path, package_id: str, archive: Path) -> None:
+    """Write a byte-reproducible, platform-neutral package archive."""
+    archive.parent.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_STORED) as handle:
+        for path in sorted(source_root.rglob("*"), key=lambda item: item.as_posix()):
+            if not path.is_file():
+                continue
+            relative = path.relative_to(source_root).as_posix()
+            info = zipfile.ZipInfo(f"{package_id}/{relative}", date_time=ZIP_TIMESTAMP)
+            info.create_system = 3
+            info.compress_type = zipfile.ZIP_STORED
+            file_mode = 0o100755 if path.stat().st_mode & 0o111 else 0o100644
+            info.external_attr = (file_mode & 0xFFFF) << 16
+            handle.writestr(info, path.read_bytes())
+
+
+def build_one(package_id: str, output_dir: Path = DIST) -> Path:
     source = PACKAGES / package_id
     version = read_version(source)
     with tempfile.TemporaryDirectory(prefix=f"{package_id}-") as temp_name:
@@ -33,9 +51,8 @@ def build_one(package_id: str) -> Path:
         errors = validate_package(bundled, run_tests=True)
         if errors:
             raise RuntimeError("; ".join(errors))
-        DIST.mkdir(parents=True, exist_ok=True)
-        archive_base = DIST / f"{package_id}-v{version}"
-        archive = Path(shutil.make_archive(str(archive_base), "zip", temp, package_id))
+        archive = output_dir / f"{package_id}-v{version}.zip"
+        write_reproducible_zip(bundled, package_id, archive)
     return archive
 
 

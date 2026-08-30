@@ -1,99 +1,57 @@
 const state = {
-  catalog: null,
   query: "",
   kind: "all",
 };
 
-const kindLabels = {
-  skill: "Skill",
-  agent: "Agent",
-  "multi-agent-team": "Multi-Agent Team",
-};
-
 const normalize = (value) => String(value || "").toLocaleLowerCase("zh-CN");
+const copyTimers = new WeakMap();
 
-function searchableText(item) {
-  return normalize([
-    item.id,
-    item.name_zh,
-    item.summary,
-    ...item.use_when,
-    ...item.capabilities,
-    ...item.outputs,
-  ].join(" "));
-}
-
-async function copyText(text, statusNode, successMessage) {
+async function copyText(text, button) {
+  const statusNode = document.querySelector("#copy-status");
+  const originalLabel = button.dataset.originalLabel || button.textContent;
+  button.dataset.originalLabel = originalLabel;
+  const successMessage = button.dataset.success || "入口已复制。";
+  let message = successMessage;
   try {
     await navigator.clipboard.writeText(text);
-    statusNode.textContent = successMessage;
   } catch {
-    statusNode.textContent = "复制失败，请手动选择链接。";
+    message = "复制失败，请手动选择文字。";
   }
+  statusNode.textContent = message;
+  button.textContent = message;
+  const previousTimer = copyTimers.get(button);
+  if (previousTimer) window.clearTimeout(previousTimer);
+  const timer = window.setTimeout(() => {
+    button.textContent = originalLabel;
+    copyTimers.delete(button);
+  }, 1800);
+  copyTimers.set(button, timer);
 }
 
-function renderCatalog() {
-  const grid = document.querySelector("#catalog-grid");
-  const emptyState = document.querySelector("#empty-state");
-  const count = document.querySelector("#catalog-count");
-  const template = document.querySelector("#package-card-template");
+function filterCatalog() {
+  const cards = [...document.querySelectorAll(".package-card")];
   const query = normalize(state.query.trim());
-  const items = state.catalog.packages.filter((item) => {
-    const matchesKind = state.kind === "all" || item.kind === state.kind;
-    const matchesQuery = !query || searchableText(item).includes(query);
-    return matchesKind && matchesQuery;
+  let visibleCount = 0;
+
+  cards.forEach((card) => {
+    const matchesKind = state.kind === "all" || card.dataset.kind === state.kind;
+    const matchesQuery = !query || normalize(card.dataset.search).includes(query);
+    const isVisible = matchesKind && matchesQuery;
+    card.hidden = !isVisible;
+    if (isVisible) visibleCount += 1;
   });
 
-  grid.replaceChildren();
-  items.forEach((item) => {
-    const card = template.content.firstElementChild.cloneNode(true);
-    card.id = item.id;
-    card.querySelector(".kind-badge").textContent = kindLabels[item.kind] || item.kind;
-    card.querySelector(".version").textContent = `v${item.version}`;
-    card.querySelector("h3").textContent = item.name_zh;
-    card.querySelector(".package-id").textContent = item.id;
-    card.querySelector(".summary").textContent = item.summary;
-    const useCases = card.querySelector(".use-cases");
-    item.use_when.slice(0, 3).forEach((value) => {
-      const chip = document.createElement("span");
-      chip.textContent = value;
-      useCases.append(chip);
-    });
-    const download = card.querySelector(".download-link");
-    download.href = item.links.download_latest;
-    download.setAttribute("download", "");
-    const source = card.querySelector(".source-link");
-    source.href = item.links.source;
-    const raw = card.querySelector(".raw-link");
-    raw.addEventListener("click", () => copyText(item.links.skill_raw, raw, "已复制"));
-    grid.append(card);
-  });
-
-  count.textContent = `显示 ${items.length} / ${state.catalog.packages.length} 个产品`;
-  emptyState.hidden = items.length !== 0;
-  if (location.hash && !query && state.kind === "all") {
-    requestAnimationFrame(() => document.querySelector(location.hash)?.scrollIntoView({ block: "center" }));
-  }
+  document.querySelector("#catalog-count").textContent = `显示 ${visibleCount} / ${cards.length} 个产品`;
+  document.querySelector("#empty-state").hidden = visibleCount !== 0;
 }
 
-async function init() {
-  const grid = document.querySelector("#catalog-grid");
-  try {
-    const response = await fetch("./catalog.json", { cache: "no-cache" });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    state.catalog = await response.json();
-    renderCatalog();
-  } catch (error) {
-    grid.innerHTML = `<p class="error-state">目录暂时无法加载。请前往 <a href="https://github.com/yangfanai/public/releases/latest">GitHub Releases</a> 下载产品。</p>`;
-    document.querySelector("#catalog-count").textContent = "目录加载失败";
-    console.error(error);
-  }
-
-  document.querySelector("#search").addEventListener("input", (event) => {
+function init() {
+  document.querySelector("#search")?.addEventListener("input", (event) => {
     state.query = event.target.value;
-    renderCatalog();
+    filterCatalog();
   });
-  document.querySelector("#kind-filters").addEventListener("click", (event) => {
+
+  document.querySelector("#kind-filters")?.addEventListener("click", (event) => {
     const button = event.target.closest("[data-kind]");
     if (!button) return;
     state.kind = button.dataset.kind;
@@ -102,13 +60,22 @@ async function init() {
       item.classList.toggle("active", isActive);
       item.setAttribute("aria-pressed", String(isActive));
     });
-    renderCatalog();
+    filterCatalog();
   });
 
-  const catalogUrl = document.querySelector("#catalog-url").textContent;
-  document.querySelector("#copy-catalog").addEventListener("click", () => {
-    copyText(catalogUrl, document.querySelector("#copy-status"), "Catalog 链接已复制。" );
+  document.querySelectorAll("[data-copy], [data-copy-target]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const target = button.dataset.copyTarget
+        ? document.querySelector(button.dataset.copyTarget)?.textContent
+        : button.dataset.copy;
+      if (!target) return;
+      copyText(target.trim(), button);
+    });
   });
+
+  if (location.hash) {
+    requestAnimationFrame(() => document.querySelector(location.hash)?.scrollIntoView({ block: "center" }));
+  }
 }
 
 document.addEventListener("DOMContentLoaded", init);

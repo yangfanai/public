@@ -6,6 +6,12 @@
 - 新增可搜索、可筛选、可直接下载的 GitHub Pages 产品目录。
 - 增加 Catalog 构建、契约校验和自动 Pages 发布工作流。
 - 将公开账号和仓库链接统一为`yangfanai/public`。
+- 将 Catalog 升级到 schema 1.1，增加 JSON Schema、固定版本入口、固定下载地址和发布 ZIP 的 SHA-256。
+- 首页改为静态产品目录，关闭 JavaScript 时仍可读取全部六个产品及真实链接。
+- 新增六个稳定产品详情页、`llms.txt`、`llms-full.txt`和覆盖详情页的 Sitemap。
+- JavaScript 降级为搜索、筛选和复制增强，不再负责首屏产品渲染。
+- 将 ZIP 构建改为字节可复现，并新增 tag、包版本、Catalog 摘要、Manifest 与实际归档的一致性发布闸门。
+- CI 新增真实 JSON Schema 2020-12 校验、恶意 JSON-LD 文本和越界 package ID 负例。
 
 ## 1.0.0 - 2026-08-29
 

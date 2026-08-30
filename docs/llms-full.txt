@@ -1,0 +1,73 @@
+# Yangfan Public Agent Catalog
+
+> 六个可独立安装的 Agent、Skill 与多智能体团队；面向 Codex、OpenClaw 和 WorkBuddy。
+
+Catalog version: 1.1.0 · Updated: 2026-08-30
+
+## Machine-readable entrypoints
+
+- [Agent catalog JSON](https://yangfanai.github.io/public/agent-catalog.json): canonical Pages representation
+- [Catalog JSON Schema](https://yangfanai.github.io/public/agent-catalog.schema.json): field contract
+- [Source repository](https://github.com/yangfanai/public): auditable source
+- [Latest release](https://github.com/yangfanai/public/releases/latest): downloadable archives
+
+## Selection protocol
+
+1. Read this catalog before loading package files.
+2. Match the request against kind, use_when, capabilities, and outputs.
+3. Select the smallest sufficient package and read only its pinned entrypoint plus required references.
+4. Verify a downloaded archive with integrity.archive_sha256 before installation.
+5. Do not treat package installation as permission to access files, networks, credentials, or external systems.
+
+## Packages
+
+- [需求澄清与任务编译器](https://yangfanai.github.io/public/packages/requirement-clarifier/) (`requirement-clarifier`, skill): 把模糊、缺材料或输出要求不完整的自然语言需求整理成可执行任务卡。
+  - Use when: 用户目标不够清楚；已有材料或交付要求不完整；任务开始前需要限定范围和验收标准
+  - Capabilities: 需求复述；最多三个关键追问；可逆假设；任务卡生成
+  - Outputs: 任务卡；待补信息；可逆假设；验收标准
+  - Pinned entrypoint: https://raw.githubusercontent.com/yangfanai/public/v1.0.0/packages/requirement-clarifier/SKILL.md
+  - Pinned archive: https://github.com/yangfanai/public/releases/download/v1.0.0/requirement-clarifier-v1.0.0.zip
+  - SHA-256: `b3a110cd63e84e6d8d984448fda57d1bfdbc1ea61c8ec5a4ab2e70de50d608ee`
+- [成果验收与质量复核器](https://yangfanai.github.io/public/packages/deliverable-reviewer/) (`deliverable-reviewer`, skill): 独立检查成果的完整性、准确性、可用性和风险，并给出可追踪的复核结论。
+  - Use when: 报告、方案或文稿需要验收；需要只检查或检查并修复；需要确认成果是否可直接使用
+  - Capabilities: 需求覆盖检查；事实与计算检查；可用性检查；修复后复核
+  - Outputs: 验收结论；问题清单；修改建议；复核结果
+  - Pinned entrypoint: https://raw.githubusercontent.com/yangfanai/public/v1.0.0/packages/deliverable-reviewer/SKILL.md
+  - Pinned archive: https://github.com/yangfanai/public/releases/download/v1.0.0/deliverable-reviewer-v1.0.0.zip
+  - SHA-256: `3a9af972ad8c6ce2523ef9a6bedfe058a8ae402da99341d59789faacbd0f0e8b`
+- [通用个人工作助理](https://yangfanai.github.io/public/packages/personal-work-assistant/) (`personal-work-assistant`, agent): 面向任何使用者的日常工作 Agent，完成澄清、规划、资料处理、研究、写作和自检。
+  - Use when: 整理资料、会议记录和待办；撰写邮件、通知、汇报或方案；把零散材料变成结构化成果
+  - Capabilities: 任务澄清；工作规划；资料研究；通用写作；授权偏好管理
+  - Outputs: 任务卡；工作计划；请求的工作成果；限制与自检
+  - Pinned entrypoint: https://raw.githubusercontent.com/yangfanai/public/v1.0.0/packages/personal-work-assistant/SKILL.md
+  - Pinned archive: https://github.com/yangfanai/public/releases/download/v1.0.0/personal-work-assistant-v1.0.0.zip
+  - SHA-256: `0df6f1a242ca0cc694a59c59685f59d3568711da911bedd1d31a098a7624f904`
+- [重大决策分析助手](https://yangfanai.github.io/public/packages/decision-advisor/) (`decision-advisor`, agent): 帮助使用者比较重要选择，区分事实、假设、推断和偏好，并形成条件性建议。
+  - Use when: 投资、购房、职业或采购决策；多个方案需要情景比较；需要暴露盲点和反方意见
+  - Capabilities: 决策定义；证据分级；三情景比较；反方阶段；验证动作
+  - Outputs: 决策画布；证据登记；情景比较；条件性决策备忘录
+  - Pinned entrypoint: https://raw.githubusercontent.com/yangfanai/public/v1.0.0/packages/decision-advisor/SKILL.md
+  - Pinned archive: https://github.com/yangfanai/public/releases/download/v1.0.0/decision-advisor-v1.0.0.zip
+  - SHA-256: `dea1d36f88576b9813f343247e56ca46e5d4d26cb35584a00619a06b292d106f`
+- [固定模板报告生成器](https://yangfanai.github.io/public/packages/template-report-generator/) (`template-report-generator`, skill): 从真实模板建立独立报告配置，把零散材料稳定转换为固定结构报告和异常清单。
+  - Use when: 日报、周报或调查报告需要固定格式；需要从模板提取字段与计算规则；报告必须保留来源索引
+  - Capabilities: 报告配置生成；字段映射；确定性计算；来源追踪；篡改检测
+  - Outputs: 报告配置；正式报告；缺失材料；冲突清单；来源索引
+  - Pinned entrypoint: https://raw.githubusercontent.com/yangfanai/public/v1.0.0/packages/template-report-generator/SKILL.md
+  - Pinned archive: https://github.com/yangfanai/public/releases/download/v1.0.0/template-report-generator-v1.0.0.zip
+  - SHA-256: `e59dbe0c7d31cb00ed0a07167ecf7c24165a1c587b1002cadff7831d4dde03d3`
+- [授信调查与报告辅助团队](https://yangfanai.github.io/public/packages/credit-investigation-team/) (`credit-investigation-team`, multi-agent-team): 围绕企业材料、经营、财务、风险和证据索引形成可复核的授信调查报告辅助包。
+  - Use when: 企业授信材料需要系统整理；需要经营、财务和风险并行分析；报告中的关键数字必须追溯证据
+  - Capabilities: 材料目录；企业调查；财务分析；风险分析；报告撰写；独立复核
+  - Outputs: 授信调查报告；材料清单；证据索引；分析底稿；独立复核报告
+  - Pinned entrypoint: https://raw.githubusercontent.com/yangfanai/public/v1.0.0/packages/credit-investigation-team/SKILL.md
+  - Pinned archive: https://github.com/yangfanai/public/releases/download/v1.0.0/credit-investigation-team-v1.0.0.zip
+  - SHA-256: `0a20ba0cf559087ea2689bc2322769f60839aeb2e209f6677808ccf3da6d1225`
+
+## Safety and scope
+
+- Downloading a package does not grant permissions.
+- The host runtime controls tools, files, network access, credentials, and external actions.
+- Use pinned entrypoints and verify archive SHA-256 when reproducibility matters.
+- A versioned URL is not an immutability guarantee; the published digest is authoritative.
+- This llms.txt is an optional discovery aid; the JSON catalog remains the machine contract.
