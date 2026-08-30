@@ -1,10 +1,21 @@
 const state = {
   query: "",
   kind: "all",
+  visibleLimit: 9,
 };
 
+const PAGE_SIZE = 9;
 const normalize = (value) => String(value || "").toLocaleLowerCase("zh-CN");
 const copyTimers = new WeakMap();
+
+function getHashTarget() {
+  if (!location.hash) return null;
+  try {
+    return document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  } catch {
+    return null;
+  }
+}
 
 async function copyText(text, button) {
   const statusNode = document.querySelector("#copy-status");
@@ -31,23 +42,30 @@ async function copyText(text, button) {
 function filterCatalog() {
   const cards = [...document.querySelectorAll(".package-card")];
   const query = normalize(state.query.trim());
-  let visibleCount = 0;
+  let matchedCount = 0;
+  let shownCount = 0;
 
   cards.forEach((card) => {
     const matchesKind = state.kind === "all" || card.dataset.kind === state.kind;
     const matchesQuery = !query || normalize(card.dataset.search).includes(query);
-    const isVisible = matchesKind && matchesQuery;
+    const matches = matchesKind && matchesQuery;
+    if (matches) matchedCount += 1;
+    const isVisible = matches && shownCount < state.visibleLimit;
     card.hidden = !isVisible;
-    if (isVisible) visibleCount += 1;
+    if (isVisible) shownCount += 1;
   });
 
-  document.querySelector("#catalog-count").textContent = `显示 ${visibleCount} / ${cards.length} 个产品`;
-  document.querySelector("#empty-state").hidden = visibleCount !== 0;
+  document.querySelector("#catalog-count").textContent = `显示 ${shownCount} / ${matchedCount} 个公开能力`;
+  document.querySelector("#empty-state").hidden = matchedCount !== 0;
+  document.querySelector("#load-more").hidden = shownCount >= matchedCount;
 }
 
 function init() {
+  const hashTarget = getHashTarget();
+
   document.querySelector("#search")?.addEventListener("input", (event) => {
     state.query = event.target.value;
+    state.visibleLimit = PAGE_SIZE;
     filterCatalog();
   });
 
@@ -55,11 +73,17 @@ function init() {
     const button = event.target.closest("[data-kind]");
     if (!button) return;
     state.kind = button.dataset.kind;
+    state.visibleLimit = PAGE_SIZE;
     document.querySelectorAll(".filter-button").forEach((item) => {
       const isActive = item === button;
       item.classList.toggle("active", isActive);
       item.setAttribute("aria-pressed", String(isActive));
     });
+    filterCatalog();
+  });
+
+  document.querySelector("#load-more")?.addEventListener("click", () => {
+    state.visibleLimit += PAGE_SIZE;
     filterCatalog();
   });
 
@@ -73,8 +97,13 @@ function init() {
     });
   });
 
-  if (location.hash) {
-    requestAnimationFrame(() => document.querySelector(location.hash)?.scrollIntoView({ block: "center" }));
+  if (hashTarget?.classList.contains("package-card")) {
+    state.visibleLimit = Number.POSITIVE_INFINITY;
+  }
+  filterCatalog();
+
+  if (hashTarget) {
+    requestAnimationFrame(() => hashTarget.scrollIntoView({ block: "center" }));
   }
 }
 

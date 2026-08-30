@@ -16,6 +16,7 @@ SCHEMA_PATH = ROOT / "agent-catalog.schema.json"
 PAGES_CATALOGS = (ROOT / "docs" / "catalog.json", ROOT / "docs" / "agent-catalog.json")
 PAGES_SCHEMA = ROOT / "docs" / "agent-catalog.schema.json"
 PAGES_INDEX = ROOT / "docs" / "index.html"
+PAGES_FAVICON = ROOT / "docs" / "favicon.svg"
 PAGES_PACKAGES = ROOT / "docs" / "packages"
 REPOSITORY = "yangfanai/public"
 PAGES_BASE = "https://yangfanai.github.io/public/"
@@ -167,11 +168,20 @@ def validate() -> list[str]:
         static_ids = set(re.findall(r'<article class="package-card" id="([a-z0-9-]+)"', html_text))
         if static_ids != seen:
             errors.append("docs/index.html static catalog is stale; run scripts/build_catalog.py")
-        for required in ("./agent-catalog.json", "./agent-catalog.schema.json", "./llms.txt"):
+        for required in (
+            "./agent-catalog.json",
+            "./agent-catalog.schema.json",
+            "./llms.txt",
+            "./favicon.svg",
+            'id="load-more"',
+            f"共收录 {len(entries)} 个公开能力",
+        ):
             if required not in html_text:
                 errors.append(f"docs/index.html missing machine entry: {required}")
     else:
         errors.append("missing docs/index.html")
+    if not PAGES_FAVICON.is_file():
+        errors.append("missing docs/favicon.svg")
 
     for filename in ("llms.txt", "llms-full.txt"):
         path = ROOT / "docs" / filename

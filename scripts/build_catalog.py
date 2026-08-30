@@ -19,7 +19,16 @@ CATALOG_START = "<!-- GENERATED:CATALOG-START -->"
 CATALOG_END = "<!-- GENERATED:CATALOG-END -->"
 JSONLD_START = "<!-- GENERATED:JSONLD-START -->"
 JSONLD_END = "<!-- GENERATED:JSONLD-END -->"
+HERO_META_START = "<!-- GENERATED:HERO-META-START -->"
+HERO_META_END = "<!-- GENERATED:HERO-META-END -->"
+CATALOG_COUNT_START = "<!-- GENERATED:CATALOG-COUNT-START -->"
+CATALOG_COUNT_END = "<!-- GENERATED:CATALOG-COUNT-END -->"
 PACKAGE_ID_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+KIND_LABELS = {
+    "skill": "Skill",
+    "agent": "Agent",
+    "multi-agent-team": "智能体团队",
+}
 
 
 def esc(value: object) -> str:
@@ -83,7 +92,7 @@ def replace_generated(source: str, start: str, end: str, generated: str) -> str:
     return updated
 
 
-def render_card(package: dict) -> str:
+def render_card(package: dict, position: int) -> str:
     links = package["links"]
     search_text = " ".join(
         [
@@ -95,33 +104,44 @@ def render_card(package: dict) -> str:
             *package["outputs"],
         ]
     ).lower()
-    cases = "".join(f"<span>{esc(value)}</span>" for value in package["use_when"][:3])
-    runtime = ", ".join(package["runtimes"])
+    output_summary = "、".join(package["outputs"][:2])
+    runtime = " · ".join(package["runtimes"])
+    kind_label = KIND_LABELS.get(package["kind"], package["kind"])
     return f'''        <article class="package-card" id="{esc(package['id'])}" data-kind="{esc(package['kind'])}" data-search="{esc(search_text)}">
           <div class="card-meta">
-            <span class="kind-badge">{esc(package['kind'])}</span>
-            <span class="version">v{esc(package['version'])}</span>
+            <span class="catalog-index">{position:02d}</span>
+            <span class="kind-badge">{esc(kind_label)}</span>
+            <span class="validation-badge">已校验</span>
           </div>
-          <h3><a href="{esc(links['page'])}">{esc(package['name_zh'])}</a></h3>
-          <p class="package-id">{esc(package['id'])}</p>
-          <p class="summary">{esc(package['summary'])}</p>
-          <div class="use-cases" aria-label="适用场景">{cases}</div>
-          <details class="machine-details">
-            <summary>Agent 入口与校验</summary>
-            <dl>
-              <div><dt>版本入口</dt><dd><a href="{esc(links['entrypoint_raw_pinned'])}">SKILL.md @ v{esc(package['version'])}</a></dd></div>
-              <div><dt>运行时</dt><dd>{esc(runtime)}</dd></div>
-              <div><dt>许可</dt><dd>{esc(package['license'])}</dd></div>
-              <div><dt>SHA-256</dt><dd><code>{esc(package['integrity']['archive_sha256'])}</code></dd></div>
+          <div class="card-copy">
+            <h3><a href="{esc(links['page'])}">{esc(package['name_zh'])}</a></h3>
+            <p class="package-id">{esc(package['id'])} · v{esc(package['version'])}</p>
+            <p class="summary">{esc(package['summary'])}</p>
+            <dl class="card-brief">
+              <div><dt>适用</dt><dd>{esc(package['use_when'][0])}</dd></div>
+              <div><dt>产出</dt><dd>{esc(output_summary)}</dd></div>
             </dl>
-          </details>
+          </div>
           <div class="card-footer">
-            <a class="button button-primary download-link" href="{esc(links['download_pinned'])}">下载 v{esc(package['version'])} ZIP</a>
-            <a class="text-link" href="{esc(links['page'])}">查看详情</a>
-            <a class="text-link" href="{esc(links['entrypoint_raw_pinned'])}">版本入口</a>
-            <button class="text-link copy-link" type="button" data-copy="{esc(links['entrypoint_raw_pinned'])}">复制入口</button>
+            <span class="card-runtime">{esc(runtime)}</span>
+            <div class="card-actions">
+              <a class="card-primary" href="{esc(links['page'])}">查看能力 <span aria-hidden="true">›</span></a>
+              <button class="text-link copy-link" type="button" data-copy="{esc(links['entrypoint_raw_pinned'])}">复制入口</button>
+            </div>
           </div>
         </article>'''
+
+
+def render_hero_meta(catalog: dict) -> str:
+    return (
+        f'          <p class="hero-facts">持续更新 · {len(catalog["packages"])} 个公开能力'
+        '<span aria-hidden="true">｜</span>Skill / Agent / Team'
+        '<span aria-hidden="true">｜</span>MIT License</p>'
+    )
+
+
+def render_catalog_count(catalog: dict) -> str:
+    return f'          <p id="catalog-count">共收录 {len(catalog["packages"])} 个公开能力</p>'
 
 
 def render_jsonld(catalog: dict) -> str:
@@ -186,10 +206,19 @@ def render_package_page(catalog: dict, package: dict) -> str:
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{esc(package['name_zh'])} · Yangfan Public Agent Catalog</title>
+    <title>{esc(package['name_zh'])}｜公开 Agent 能力库｜YangFan AI</title>
     <meta name="description" content="{esc(package['summary'])}">
     <meta name="robots" content="index,follow,max-snippet:-1">
+    <meta name="theme-color" content="#ffffff">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{esc(package['name_zh'])}｜YangFan AI">
+    <meta property="og:description" content="{esc(package['summary'])}">
+    <meta property="og:url" content="{esc(links['page'])}">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="{esc(package['name_zh'])}｜YangFan AI">
+    <meta name="twitter:description" content="{esc(package['summary'])}">
     <link rel="canonical" href="{esc(links['page'])}">
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
     <link rel="alternate" type="application/json" title="Agent catalog" href="../../agent-catalog.json">
     <link rel="alternate" type="text/markdown" title="Pinned Agent entrypoint" href="{esc(links['entrypoint_raw_pinned'])}">
     <link rel="stylesheet" href="../../styles.css">
@@ -199,15 +228,15 @@ def render_package_page(catalog: dict, package: dict) -> str:
   </head>
   <body>
     <header class="site-header compact-header">
-      <a class="brand" href="../../" aria-label="返回全部产品">
-        <span class="brand-mark">YF</span>
-        <span><strong>Public Agent Catalog</strong><small>Agent package detail</small></span>
+      <a class="brand" href="../../" aria-label="返回全部能力">
+        <img class="brand-mark" src="../../favicon.svg" alt="" aria-hidden="true">
+        <span class="brand-copy"><strong>YangFan AI</strong><small>公开 Agent 能力库</small></span>
       </a>
-      <nav aria-label="详情页导航"><a href="../../">全部产品</a><a href="{esc(links['source'])}">源码</a></nav>
+      <nav aria-label="详情页导航"><a href="../../">全部能力</a><a href="{esc(links['source'])}">源码</a></nav>
     </header>
     <main class="package-page">
       <article class="package-hero">
-        <p class="eyebrow">{esc(package['kind'])} · v{esc(package['version'])}</p>
+        <p class="eyebrow">{esc(KIND_LABELS.get(package['kind'], package['kind']))} · v{esc(package['version'])} · 已校验</p>
         <h1>{esc(package['name_zh'])}</h1>
         <p class="hero-summary">{esc(package['summary'])}</p>
         <div class="hero-actions">
@@ -243,7 +272,7 @@ def render_package_page(catalog: dict, package: dict) -> str:
         <p class="security-note">安全边界：下载或安装不会自动授予文件、网络、凭据、发布、支付或外部系统权限；实际权限由宿主运行时和用户授权决定。</p>
       </section>
     </main>
-    <footer><p>Yangfan Public Agent Catalog · MIT License</p><div><a href="../../agent-catalog.json">JSON Catalog</a><a href="../../llms.txt">llms.txt</a></div></footer>
+    <footer><p>YangFan AI · 公开 Agent 能力库 · MIT License</p><div><a href="../../agent-catalog.json">JSON Catalog</a><a href="../../llms.txt">llms.txt</a></div></footer>
   </body>
 </html>'''
 
@@ -252,7 +281,7 @@ def render_llms(catalog: dict, full: bool = False) -> str:
     lines = [
         f"# {catalog['name']}",
         "",
-        "> 六个可独立安装的 Agent、Skill 与多智能体团队；面向 Codex、OpenClaw 和 WorkBuddy。",
+        f"> {len(catalog['packages'])} 个可独立安装的 Agent、Skill 与多智能体团队；面向 Codex、OpenClaw 和 WorkBuddy。",
         "",
         f"Catalog version: {catalog['catalog_version']} · Updated: {catalog['updated_at']}",
         "",
@@ -333,9 +362,16 @@ def main() -> int:
             shutil.rmtree(directory)
 
     index_html = INDEX.read_text(encoding="utf-8")
-    cards = "\n".join(render_card(package) for package in catalog["packages"])
+    cards = "\n".join(
+        render_card(package, position)
+        for position, package in enumerate(catalog["packages"], start=1)
+    )
     index_html = replace_generated(index_html, CATALOG_START, CATALOG_END, cards)
     index_html = replace_generated(index_html, JSONLD_START, JSONLD_END, render_jsonld(catalog))
+    index_html = replace_generated(index_html, HERO_META_START, HERO_META_END, render_hero_meta(catalog))
+    index_html = replace_generated(
+        index_html, CATALOG_COUNT_START, CATALOG_COUNT_END, render_catalog_count(catalog)
+    )
     write_text(INDEX, index_html)
     print(f"CATALOG BUILT: {len(catalog.get('packages', []))} packages and Agent-first Pages artifacts")
     return 0

@@ -120,6 +120,16 @@ class SuiteContractTests(unittest.TestCase):
         )
         self.assertIn("literal \\g<0> \\q", replaced)
 
+    def test_catalog_builder_renders_scalable_counts_and_order(self):
+        builder = load_catalog_builder()
+        synthetic = {"packages": [{} for _ in range(12)]}
+        self.assertIn("12 个公开能力", builder.render_hero_meta(synthetic))
+        self.assertIn("共收录 12 个公开能力", builder.render_catalog_count(synthetic))
+        catalog = json.loads((ROOT / "agent-catalog.json").read_text())
+        rendered = builder.render_card(catalog["packages"][0], 17)
+        self.assertIn('<span class="catalog-index">17</span>', rendered)
+        self.assertIn('class="validation-badge">已校验', rendered)
+
     def test_catalog_builder_rejects_unsafe_package_ids(self):
         builder = load_catalog_builder()
         with self.assertRaisesRegex(ValueError, "unsafe package id"):
@@ -218,6 +228,9 @@ class SuiteContractTests(unittest.TestCase):
         html = (ROOT / "docs" / "index.html").read_text()
         app = (ROOT / "docs" / "app.js").read_text()
         self.assertNotIn("fetch(", app)
+        self.assertIn("const PAGE_SIZE = 9", app)
+        self.assertIn('#load-more', app)
+        self.assertIn('./favicon.svg', html)
         self.assertIn("./agent-catalog.json", html)
         self.assertIn("./agent-catalog.schema.json", html)
         self.assertIn("./llms.txt", html)
@@ -242,6 +255,7 @@ class SuiteContractTests(unittest.TestCase):
             self.assertIn(entry["summary"], detail_text)
             self.assertIn(entry["links"]["download_pinned"], detail_text)
             self.assertIn(entry["integrity"]["archive_sha256"], detail_text)
+            self.assertIn('../../favicon.svg', detail_text)
 
 
 if __name__ == "__main__":

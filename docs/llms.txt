@@ -1,6 +1,6 @@
 # Yangfan Public Agent Catalog
 
-> 六个可独立安装的 Agent、Skill 与多智能体团队；面向 Codex、OpenClaw 和 WorkBuddy。
+> 6 个可独立安装的 Agent、Skill 与多智能体团队；面向 Codex、OpenClaw 和 WorkBuddy。
 
 Catalog version: 1.1.0 · Updated: 2026-08-30
 

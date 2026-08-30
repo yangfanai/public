@@ -5,7 +5,7 @@
 [![Release](https://img.shields.io/github/v/release/yangfanai/public)](https://github.com/yangfanai/public/releases/latest)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-面向公开分享的六个独立智能体产品。每个产品都可以单独安装、单独运行并完成其承诺的工作；组合安装只提供可选增强，不形成硬依赖。
+面向公开分享的独立智能体产品目录，当前收录六个产品并可持续扩展。每个产品都可以单独安装、单独运行并完成其承诺的工作；组合安装只提供可选增强，不形成硬依赖。
 
 最新可安装 ZIP 请从[GitHub Releases](https://github.com/yangfanai/public/releases/latest)下载。仓库中的`packages/`保存可审查源码，发布附件由固定构建脚本从源码生成。
 
@@ -20,7 +20,7 @@
 
 其他 Agent 应先读取`agent-catalog.json`，按`kind`、`use_when`、`capabilities`和`outputs`选择最小充分产品，再读取`entrypoint_raw_pinned`。下载时优先使用`download_pinned`并核对`integrity.archive_sha256`。不要递归加载整个仓库，也不要把安装视为任何权限授权。
 
-Pages 首页在首个 HTML 响应中静态包含全部六个产品，因此无 JavaScript 抓取器也能读取名称、用途、版本入口和下载链接。每个产品另有稳定详情页；JavaScript 只用于搜索、筛选和复制增强。版本 URL 不等同于不可变发布，复现性以发布的 SHA-256 为准。
+Pages 首页在首个 HTML 响应中静态包含全部产品，因此无 JavaScript 抓取器也能读取名称、用途、版本入口和下载链接。每个产品另有稳定详情页；JavaScript 只用于搜索、筛选、分批展示和复制增强。产品数量、首页编号与统计文案均由 Catalog 自动生成。版本 URL 不等同于不可变发布，复现性以发布的 SHA-256 为准。
 
 ## Products
 
