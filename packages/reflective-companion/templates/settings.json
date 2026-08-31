@@ -1,0 +1,7 @@
+{
+  "schema_version": "1.0",
+  "memory_enabled": true,
+  "save_transcripts": false,
+  "external_sync": false,
+  "sensitive_memory_requires_confirmation": true
+}

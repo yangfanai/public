@@ -19,6 +19,15 @@ DIST = ROOT / "dist"
 SCHEMAS = ROOT / "shared-core" / "schemas"
 SUITE_NAME = "public"
 ZIP_TIMESTAMP = (1980, 1, 1, 0, 0, 0)
+SUITE_VERSION_FILE = ROOT / "VERSION"
+
+
+def clean_transient_files(root: Path) -> None:
+    for cache_dir in root.rglob("__pycache__"):
+        shutil.rmtree(cache_dir)
+    for pattern in ("*.pyc", ".DS_Store"):
+        for path in root.rglob(pattern):
+            path.unlink()
 
 
 def write_reproducible_zip(source_root: Path, package_id: str, archive: Path) -> None:
@@ -51,6 +60,7 @@ def build_one(package_id: str, output_dir: Path = DIST) -> Path:
         errors = validate_package(bundled, run_tests=True)
         if errors:
             raise RuntimeError("; ".join(errors))
+        clean_transient_files(bundled)
         archive = output_dir / f"{package_id}-v{version}.zip"
         write_reproducible_zip(bundled, package_id, archive)
     return archive
@@ -59,10 +69,9 @@ def build_one(package_id: str, output_dir: Path = DIST) -> Path:
 def main() -> int:
     built: list[Path] = []
     ids = package_ids()
-    versions = {read_version(PACKAGES / package_id) for package_id in ids}
-    if len(versions) != 1:
-        raise RuntimeError(f"package versions must match for a suite release: {sorted(versions)}")
-    suite_version = versions.pop()
+    suite_version = SUITE_VERSION_FILE.read_text(encoding="utf-8").strip()
+    if not suite_version:
+        raise RuntimeError("VERSION must not be empty")
     for package_id in ids:
         built.append(build_one(package_id))
     records = []

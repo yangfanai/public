@@ -1,8 +1,8 @@
 {
   "$schema": "https://yangfanai.github.io/public/agent-catalog.schema.json",
   "schema_version": "1.1",
-  "catalog_version": "1.1.0",
-  "updated_at": "2026-08-30",
+  "catalog_version": "1.2.0",
+  "updated_at": "2026-08-31",
   "catalog_id": "yangfanai-public-agent-catalog",
   "name": "Yangfan Public Agent Catalog",
   "language": "zh-CN",
@@ -13,6 +13,7 @@
   "schema_url": "https://yangfanai.github.io/public/agent-catalog.schema.json",
   "llms_txt_url": "https://yangfanai.github.io/public/llms.txt",
   "release_url": "https://github.com/yangfanai/public/releases/latest",
+  "release_tag": "v1.1.0",
   "license": "MIT",
   "compatibility": {
     "minor_versions_are_additive": true,
@@ -71,21 +72,21 @@
       },
       "integrity": {
         "algorithm": "sha256",
-        "archive_sha256": "b3a110cd63e84e6d8d984448fda57d1bfdbc1ea61c8ec5a4ab2e70de50d608ee"
+        "archive_sha256": "274030f684d89f4cedf33bafc051438da698e0cf4d58d9f7f2edbf2cd01942ad"
       },
       "links": {
         "page": "https://yangfanai.github.io/public/packages/requirement-clarifier/",
         "collection_anchor": "https://yangfanai.github.io/public/#requirement-clarifier",
         "source": "https://github.com/yangfanai/public/tree/main/packages/requirement-clarifier",
         "entrypoint_raw": "https://raw.githubusercontent.com/yangfanai/public/main/packages/requirement-clarifier/SKILL.md",
-        "entrypoint_raw_pinned": "https://raw.githubusercontent.com/yangfanai/public/v1.0.0/packages/requirement-clarifier/SKILL.md",
+        "entrypoint_raw_pinned": "https://raw.githubusercontent.com/yangfanai/public/v1.1.0/packages/requirement-clarifier/SKILL.md",
         "skill_raw": "https://raw.githubusercontent.com/yangfanai/public/main/packages/requirement-clarifier/SKILL.md",
-        "skill_raw_pinned": "https://raw.githubusercontent.com/yangfanai/public/v1.0.0/packages/requirement-clarifier/SKILL.md",
+        "skill_raw_pinned": "https://raw.githubusercontent.com/yangfanai/public/v1.1.0/packages/requirement-clarifier/SKILL.md",
         "manifest_raw": "https://raw.githubusercontent.com/yangfanai/public/main/packages/requirement-clarifier/package.yaml",
-        "manifest_raw_pinned": "https://raw.githubusercontent.com/yangfanai/public/v1.0.0/packages/requirement-clarifier/package.yaml",
+        "manifest_raw_pinned": "https://raw.githubusercontent.com/yangfanai/public/v1.1.0/packages/requirement-clarifier/package.yaml",
         "download_latest": "https://github.com/yangfanai/public/releases/latest/download/requirement-clarifier-v1.0.0.zip",
-        "download_pinned": "https://github.com/yangfanai/public/releases/download/v1.0.0/requirement-clarifier-v1.0.0.zip",
-        "checksums": "https://github.com/yangfanai/public/releases/download/v1.0.0/SHA256SUMS.txt"
+        "download_pinned": "https://github.com/yangfanai/public/releases/download/v1.1.0/requirement-clarifier-v1.0.0.zip",
+        "checksums": "https://github.com/yangfanai/public/releases/download/v1.1.0/SHA256SUMS.txt"
       }
     },
     {
@@ -128,21 +129,21 @@
       },
       "integrity": {
         "algorithm": "sha256",
-        "archive_sha256": "3a9af972ad8c6ce2523ef9a6bedfe058a8ae402da99341d59789faacbd0f0e8b"
+        "archive_sha256": "721c51a8720d4c98ecb86cc4490f429efc8b74fdfd3a3025571af53e3bd35e2b"
       },
       "links": {
         "page": "https://yangfanai.github.io/public/packages/deliverable-reviewer/",
         "collection_anchor": "https://yangfanai.github.io/public/#deliverable-reviewer",
         "source": "https://github.com/yangfanai/public/tree/main/packages/deliverable-reviewer",
         "entrypoint_raw": "https://raw.githubusercontent.com/yangfanai/public/main/packages/deliverable-reviewer/SKILL.md",
-        "entrypoint_raw_pinned": "https://raw.githubusercontent.com/yangfanai/public/v1.0.0/packages/deliverable-reviewer/SKILL.md",
+        "entrypoint_raw_pinned": "https://raw.githubusercontent.com/yangfanai/public/v1.1.0/packages/deliverable-reviewer/SKILL.md",
         "skill_raw": "https://raw.githubusercontent.com/yangfanai/public/main/packages/deliverable-reviewer/SKILL.md",
-        "skill_raw_pinned": "https://raw.githubusercontent.com/yangfanai/public/v1.0.0/packages/deliverable-reviewer/SKILL.md",
+        "skill_raw_pinned": "https://raw.githubusercontent.com/yangfanai/public/v1.1.0/packages/deliverable-reviewer/SKILL.md",
         "manifest_raw": "https://raw.githubusercontent.com/yangfanai/public/main/packages/deliverable-reviewer/package.yaml",
-        "manifest_raw_pinned": "https://raw.githubusercontent.com/yangfanai/public/v1.0.0/packages/deliverable-reviewer/package.yaml",
+        "manifest_raw_pinned": "https://raw.githubusercontent.com/yangfanai/public/v1.1.0/packages/deliverable-reviewer/package.yaml",
         "download_latest": "https://github.com/yangfanai/public/releases/latest/download/deliverable-reviewer-v1.0.0.zip",
-        "download_pinned": "https://github.com/yangfanai/public/releases/download/v1.0.0/deliverable-reviewer-v1.0.0.zip",
-        "checksums": "https://github.com/yangfanai/public/releases/download/v1.0.0/SHA256SUMS.txt"
+        "download_pinned": "https://github.com/yangfanai/public/releases/download/v1.1.0/deliverable-reviewer-v1.0.0.zip",
+        "checksums": "https://github.com/yangfanai/public/releases/download/v1.1.0/SHA256SUMS.txt"
       }
     },
     {
@@ -186,21 +187,21 @@
       },
       "integrity": {
         "algorithm": "sha256",
-        "archive_sha256": "0df6f1a242ca0cc694a59c59685f59d3568711da911bedd1d31a098a7624f904"
+        "archive_sha256": "ad40cf2c2d428073072b708c4d938395930fa8d7d9a89ff5baa9f0e1bd789c44"
       },
       "links": {
         "page": "https://yangfanai.github.io/public/packages/personal-work-assistant/",
         "collection_anchor": "https://yangfanai.github.io/public/#personal-work-assistant",
         "source": "https://github.com/yangfanai/public/tree/main/packages/personal-work-assistant",
         "entrypoint_raw": "https://raw.githubusercontent.com/yangfanai/public/main/packages/personal-work-assistant/SKILL.md",
-        "entrypoint_raw_pinned": "https://raw.githubusercontent.com/yangfanai/public/v1.0.0/packages/personal-work-assistant/SKILL.md",
+        "entrypoint_raw_pinned": "https://raw.githubusercontent.com/yangfanai/public/v1.1.0/packages/personal-work-assistant/SKILL.md",
         "skill_raw": "https://raw.githubusercontent.com/yangfanai/public/main/packages/personal-work-assistant/SKILL.md",
-        "skill_raw_pinned": "https://raw.githubusercontent.com/yangfanai/public/v1.0.0/packages/personal-work-assistant/SKILL.md",
+        "skill_raw_pinned": "https://raw.githubusercontent.com/yangfanai/public/v1.1.0/packages/personal-work-assistant/SKILL.md",
         "manifest_raw": "https://raw.githubusercontent.com/yangfanai/public/main/packages/personal-work-assistant/package.yaml",
-        "manifest_raw_pinned": "https://raw.githubusercontent.com/yangfanai/public/v1.0.0/packages/personal-work-assistant/package.yaml",
+        "manifest_raw_pinned": "https://raw.githubusercontent.com/yangfanai/public/v1.1.0/packages/personal-work-assistant/package.yaml",
         "download_latest": "https://github.com/yangfanai/public/releases/latest/download/personal-work-assistant-v1.0.0.zip",
-        "download_pinned": "https://github.com/yangfanai/public/releases/download/v1.0.0/personal-work-assistant-v1.0.0.zip",
-        "checksums": "https://github.com/yangfanai/public/releases/download/v1.0.0/SHA256SUMS.txt"
+        "download_pinned": "https://github.com/yangfanai/public/releases/download/v1.1.0/personal-work-assistant-v1.0.0.zip",
+        "checksums": "https://github.com/yangfanai/public/releases/download/v1.1.0/SHA256SUMS.txt"
       }
     },
     {
@@ -244,21 +245,21 @@
       },
       "integrity": {
         "algorithm": "sha256",
-        "archive_sha256": "dea1d36f88576b9813f343247e56ca46e5d4d26cb35584a00619a06b292d106f"
+        "archive_sha256": "52d06ce1f72965de9d8a74afdede5da1511550131b0910617fd469c1e8ae7ef3"
       },
       "links": {
         "page": "https://yangfanai.github.io/public/packages/decision-advisor/",
         "collection_anchor": "https://yangfanai.github.io/public/#decision-advisor",
         "source": "https://github.com/yangfanai/public/tree/main/packages/decision-advisor",
         "entrypoint_raw": "https://raw.githubusercontent.com/yangfanai/public/main/packages/decision-advisor/SKILL.md",
-        "entrypoint_raw_pinned": "https://raw.githubusercontent.com/yangfanai/public/v1.0.0/packages/decision-advisor/SKILL.md",
+        "entrypoint_raw_pinned": "https://raw.githubusercontent.com/yangfanai/public/v1.1.0/packages/decision-advisor/SKILL.md",
         "skill_raw": "https://raw.githubusercontent.com/yangfanai/public/main/packages/decision-advisor/SKILL.md",
-        "skill_raw_pinned": "https://raw.githubusercontent.com/yangfanai/public/v1.0.0/packages/decision-advisor/SKILL.md",
+        "skill_raw_pinned": "https://raw.githubusercontent.com/yangfanai/public/v1.1.0/packages/decision-advisor/SKILL.md",
         "manifest_raw": "https://raw.githubusercontent.com/yangfanai/public/main/packages/decision-advisor/package.yaml",
-        "manifest_raw_pinned": "https://raw.githubusercontent.com/yangfanai/public/v1.0.0/packages/decision-advisor/package.yaml",
+        "manifest_raw_pinned": "https://raw.githubusercontent.com/yangfanai/public/v1.1.0/packages/decision-advisor/package.yaml",
         "download_latest": "https://github.com/yangfanai/public/releases/latest/download/decision-advisor-v1.0.0.zip",
-        "download_pinned": "https://github.com/yangfanai/public/releases/download/v1.0.0/decision-advisor-v1.0.0.zip",
-        "checksums": "https://github.com/yangfanai/public/releases/download/v1.0.0/SHA256SUMS.txt"
+        "download_pinned": "https://github.com/yangfanai/public/releases/download/v1.1.0/decision-advisor-v1.0.0.zip",
+        "checksums": "https://github.com/yangfanai/public/releases/download/v1.1.0/SHA256SUMS.txt"
       }
     },
     {
@@ -303,21 +304,21 @@
       },
       "integrity": {
         "algorithm": "sha256",
-        "archive_sha256": "e59dbe0c7d31cb00ed0a07167ecf7c24165a1c587b1002cadff7831d4dde03d3"
+        "archive_sha256": "d8bd1df5223f5895c6ad25aacd077d4a8f664c095ba40bae3ae4f3c54bf541a7"
       },
       "links": {
         "page": "https://yangfanai.github.io/public/packages/template-report-generator/",
         "collection_anchor": "https://yangfanai.github.io/public/#template-report-generator",
         "source": "https://github.com/yangfanai/public/tree/main/packages/template-report-generator",
         "entrypoint_raw": "https://raw.githubusercontent.com/yangfanai/public/main/packages/template-report-generator/SKILL.md",
-        "entrypoint_raw_pinned": "https://raw.githubusercontent.com/yangfanai/public/v1.0.0/packages/template-report-generator/SKILL.md",
+        "entrypoint_raw_pinned": "https://raw.githubusercontent.com/yangfanai/public/v1.1.0/packages/template-report-generator/SKILL.md",
         "skill_raw": "https://raw.githubusercontent.com/yangfanai/public/main/packages/template-report-generator/SKILL.md",
-        "skill_raw_pinned": "https://raw.githubusercontent.com/yangfanai/public/v1.0.0/packages/template-report-generator/SKILL.md",
+        "skill_raw_pinned": "https://raw.githubusercontent.com/yangfanai/public/v1.1.0/packages/template-report-generator/SKILL.md",
         "manifest_raw": "https://raw.githubusercontent.com/yangfanai/public/main/packages/template-report-generator/package.yaml",
-        "manifest_raw_pinned": "https://raw.githubusercontent.com/yangfanai/public/v1.0.0/packages/template-report-generator/package.yaml",
+        "manifest_raw_pinned": "https://raw.githubusercontent.com/yangfanai/public/v1.1.0/packages/template-report-generator/package.yaml",
         "download_latest": "https://github.com/yangfanai/public/releases/latest/download/template-report-generator-v1.0.0.zip",
-        "download_pinned": "https://github.com/yangfanai/public/releases/download/v1.0.0/template-report-generator-v1.0.0.zip",
-        "checksums": "https://github.com/yangfanai/public/releases/download/v1.0.0/SHA256SUMS.txt"
+        "download_pinned": "https://github.com/yangfanai/public/releases/download/v1.1.0/template-report-generator-v1.0.0.zip",
+        "checksums": "https://github.com/yangfanai/public/releases/download/v1.1.0/SHA256SUMS.txt"
       }
     },
     {
@@ -363,21 +364,80 @@
       },
       "integrity": {
         "algorithm": "sha256",
-        "archive_sha256": "0a20ba0cf559087ea2689bc2322769f60839aeb2e209f6677808ccf3da6d1225"
+        "archive_sha256": "3a99ccb73f29ae53a6c71ad5da1284f84db3a54c5dc2613f1adf31caa7a2b6f9"
       },
       "links": {
         "page": "https://yangfanai.github.io/public/packages/credit-investigation-team/",
         "collection_anchor": "https://yangfanai.github.io/public/#credit-investigation-team",
         "source": "https://github.com/yangfanai/public/tree/main/packages/credit-investigation-team",
         "entrypoint_raw": "https://raw.githubusercontent.com/yangfanai/public/main/packages/credit-investigation-team/SKILL.md",
-        "entrypoint_raw_pinned": "https://raw.githubusercontent.com/yangfanai/public/v1.0.0/packages/credit-investigation-team/SKILL.md",
+        "entrypoint_raw_pinned": "https://raw.githubusercontent.com/yangfanai/public/v1.1.0/packages/credit-investigation-team/SKILL.md",
         "skill_raw": "https://raw.githubusercontent.com/yangfanai/public/main/packages/credit-investigation-team/SKILL.md",
-        "skill_raw_pinned": "https://raw.githubusercontent.com/yangfanai/public/v1.0.0/packages/credit-investigation-team/SKILL.md",
+        "skill_raw_pinned": "https://raw.githubusercontent.com/yangfanai/public/v1.1.0/packages/credit-investigation-team/SKILL.md",
         "manifest_raw": "https://raw.githubusercontent.com/yangfanai/public/main/packages/credit-investigation-team/package.yaml",
-        "manifest_raw_pinned": "https://raw.githubusercontent.com/yangfanai/public/v1.0.0/packages/credit-investigation-team/package.yaml",
+        "manifest_raw_pinned": "https://raw.githubusercontent.com/yangfanai/public/v1.1.0/packages/credit-investigation-team/package.yaml",
         "download_latest": "https://github.com/yangfanai/public/releases/latest/download/credit-investigation-team-v1.0.0.zip",
-        "download_pinned": "https://github.com/yangfanai/public/releases/download/v1.0.0/credit-investigation-team-v1.0.0.zip",
-        "checksums": "https://github.com/yangfanai/public/releases/download/v1.0.0/SHA256SUMS.txt"
+        "download_pinned": "https://github.com/yangfanai/public/releases/download/v1.1.0/credit-investigation-team-v1.0.0.zip",
+        "checksums": "https://github.com/yangfanai/public/releases/download/v1.1.0/SHA256SUMS.txt"
+      }
+    },
+    {
+      "id": "reflective-companion",
+      "name_zh": "长期自我探索伙伴",
+      "kind": "agent",
+      "version": "1.0.0",
+      "license": "MIT",
+      "summary": "由使用者首次命名、默认开启摘要式长期记忆，并通过引导式对话帮助使用者认识自己和形成行动。",
+      "use_when": [
+        "希望建立有连续性的长期对话伙伴",
+        "想理解自己的行为、动力或关系模式",
+        "需要把反思转化为低压力行动并持续复盘"
+      ],
+      "capabilities": [
+        "首次命名",
+        "分层长期记忆",
+        "引导式自我探索",
+        "记忆纠正与真正删除",
+        "行动实验",
+        "隐私扫描"
+      ],
+      "outputs": [
+        "自然对话回应",
+        "经校准的暂时假设",
+        "可选行动实验",
+        "结构化记忆更新"
+      ],
+      "runtimes": [
+        "codex",
+        "openclaw",
+        "workbuddy"
+      ],
+      "entrypoint": {
+        "path": "SKILL.md",
+        "media_type": "text/markdown"
+      },
+      "install": {
+        "format": "zip",
+        "archive_root": "reflective-companion",
+        "verification": "sha256"
+      },
+      "integrity": {
+        "algorithm": "sha256",
+        "archive_sha256": "a922e323b86396dec36fe6d2561ca5efcfe8123248d9dadc64d265d8e8858b51"
+      },
+      "links": {
+        "page": "https://yangfanai.github.io/public/packages/reflective-companion/",
+        "collection_anchor": "https://yangfanai.github.io/public/#reflective-companion",
+        "source": "https://github.com/yangfanai/public/tree/main/packages/reflective-companion",
+        "entrypoint_raw": "https://raw.githubusercontent.com/yangfanai/public/main/packages/reflective-companion/SKILL.md",
+        "entrypoint_raw_pinned": "https://raw.githubusercontent.com/yangfanai/public/v1.1.0/packages/reflective-companion/SKILL.md",
+        "skill_raw": "https://raw.githubusercontent.com/yangfanai/public/main/packages/reflective-companion/SKILL.md",
+        "skill_raw_pinned": "https://raw.githubusercontent.com/yangfanai/public/v1.1.0/packages/reflective-companion/SKILL.md",
+        "manifest_raw": "https://raw.githubusercontent.com/yangfanai/public/main/packages/reflective-companion/package.yaml",
+        "manifest_raw_pinned": "https://raw.githubusercontent.com/yangfanai/public/v1.1.0/packages/reflective-companion/package.yaml",
+        "download_latest": "https://github.com/yangfanai/public/releases/latest/download/reflective-companion-v1.0.0.zip",
+        "download_pinned": "https://github.com/yangfanai/public/releases/download/v1.1.0/reflective-companion-v1.0.0.zip",
+        "checksums": "https://github.com/yangfanai/public/releases/download/v1.1.0/SHA256SUMS.txt"
       }
     }
   ]

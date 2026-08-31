@@ -41,7 +41,7 @@ jobs:
         run: |
           zip -qr "public-${GITHUB_REF_NAME}-bundle.zip" \
             README.md AGENTS.md agent-catalog.json agent-catalog.schema.json SUITE_SPEC.md \
-            RELEASE_CHECKLIST.md VALIDATION.md package-index.yaml LICENSE dist
+            RELEASE_CHECKLIST.md VALIDATION.md VERSION package-index.yaml LICENSE dist
 
       - name: Create GitHub Release
         env:

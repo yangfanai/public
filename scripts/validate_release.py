@@ -15,6 +15,7 @@ from validate_packages import PACKAGES, ROOT, package_ids, read_version
 DIST = ROOT / "dist"
 CATALOG = ROOT / "agent-catalog.json"
 PACKAGE_INDEX = ROOT / "package-index.yaml"
+SUITE_VERSION = ROOT / "VERSION"
 
 
 def file_sha256(path: Path) -> str:
@@ -51,20 +52,19 @@ def index_metadata() -> dict:
 def validate_release(tag: str) -> list[str]:
     errors: list[str] = []
     ids = package_ids()
-    versions = {read_version(PACKAGES / package_id) for package_id in ids}
-    if len(versions) != 1:
-        return [f"package versions must match: {sorted(versions)}"]
-    version = versions.pop()
-    expected_tag = f"v{version}"
+    suite_version = SUITE_VERSION.read_text(encoding="utf-8").strip()
+    expected_tag = f"v{suite_version}"
     if tag != expected_tag:
-        errors.append(f"release tag {tag!r} must equal package version tag {expected_tag!r}")
+        errors.append(f"release tag {tag!r} must equal suite version tag {expected_tag!r}")
     index = index_metadata()
-    if index["version"] != version:
-        errors.append("package-index.yaml version does not match package versions")
+    if index["version"] != suite_version:
+        errors.append("package-index.yaml version does not match suite VERSION")
     if index["suite_name"] != "public" or index["repository"] != "yangfanai/public":
         errors.append("package-index.yaml suite or repository mismatch")
 
     catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
+    if catalog.get("release_tag") != tag:
+        errors.append("catalog release_tag does not match release tag")
     entries = {entry["id"]: entry for entry in catalog.get("packages", [])}
     if set(index["packages"]) != set(ids):
         errors.append("package-index.yaml package IDs do not match package directories")
@@ -84,11 +84,12 @@ def validate_release(tag: str) -> list[str]:
     for line in checksum_path.read_text(encoding="utf-8").splitlines():
         digest, filename = line.split(maxsplit=1)
         checksums[filename.strip()] = digest
-    if manifest.get("version") != version:
+    if manifest.get("version") != suite_version:
         errors.append("release-manifest version mismatch")
 
     for package_id in ids:
-        filename = f"{package_id}-v{version}.zip"
+        package_version = read_version(PACKAGES / package_id)
+        filename = f"{package_id}-v{package_version}.zip"
         archive = DIST / filename
         entry = entries.get(package_id)
         if not entry:
@@ -107,7 +108,7 @@ def validate_release(tag: str) -> list[str]:
         for label, recorded in comparisons.items():
             if recorded != digest:
                 errors.append(f"{filename}: {label} does not match built archive")
-        if entry.get("version") != version:
+        if entry.get("version") != package_version:
             errors.append(f"{package_id}: catalog version mismatch")
         if entry.get("links", {}).get("download_pinned") != expected_download:
             errors.append(f"{package_id}: versioned download URL does not match release tag")

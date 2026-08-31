@@ -6,6 +6,7 @@ on:
     paths:
       - "agent-catalog.json"
       - "agent-catalog.schema.json"
+      - "VERSION"
       - "docs/**"
       - "packages/**/package.yaml"
       - "scripts/build_catalog.py"

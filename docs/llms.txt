@@ -1,8 +1,8 @@
 # Yangfan Public Agent Catalog
 
-> 6 个可独立安装的 Agent、Skill 与多智能体团队；面向 Codex、OpenClaw 和 WorkBuddy。
+> 7 个可独立安装的 Agent、Skill 与多智能体团队；面向 Codex、OpenClaw 和 WorkBuddy。
 
-Catalog version: 1.1.0 · Updated: 2026-08-30
+Catalog version: 1.2.0 · Updated: 2026-08-31
 
 ## Machine-readable entrypoints
 
@@ -27,6 +27,7 @@ Catalog version: 1.1.0 · Updated: 2026-08-30
 - [重大决策分析助手](https://yangfanai.github.io/public/packages/decision-advisor/) (`decision-advisor`, agent): 帮助使用者比较重要选择，区分事实、假设、推断和偏好，并形成条件性建议。
 - [固定模板报告生成器](https://yangfanai.github.io/public/packages/template-report-generator/) (`template-report-generator`, skill): 从真实模板建立独立报告配置，把零散材料稳定转换为固定结构报告和异常清单。
 - [授信调查与报告辅助团队](https://yangfanai.github.io/public/packages/credit-investigation-team/) (`credit-investigation-team`, multi-agent-team): 围绕企业材料、经营、财务、风险和证据索引形成可复核的授信调查报告辅助包。
+- [长期自我探索伙伴](https://yangfanai.github.io/public/packages/reflective-companion/) (`reflective-companion`, agent): 由使用者首次命名、默认开启摘要式长期记忆，并通过引导式对话帮助使用者认识自己和形成行动。
 
 ## Safety and scope
 

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/reflective-companion/memory-item.schema.json",
+  "title": "Reflective Companion Memory Item",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "memory_id",
+    "type",
+    "content",
+    "status",
+    "sensitivity",
+    "confidence",
+    "source_date",
+    "created_at",
+    "updated_at",
+    "supersedes",
+    "superseded_by",
+    "tags"
+  ],
+  "properties": {
+    "memory_id": {"type": "string", "minLength": 1},
+    "type": {
+      "enum": ["identity", "profile", "context", "pattern", "pending", "correction"]
+    },
+    "content": {"type": "string", "minLength": 1, "maxLength": 1000},
+    "status": {"enum": ["confirmed", "tentative", "superseded", "deleted"]},
+    "sensitivity": {"enum": ["normal", "sensitive"]},
+    "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+    "source_date": {"type": "string", "format": "date"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "updated_at": {"type": "string", "format": "date-time"},
+    "supersedes": {"type": ["string", "null"]},
+    "superseded_by": {"type": ["string", "null"]},
+    "tags": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "uniqueItems": true
+    }
+  }
+}

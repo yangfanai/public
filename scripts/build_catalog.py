@@ -92,6 +92,12 @@ def replace_generated(source: str, start: str, end: str, generated: str) -> str:
     return updated
 
 
+def version_static_assets(source: str, catalog: dict) -> str:
+    version = catalog["catalog_version"]
+    source = re.sub(r'(href="\./styles\.css)(?:\?v=[^"]+)?"', rf'\1?v={version}"', source)
+    return re.sub(r'(src="\./app\.js)(?:\?v=[^"]+)?"', rf'\1?v={version}"', source)
+
+
 def render_card(package: dict, position: int) -> str:
     links = package["links"]
     search_text = " ".join(
@@ -221,7 +227,7 @@ def render_package_page(catalog: dict, package: dict) -> str:
     <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
     <link rel="alternate" type="application/json" title="Agent catalog" href="../../agent-catalog.json">
     <link rel="alternate" type="text/markdown" title="Pinned Agent entrypoint" href="{esc(links['entrypoint_raw_pinned'])}">
-    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="../../styles.css?v={esc(catalog['catalog_version'])}">
     <script type="application/ld+json">
 {script_safe_json(jsonld, indent=6)}
     </script>
@@ -372,6 +378,7 @@ def main() -> int:
     index_html = replace_generated(
         index_html, CATALOG_COUNT_START, CATALOG_COUNT_END, render_catalog_count(catalog)
     )
+    index_html = version_static_assets(index_html, catalog)
     write_text(INDEX, index_html)
     print(f"CATALOG BUILT: {len(catalog.get('packages', []))} packages and Agent-first Pages artifacts")
     return 0

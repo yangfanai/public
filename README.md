@@ -5,7 +5,7 @@
 [![Release](https://img.shields.io/github/v/release/yangfanai/public)](https://github.com/yangfanai/public/releases/latest)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-面向公开分享的独立智能体产品目录，当前收录六个产品并可持续扩展。每个产品都可以单独安装、单独运行并完成其承诺的工作；组合安装只提供可选增强，不形成硬依赖。
+面向公开分享的独立智能体产品目录，当前收录七个产品并可持续扩展。每个产品都可以单独安装、单独运行并完成其承诺的工作；组合安装只提供可选增强，不形成硬依赖。
 
 最新可安装 ZIP 请从[GitHub Releases](https://github.com/yangfanai/public/releases/latest)下载。仓库中的`packages/`保存可审查源码，发布附件由固定构建脚本从源码生成。
 
@@ -32,6 +32,7 @@ Pages 首页在首个 HTML 响应中静态包含全部产品，因此无 JavaScr
 | `decision-advisor` | 重大决策分析助手 | Agent | 情景化决策备忘录和验证动作 |
 | `template-report-generator` | 固定模板报告生成器 | Skill | 报告配置、正式报告和异常清单 |
 | `credit-investigation-team` | 授信调查与报告辅助团队 | Multi-agent team | 授信调查报告及完整证据底稿 |
+| `reflective-companion` | 长期自我探索伙伴 | Agent | 持续记忆、引导式探索和可复盘行动 |
 
 ## Distribution Rule
 
@@ -57,6 +58,6 @@ python3 -m unittest discover -s tests -p 'test_*.py'
 
 ## Release Artifacts
 
-`dist/`包含六个可单独分发的 ZIP、`SHA256SUMS.txt`和`release-manifest.json`。每个 ZIP 解压后只有一个产品根目录，已内嵌自身所需的 Schema、模板、示例、测试和运行时适配说明。ZIP 使用排序路径、固定时间戳、规范化且保留可执行语义的权限和无压缩写入，保证同一源码跨次构建得到相同字节；发布工作流还会阻断 tag、包版本、Catalog 摘要与实际 ZIP 不一致的发布。
+`dist/`包含七个可单独分发的 ZIP、`SHA256SUMS.txt`和`release-manifest.json`。每个 ZIP 解压后只有一个产品根目录，已内嵌自身所需的 Schema、模板、示例、测试和运行时适配说明。ZIP 使用排序路径、固定时间戳、规范化且保留可执行语义的权限和无压缩写入，保证同一源码跨次构建得到相同字节；发布工作流还会阻断 tag、套件版本、产品版本、Catalog 摘要与实际 ZIP 不一致的发布。
 
 测试范围和限制见`VALIDATION.md`。提示词型产品的场景文件属于契约测试，不等同于真实模型前向执行；固定报告引擎和授信证据校验器包含可重复运行的脚本级行为测试。

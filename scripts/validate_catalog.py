@@ -18,6 +18,7 @@ PAGES_SCHEMA = ROOT / "docs" / "agent-catalog.schema.json"
 PAGES_INDEX = ROOT / "docs" / "index.html"
 PAGES_FAVICON = ROOT / "docs" / "favicon.svg"
 PAGES_PACKAGES = ROOT / "docs" / "packages"
+VERSION_PATH = ROOT / "VERSION"
 REPOSITORY = "yangfanai/public"
 PAGES_BASE = "https://yangfanai.github.io/public/"
 REPO_BASE = f"https://github.com/{REPOSITORY}"
@@ -46,6 +47,7 @@ def validate() -> list[str]:
         "schema_url",
         "llms_txt_url",
         "release_url",
+        "release_tag",
         "selection_protocol",
         "security",
         "packages",
@@ -64,6 +66,9 @@ def validate() -> list[str]:
         errors.append("$schema must match schema_url")
     if catalog.get("schema_version") != "1.1":
         errors.append("unsupported schema_version")
+    expected_release_tag = f"v{VERSION_PATH.read_text(encoding='utf-8').strip()}"
+    if catalog.get("release_tag") != expected_release_tag:
+        errors.append("release_tag does not match VERSION")
     security = catalog.get("security", {})
     if security.get("download_grants_permissions") is not False:
         errors.append("catalog must state that downloads do not grant permissions")
@@ -108,19 +113,20 @@ def validate() -> list[str]:
             if not (package_dir / relative).is_file():
                 errors.append(f"{package_id}: missing local {relative}")
         links = entry.get("links", {})
+        release_tag = catalog.get("release_tag", "")
         expected_links = {
             "page": f"{PAGES_BASE}packages/{package_id}/",
             "collection_anchor": f"{PAGES_BASE}#{package_id}",
             "source": f"{REPO_BASE}/tree/main/packages/{package_id}",
             "entrypoint_raw": f"{RAW_BASE}/main/packages/{package_id}/SKILL.md",
-            "entrypoint_raw_pinned": f"{RAW_BASE}/v{entry.get('version')}/packages/{package_id}/SKILL.md",
+            "entrypoint_raw_pinned": f"{RAW_BASE}/{release_tag}/packages/{package_id}/SKILL.md",
             "skill_raw": f"{RAW_BASE}/main/packages/{package_id}/SKILL.md",
-            "skill_raw_pinned": f"{RAW_BASE}/v{entry.get('version')}/packages/{package_id}/SKILL.md",
+            "skill_raw_pinned": f"{RAW_BASE}/{release_tag}/packages/{package_id}/SKILL.md",
             "manifest_raw": f"{RAW_BASE}/main/packages/{package_id}/package.yaml",
-            "manifest_raw_pinned": f"{RAW_BASE}/v{entry.get('version')}/packages/{package_id}/package.yaml",
+            "manifest_raw_pinned": f"{RAW_BASE}/{release_tag}/packages/{package_id}/package.yaml",
             "download_latest": f"{REPO_BASE}/releases/latest/download/{package_id}-v{entry.get('version')}.zip",
-            "download_pinned": f"{REPO_BASE}/releases/download/v{entry.get('version')}/{package_id}-v{entry.get('version')}.zip",
-            "checksums": f"{REPO_BASE}/releases/download/v{entry.get('version')}/SHA256SUMS.txt",
+            "download_pinned": f"{REPO_BASE}/releases/download/{release_tag}/{package_id}-v{entry.get('version')}.zip",
+            "checksums": f"{REPO_BASE}/releases/download/{release_tag}/SHA256SUMS.txt",
         }
         for name, expected in expected_links.items():
             if links.get(name) != expected:

@@ -74,7 +74,7 @@ class SuiteContractTests(unittest.TestCase):
             self.skipTest("build packages before archive isolation test")
         manifest = json.loads((dist / "release-manifest.json").read_text())
         self.assertEqual("public", manifest["suite"])
-        self.assertEqual("1.0.0", manifest["version"])
+        self.assertEqual((ROOT / "VERSION").read_text().strip(), manifest["version"])
         for archive in dist.glob("*.zip"):
             with tempfile.TemporaryDirectory() as temp:
                 with zipfile.ZipFile(archive) as handle:
@@ -83,6 +83,8 @@ class SuiteContractTests(unittest.TestCase):
                 self.assertEqual(1, len(roots), archive.name)
                 self.assertTrue((roots[0] / "SKILL.md").is_file())
                 self.assertTrue((roots[0] / "references" / "schemas").is_dir())
+                self.assertFalse(any(path.suffix == ".pyc" for path in roots[0].rglob("*")))
+                self.assertFalse(any(path.name == "__pycache__" for path in roots[0].rglob("*")))
 
     def test_package_archives_are_byte_reproducible(self):
         builder = load_builder()
@@ -129,6 +131,11 @@ class SuiteContractTests(unittest.TestCase):
         rendered = builder.render_card(catalog["packages"][0], 17)
         self.assertIn('<span class="catalog-index">17</span>', rendered)
         self.assertIn('class="validation-badge">已校验', rendered)
+        versioned = builder.version_static_assets(
+            '<link href="./styles.css"><script src="./app.js"></script>', catalog
+        )
+        self.assertIn('./styles.css?v=1.2.0', versioned)
+        self.assertIn('./app.js?v=1.2.0', versioned)
 
     def test_catalog_builder_rejects_unsafe_package_ids(self):
         builder = load_catalog_builder()
@@ -150,9 +157,10 @@ class SuiteContractTests(unittest.TestCase):
             temporary_catalog = Path(temp) / "agent-catalog.json"
             temporary_catalog.write_text(json.dumps(catalog), encoding="utf-8")
             validator.CATALOG = temporary_catalog
-            self.assertEqual([], validator.validate_release("v1.0.0"))
+            suite_tag = f"v{(ROOT / 'VERSION').read_text().strip()}"
+            self.assertEqual([], validator.validate_release(suite_tag))
             tag_errors = validator.validate_release("v9.9.9")
-            self.assertTrue(any("must equal package version tag" in error for error in tag_errors))
+            self.assertTrue(any("must equal suite version tag" in error for error in tag_errors))
 
     def test_shared_task_card_schema_matches_product_contract(self):
         schema = json.loads((ROOT / "shared-core" / "schemas" / "task-card.schema.json").read_text())
@@ -206,14 +214,15 @@ class SuiteContractTests(unittest.TestCase):
         self.assertEqual("1.1", catalog["schema_version"])
         self.assertEqual(catalog["schema_url"], catalog["$schema"])
         self.assertFalse(catalog["security"]["download_grants_permissions"])
+        self.assertEqual(f"v{(ROOT / 'VERSION').read_text().strip()}", catalog["release_tag"])
         for package_id, entry in entries.items():
             self.assertEqual(
                 f"https://yangfanai.github.io/public/packages/{package_id}/",
                 entry["links"]["page"],
             )
             self.assertTrue(entry["links"]["download_latest"].endswith(f"{package_id}-v{entry['version']}.zip"))
-            self.assertIn(f"/releases/download/v{entry['version']}/", entry["links"]["download_pinned"])
-            self.assertIn(f"/v{entry['version']}/", entry["links"]["entrypoint_raw_pinned"])
+            self.assertIn(f"/releases/download/{catalog['release_tag']}/", entry["links"]["download_pinned"])
+            self.assertIn(f"/{catalog['release_tag']}/", entry["links"]["entrypoint_raw_pinned"])
             self.assertRegex(entry["integrity"]["archive_sha256"], r"^[a-f0-9]{64}$")
 
     def test_pages_catalog_matches_canonical_catalog(self):
@@ -234,6 +243,9 @@ class SuiteContractTests(unittest.TestCase):
         self.assertIn("./agent-catalog.json", html)
         self.assertIn("./agent-catalog.schema.json", html)
         self.assertIn("./llms.txt", html)
+        catalog_version = canonical["catalog_version"]
+        self.assertIn(f'./styles.css?v={catalog_version}', html)
+        self.assertIn(f'./app.js?v={catalog_version}', html)
         self.assertIn("https://yangfanai.github.io/public/", html)
         for entry in canonical["packages"]:
             self.assertIn(f'id="{entry["id"]}"', html)
@@ -256,6 +268,19 @@ class SuiteContractTests(unittest.TestCase):
             self.assertIn(entry["links"]["download_pinned"], detail_text)
             self.assertIn(entry["integrity"]["archive_sha256"], detail_text)
             self.assertIn('../../favicon.svg', detail_text)
+            self.assertIn('../../styles.css?v=1.2.0', detail_text)
+
+    def test_reflective_companion_privacy_and_memory_contract(self):
+        package = ROOT / "packages" / "reflective-companion"
+        identity = json.loads((package / "templates" / "identity.json").read_text())
+        settings = json.loads((package / "templates" / "settings.json").read_text())
+        self.assertIsNone(identity["assistant_name"])
+        self.assertTrue(settings["memory_enabled"])
+        self.assertFalse(settings["save_transcripts"])
+        skill = (package / "SKILL.md").read_text()
+        self.assertIn("第一条消息", skill)
+        self.assertIn("我还没有名字", skill)
+        self.assertIn("tentative", (package / "MEMORY-POLICY.md").read_text())
 
 
 if __name__ == "__main__":

@@ -1,0 +1,14 @@
+{
+  "memory_id": "mem-example-001",
+  "type": "pattern",
+  "content": "使用者在任务定义不清时启动阻力可能升高，仍待行为验证。",
+  "status": "tentative",
+  "sensitivity": "normal",
+  "confidence": 0.4,
+  "source_date": "2030-01-01",
+  "created_at": "2030-01-01T09:00:00Z",
+  "updated_at": "2030-01-01T09:00:00Z",
+  "supersedes": null,
+  "superseded_by": null,
+  "tags": ["启动", "待验证"]
+}

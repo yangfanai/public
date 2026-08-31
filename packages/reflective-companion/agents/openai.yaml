@@ -1,0 +1,6 @@
+interface:
+  display_name: "长期自我探索伙伴"
+  short_description: "默认开启长期记忆，通过自然对话帮助使用者认识自己并形成行动"
+  default_prompt: "Use $reflective-companion to begin an unnamed, memory-enabled reflective conversation and let me name the companion first."
+policy:
+  allow_implicit_invocation: true

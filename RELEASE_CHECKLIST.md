@@ -12,6 +12,7 @@
 
 - [x] 示例名称、账号、材料和数字均为虚构或明确授权公开。
 - [x] 没有凭据、令牌、内部地址、私人文件路径或历史对话。
+- [x] 记忆型产品的单条删除会清除原文和标签，不把“仅隐藏”表述为删除。
 - [x] 产品说明没有承诺自动获得外部权限。
 - [x] 外部发送、提交、删除、交易和签约默认不执行。
 
@@ -26,7 +27,7 @@
 
 ## Release Commands
 
-以下流程用于准备一个**新版本**。先同步递增六个 package 和`package-index.yaml`版本，使用确定性构建得到新摘要并写入 Catalog，再创建同版本 tag。已发布的`v1.0.0`使用历史构建字节，不能用新的确定性编码重发；门禁拒绝这种重发属于预期安全行为。
+以下流程用于准备一个**新套件版本**。递增根目录`VERSION`和`package-index.yaml`版本；只有实际变化的产品才递增自己的`package.yaml`版本。使用确定性构建得到各产品摘要并写入 Catalog，再创建与`VERSION`一致的 tag。已发布 tag 不能用新构建字节重发，门禁拒绝这种重发属于预期安全行为。
 
 ```bash
 python3 -m pip install --requirement requirements-validation.txt
@@ -35,7 +36,7 @@ python3 scripts/validate_catalog.py
 python3 scripts/validate_schema.py
 python3 scripts/build_catalog.py
 python3 scripts/build_packages.py
-VERSION=$(awk '/^version:/ {print $2; exit}' package-index.yaml)
+VERSION=$(cat VERSION)
 python3 scripts/validate_release.py --tag "v${VERSION}"
 python3 -m unittest discover -s tests -p 'test_*.py'
 ```

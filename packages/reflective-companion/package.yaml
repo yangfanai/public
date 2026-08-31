@@ -1,0 +1,42 @@
+id: reflective-companion
+name: 长期自我探索伙伴
+version: 1.0.0
+kind: standalone_agent
+type: agent
+language: zh-CN
+summary: 由使用者首次命名、默认开启摘要式长期记忆，并通过引导式对话帮助使用者认识自己和形成行动。
+entrypoint: SKILL.md
+agent_manifest: agents/openai.yaml
+inputs:
+  - natural_language_conversation
+  - optional_user_context
+  - optional_runtime_memory_store
+outputs:
+  - reflective_response
+  - calibrated_hypotheses
+  - optional_action_experiment
+  - structured_memory_updates
+capabilities:
+  - first_run_user_naming
+  - default_on_long_term_memory
+  - guided_self_inquiry
+  - life_decision_reflection
+  - behavior_pattern_exploration
+  - action_experiments
+  - memory_review_correction_and_deletion
+runtime_requirements:
+  required:
+    - user_scoped_persistent_storage
+  optional:
+    - python3
+    - host_memory_api
+data_policy:
+  personal_data_included: false
+  public_examples: synthetic_only
+  persistent_memory: default_on_local
+  transcripts_saved: false
+  sensitive_memory: explicit_confirmation_required
+  memory_controls: [view, explain, correct, delete, disable, clear]
+external_actions: not_enabled_by_default
+dependencies: []
+license: MIT

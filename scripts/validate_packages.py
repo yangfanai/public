@@ -18,6 +18,7 @@ PACKAGE_IDS = (
     "decision-advisor",
     "template-report-generator",
     "credit-investigation-team",
+    "reflective-companion",
 )
 COMMON_FILES = (
     "README.md",
@@ -61,7 +62,12 @@ def validate_package(package_dir: Path, run_tests: bool = True) -> list[str]:
         if not path.is_dir() or not any(p.is_file() for p in path.rglob("*")):
             errors.append(f"{package_id}: missing or empty directory {relative}")
 
-    if package_id in {"personal-work-assistant", "decision-advisor", "credit-investigation-team"}:
+    if package_id in {
+        "personal-work-assistant",
+        "decision-advisor",
+        "credit-investigation-team",
+        "reflective-companion",
+    }:
         for relative in ("SOUL.md", "AGENTS.md"):
             if not (package_dir / relative).is_file():
                 errors.append(f"{package_id}: missing {relative}")

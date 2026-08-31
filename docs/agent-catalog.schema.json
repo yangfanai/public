@@ -17,6 +17,7 @@
     "public_catalog_url",
     "schema_url",
     "release_url",
+    "release_tag",
     "license",
     "selection_protocol",
     "security",
@@ -37,6 +38,7 @@
     "schema_url": {"type": "string", "format": "uri"},
     "llms_txt_url": {"type": "string", "format": "uri"},
     "release_url": {"type": "string", "format": "uri"},
+    "release_tag": {"type": "string", "pattern": "^v[0-9]+\\.[0-9]+\\.[0-9]+$"},
     "license": {"type": "string", "minLength": 1},
     "compatibility": {
       "type": "object",

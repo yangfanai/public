@@ -1,5 +1,5 @@
 suite_name: public
-version: 1.0.0
+version: 1.1.0
 language: zh-CN
 repository: yangfanai/public
 catalog: agent-catalog.json
@@ -23,6 +23,9 @@ packages:
   - id: credit-investigation-team
     type: multi-agent-team
     path: packages/credit-investigation-team
+  - id: reflective-companion
+    type: agent
+    path: packages/reflective-companion
 release:
   output_directory: dist
   independent_archives: true
