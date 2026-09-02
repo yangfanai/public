@@ -1,0 +1,31 @@
+id: customer-follow-up
+name: 带项目记忆的客户跟进智能体
+version: 1.0.0
+type: agent
+language: zh-CN
+entrypoint: SKILL.md
+status: ready
+independent: true
+inputs:
+  - customer_materials
+  - communication_records
+  - todos
+  - visit_or_followup_goal
+outputs:
+  - customer_context
+  - visit_brief
+  - opportunity_and_risk_assessment
+  - followup_actions
+  - memory_change_preview
+runtime:
+  dependencies: []
+  network: optional
+  project_memory: supported
+embedded_skills:
+  - workbuddy-deep-research
+  - workbuddy-result-review
+boundaries:
+  no_other_package_dependency: true
+  no_private_paths: true
+  no_sensitive_data_in_memory: true
+  no_external_side_effects_without_confirmation: true

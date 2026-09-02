@@ -25,7 +25,7 @@
     <link rel="alternate" type="application/json" title="Agent catalog" href="./agent-catalog.json">
     <link rel="alternate" type="application/schema+json" title="Agent catalog schema" href="./agent-catalog.schema.json">
     <link rel="alternate" type="text/plain" title="LLM discovery index" href="./llms.txt">
-    <link rel="stylesheet" href="./styles.css?v=1.2.0">
+    <link rel="stylesheet" href="./styles.css?v=1.3.0">
     <!-- GENERATED:JSONLD-START -->
         <script type="application/ld+json">
         {
@@ -35,7 +35,7 @@
           "url": "https://yangfanai.github.io/public/",
           "description": "公开 Agent、Skill 与多智能体团队目录",
           "inLanguage": "zh-CN",
-          "dateModified": "2026-08-31",
+          "dateModified": "2026-09-02",
           "isPartOf": {
             "@type": "SoftwareSourceCode",
             "name": "Yangfan Public Agent Repository",
@@ -44,7 +44,7 @@
           },
           "mainEntity": {
             "@type": "ItemList",
-            "numberOfItems": 7,
+            "numberOfItems": 11,
             "itemListElement": [
               {
                 "@type": "ListItem",
@@ -84,13 +84,41 @@
               {
                 "@type": "ListItem",
                 "position": 6,
+                "url": "https://yangfanai.github.io/public/packages/workbuddy-deep-research/",
+                "name": "WorkBuddy 深度研究",
+                "description": "面向 WorkBuddy 的轻量深度研究 Skill，制订研究计划、核验来源并输出事实与判断分离的结构化简报。"
+              },
+              {
+                "@type": "ListItem",
+                "position": 7,
+                "url": "https://yangfanai.github.io/public/packages/workbuddy-fixed-report/",
+                "name": "WorkBuddy 固定报告生成",
+                "description": "学习用户提供的固定报告模板，把零散事实材料映射到同一结构并生成不覆盖原件的可编辑报告。"
+              },
+              {
+                "@type": "ListItem",
+                "position": 8,
+                "url": "https://yangfanai.github.io/public/packages/workbuddy-result-review/",
+                "name": "WorkBuddy 结果检查",
+                "description": "面向 WorkBuddy 工作流末端的轻量检查 Skill，核对要求、依据、数字、遗漏和文件可用性并分级报告问题。"
+              },
+              {
+                "@type": "ListItem",
+                "position": 9,
+                "url": "https://yangfanai.github.io/public/packages/customer-follow-up/",
+                "name": "带项目记忆的客户跟进智能体",
+                "description": "持续整理客户资料、沟通记录和待办，通过可确认的项目记忆生成拜访准备、机会风险和下一步行动。"
+              },
+              {
+                "@type": "ListItem",
+                "position": 10,
                 "url": "https://yangfanai.github.io/public/packages/credit-investigation-team/",
                 "name": "授信调查与报告辅助团队",
                 "description": "围绕企业材料、经营、财务、风险和证据索引形成可复核的授信调查报告辅助包。"
               },
               {
                 "@type": "ListItem",
-                "position": 7,
+                "position": 11,
                 "url": "https://yangfanai.github.io/public/packages/reflective-companion/",
                 "name": "长期自我探索伙伴",
                 "description": "由使用者首次命名、默认开启摘要式长期记忆，并通过引导式对话帮助使用者认识自己和形成行动。"
@@ -126,7 +154,7 @@
           <h1 id="hero-title">把成熟的工作方法，交给 Agent 直接使用</h1>
           <p class="hero-summary">这里收录可独立安装、可验证、可被 Agent 直接读取的 Skill、Agent 与多智能体团队。先按真实任务选择，再读取对应版本入口。</p>
           <!-- GENERATED:HERO-META-START -->
-          <p class="hero-facts">持续更新 · 7 个公开能力<span aria-hidden="true">｜</span>Skill / Agent / Team<span aria-hidden="true">｜</span>MIT License</p>
+          <p class="hero-facts">持续更新 · 11 个公开能力<span aria-hidden="true">｜</span>Skill / Agent / Team<span aria-hidden="true">｜</span>MIT License</p>
         <!-- GENERATED:HERO-META-END -->
           <div class="hero-actions">
             <a class="button button-primary" href="#catalog">浏览全部能力</a>
@@ -153,7 +181,7 @@
             <h2 id="catalog-title">先看你要完成什么</h2>
           </div>
           <!-- GENERATED:CATALOG-COUNT-START -->
-          <p id="catalog-count">共收录 7 个公开能力</p>
+          <p id="catalog-count">共收录 11 个公开能力</p>
         <!-- GENERATED:CATALOG-COUNT-END -->
         </div>
 
@@ -287,9 +315,101 @@
             </div>
           </div>
         </article>
-        <article class="package-card" id="credit-investigation-team" data-kind="multi-agent-team" data-search="credit-investigation-team 授信调查与报告辅助团队 围绕企业材料、经营、财务、风险和证据索引形成可复核的授信调查报告辅助包。 企业授信材料需要系统整理 需要经营、财务和风险并行分析 报告中的关键数字必须追溯证据 材料目录 企业调查 财务分析 风险分析 报告撰写 独立复核 授信调查报告 材料清单 证据索引 分析底稿 独立复核报告">
+        <article class="package-card" id="workbuddy-deep-research" data-kind="skill" data-search="workbuddy-deep-research workbuddy 深度研究 面向 workbuddy 的轻量深度研究 skill，制订研究计划、核验来源并输出事实与判断分离的结构化简报。 行业、企业、政策或竞品问题需要联网研究 需要核验最新信息、日期和关键数字 需要带来源的决策简报而非搜索结果堆积 研究计划 一手来源优先 交叉核验 事实与判断分离 无联网降级 研究计划 带来源研究简报 机会风险与行动建议 限制与待核实项">
           <div class="card-meta">
             <span class="catalog-index">06</span>
+            <span class="kind-badge">Skill</span>
+            <span class="validation-badge">已校验</span>
+          </div>
+          <div class="card-copy">
+            <h3><a href="https://yangfanai.github.io/public/packages/workbuddy-deep-research/">WorkBuddy 深度研究</a></h3>
+            <p class="package-id">workbuddy-deep-research · v1.0.0</p>
+            <p class="summary">面向 WorkBuddy 的轻量深度研究 Skill，制订研究计划、核验来源并输出事实与判断分离的结构化简报。</p>
+            <dl class="card-brief">
+              <div><dt>适用</dt><dd>行业、企业、政策或竞品问题需要联网研究</dd></div>
+              <div><dt>产出</dt><dd>研究计划、带来源研究简报</dd></div>
+            </dl>
+          </div>
+          <div class="card-footer">
+            <span class="card-runtime">workbuddy · codex · openclaw</span>
+            <div class="card-actions">
+              <a class="card-primary" href="https://yangfanai.github.io/public/packages/workbuddy-deep-research/">查看能力 <span aria-hidden="true">›</span></a>
+              <button class="text-link copy-link" type="button" data-copy="https://raw.githubusercontent.com/yangfanai/public/v1.1.0/packages/workbuddy-deep-research/SKILL.md">复制入口</button>
+            </div>
+          </div>
+        </article>
+        <article class="package-card" id="workbuddy-fixed-report" data-kind="skill" data-search="workbuddy-fixed-report workbuddy 固定报告生成 学习用户提供的固定报告模板，把零散事实材料映射到同一结构并生成不覆盖原件的可编辑报告。 在 workbuddy 中按既有日报或周报模板生成新报告 需要直接利用宿主文档能力模仿固定结构 允许缺失内容标记而不需要确定性脚本引擎 模板分析 资料栏目映射 冲突与缺失标记 可编辑格式降级 原件保护 同结构可编辑报告 资料映射 待补充与待确认项 未复现版式说明">
+          <div class="card-meta">
+            <span class="catalog-index">07</span>
+            <span class="kind-badge">Skill</span>
+            <span class="validation-badge">已校验</span>
+          </div>
+          <div class="card-copy">
+            <h3><a href="https://yangfanai.github.io/public/packages/workbuddy-fixed-report/">WorkBuddy 固定报告生成</a></h3>
+            <p class="package-id">workbuddy-fixed-report · v1.0.0</p>
+            <p class="summary">学习用户提供的固定报告模板，把零散事实材料映射到同一结构并生成不覆盖原件的可编辑报告。</p>
+            <dl class="card-brief">
+              <div><dt>适用</dt><dd>在 WorkBuddy 中按既有日报或周报模板生成新报告</dd></div>
+              <div><dt>产出</dt><dd>同结构可编辑报告、资料映射</dd></div>
+            </dl>
+          </div>
+          <div class="card-footer">
+            <span class="card-runtime">workbuddy · codex · openclaw</span>
+            <div class="card-actions">
+              <a class="card-primary" href="https://yangfanai.github.io/public/packages/workbuddy-fixed-report/">查看能力 <span aria-hidden="true">›</span></a>
+              <button class="text-link copy-link" type="button" data-copy="https://raw.githubusercontent.com/yangfanai/public/v1.1.0/packages/workbuddy-fixed-report/SKILL.md">复制入口</button>
+            </div>
+          </div>
+        </article>
+        <article class="package-card" id="workbuddy-result-review" data-kind="skill" data-search="workbuddy-result-review workbuddy 结果检查 面向 workbuddy 工作流末端的轻量检查 skill，核对要求、依据、数字、遗漏和文件可用性并分级报告问题。 需要快速检查研究报告、文档、表格或 agent 输出 需要只检查而不修改成果 需要在工作流末端标记必须修改和未验证项 任务覆盖检查 事实与数字抽查 一致性检查 分级问题报告 独立性标记 检查结论 必须修改项 需要确认项 可优化项 未验证项">
+          <div class="card-meta">
+            <span class="catalog-index">08</span>
+            <span class="kind-badge">Skill</span>
+            <span class="validation-badge">已校验</span>
+          </div>
+          <div class="card-copy">
+            <h3><a href="https://yangfanai.github.io/public/packages/workbuddy-result-review/">WorkBuddy 结果检查</a></h3>
+            <p class="package-id">workbuddy-result-review · v1.0.0</p>
+            <p class="summary">面向 WorkBuddy 工作流末端的轻量检查 Skill，核对要求、依据、数字、遗漏和文件可用性并分级报告问题。</p>
+            <dl class="card-brief">
+              <div><dt>适用</dt><dd>需要快速检查研究报告、文档、表格或 Agent 输出</dd></div>
+              <div><dt>产出</dt><dd>检查结论、必须修改项</dd></div>
+            </dl>
+          </div>
+          <div class="card-footer">
+            <span class="card-runtime">workbuddy · codex · openclaw</span>
+            <div class="card-actions">
+              <a class="card-primary" href="https://yangfanai.github.io/public/packages/workbuddy-result-review/">查看能力 <span aria-hidden="true">›</span></a>
+              <button class="text-link copy-link" type="button" data-copy="https://raw.githubusercontent.com/yangfanai/public/v1.1.0/packages/workbuddy-result-review/SKILL.md">复制入口</button>
+            </div>
+          </div>
+        </article>
+        <article class="package-card" id="customer-follow-up" data-kind="agent" data-search="customer-follow-up 带项目记忆的客户跟进智能体 持续整理客户资料、沟通记录和待办，通过可确认的项目记忆生成拜访准备、机会风险和下一步行动。 需要长期维护客户上下文和跟进状态 拜访前需要汇总历史沟通与核心问题 会议后需要整理承诺、待办和记忆变更 客户资料整合 项目记忆变更预览 拜访准备 机会风险判断 公开动态研究 交付前自检 客户上下文 拜访或跟进简报 行动清单 记忆变更预览 待确认问题">
+          <div class="card-meta">
+            <span class="catalog-index">09</span>
+            <span class="kind-badge">Agent</span>
+            <span class="validation-badge">已校验</span>
+          </div>
+          <div class="card-copy">
+            <h3><a href="https://yangfanai.github.io/public/packages/customer-follow-up/">带项目记忆的客户跟进智能体</a></h3>
+            <p class="package-id">customer-follow-up · v1.0.0</p>
+            <p class="summary">持续整理客户资料、沟通记录和待办，通过可确认的项目记忆生成拜访准备、机会风险和下一步行动。</p>
+            <dl class="card-brief">
+              <div><dt>适用</dt><dd>需要长期维护客户上下文和跟进状态</dd></div>
+              <div><dt>产出</dt><dd>客户上下文、拜访或跟进简报</dd></div>
+            </dl>
+          </div>
+          <div class="card-footer">
+            <span class="card-runtime">workbuddy · codex · openclaw</span>
+            <div class="card-actions">
+              <a class="card-primary" href="https://yangfanai.github.io/public/packages/customer-follow-up/">查看能力 <span aria-hidden="true">›</span></a>
+              <button class="text-link copy-link" type="button" data-copy="https://raw.githubusercontent.com/yangfanai/public/v1.1.0/packages/customer-follow-up/SKILL.md">复制入口</button>
+            </div>
+          </div>
+        </article>
+        <article class="package-card" id="credit-investigation-team" data-kind="multi-agent-team" data-search="credit-investigation-team 授信调查与报告辅助团队 围绕企业材料、经营、财务、风险和证据索引形成可复核的授信调查报告辅助包。 企业授信材料需要系统整理 需要经营、财务和风险并行分析 报告中的关键数字必须追溯证据 材料目录 企业调查 财务分析 风险分析 报告撰写 独立复核 授信调查报告 材料清单 证据索引 分析底稿 独立复核报告">
+          <div class="card-meta">
+            <span class="catalog-index">10</span>
             <span class="kind-badge">智能体团队</span>
             <span class="validation-badge">已校验</span>
           </div>
@@ -312,7 +432,7 @@
         </article>
         <article class="package-card" id="reflective-companion" data-kind="agent" data-search="reflective-companion 长期自我探索伙伴 由使用者首次命名、默认开启摘要式长期记忆，并通过引导式对话帮助使用者认识自己和形成行动。 希望建立有连续性的长期对话伙伴 想理解自己的行为、动力或关系模式 需要把反思转化为低压力行动并持续复盘 首次命名 分层长期记忆 引导式自我探索 记忆纠正与真正删除 行动实验 隐私扫描 自然对话回应 经校准的暂时假设 可选行动实验 结构化记忆更新">
           <div class="card-meta">
-            <span class="catalog-index">07</span>
+            <span class="catalog-index">11</span>
             <span class="kind-badge">Agent</span>
             <span class="validation-badge">已校验</span>
           </div>
@@ -394,6 +514,6 @@
       </div>
     </footer>
 
-    <script src="./app.js?v=1.2.0" defer></script>
+    <script src="./app.js?v=1.3.0" defer></script>
   </body>
 </html>

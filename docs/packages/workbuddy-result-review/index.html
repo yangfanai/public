@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>WorkBuddy 结果检查｜公开 Agent 能力库｜YangFan AI</title>
+    <meta name="description" content="面向 WorkBuddy 工作流末端的轻量检查 Skill，核对要求、依据、数字、遗漏和文件可用性并分级报告问题。">
+    <meta name="robots" content="index,follow,max-snippet:-1">
+    <meta name="theme-color" content="#ffffff">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="WorkBuddy 结果检查｜YangFan AI">
+    <meta property="og:description" content="面向 WorkBuddy 工作流末端的轻量检查 Skill，核对要求、依据、数字、遗漏和文件可用性并分级报告问题。">
+    <meta property="og:url" content="https://yangfanai.github.io/public/packages/workbuddy-result-review/">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="WorkBuddy 结果检查｜YangFan AI">
+    <meta name="twitter:description" content="面向 WorkBuddy 工作流末端的轻量检查 Skill，核对要求、依据、数字、遗漏和文件可用性并分级报告问题。">
+    <link rel="canonical" href="https://yangfanai.github.io/public/packages/workbuddy-result-review/">
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+    <link rel="alternate" type="application/json" title="Agent catalog" href="../../agent-catalog.json">
+    <link rel="alternate" type="text/markdown" title="Pinned Agent entrypoint" href="https://raw.githubusercontent.com/yangfanai/public/v1.1.0/packages/workbuddy-result-review/SKILL.md">
+    <link rel="stylesheet" href="../../styles.css?v=1.3.0">
+    <script type="application/ld+json">
+{
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "WorkBuddy 结果检查",
+      "alternateName": "workbuddy-result-review",
+      "description": "面向 WorkBuddy 工作流末端的轻量检查 Skill，核对要求、依据、数字、遗漏和文件可用性并分级报告问题。",
+      "applicationCategory": "skill",
+      "softwareVersion": "1.0.0",
+      "license": "https://opensource.org/license/mit",
+      "url": "https://yangfanai.github.io/public/packages/workbuddy-result-review/",
+      "downloadUrl": "https://github.com/yangfanai/public/releases/download/v1.1.0/workbuddy-result-review-v1.0.0.zip",
+      "codeRepository": "https://github.com/yangfanai/public/tree/main/packages/workbuddy-result-review",
+      "inLanguage": "zh-CN"
+}
+    </script>
+  </head>
+  <body>
+    <header class="site-header compact-header">
+      <a class="brand" href="../../" aria-label="返回全部能力">
+        <img class="brand-mark" src="../../favicon.svg" alt="" aria-hidden="true">
+        <span class="brand-copy"><strong>YangFan AI</strong><small>公开 Agent 能力库</small></span>
+      </a>
+      <nav aria-label="详情页导航"><a href="../../">全部能力</a><a href="https://github.com/yangfanai/public/tree/main/packages/workbuddy-result-review">源码</a></nav>
+    </header>
+    <main class="package-page">
+      <article class="package-hero">
+        <p class="eyebrow">Skill · v1.0.0 · 已校验</p>
+        <h1>WorkBuddy 结果检查</h1>
+        <p class="hero-summary">面向 WorkBuddy 工作流末端的轻量检查 Skill，核对要求、依据、数字、遗漏和文件可用性并分级报告问题。</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://github.com/yangfanai/public/releases/download/v1.1.0/workbuddy-result-review-v1.0.0.zip">下载版本 ZIP</a>
+          <a class="button button-secondary" href="https://raw.githubusercontent.com/yangfanai/public/v1.1.0/packages/workbuddy-result-review/SKILL.md">读取版本入口</a>
+        </div>
+      </article>
+      <section class="package-facts" aria-label="产品事实">
+        <div><span>Package ID</span><strong>workbuddy-result-review</strong></div>
+        <div><span>运行时映射</span><strong>workbuddy, codex, openclaw</strong></div>
+        <div><span>许可证</span><strong>MIT</strong></div>
+        <div><span>入口</span><strong>SKILL.md</strong></div>
+      </section>
+      <section class="package-sections">
+        <div><p class="eyebrow">USE WHEN</p><h2>适用场景</h2><ul>              <li>需要快速检查研究报告、文档、表格或 Agent 输出</li>
+              <li>需要只检查而不修改成果</li>
+              <li>需要在工作流末端标记必须修改和未验证项</li></ul></div>
+        <div><p class="eyebrow">CAPABILITIES</p><h2>核心能力</h2><ul>              <li>任务覆盖检查</li>
+              <li>事实与数字抽查</li>
+              <li>一致性检查</li>
+              <li>分级问题报告</li>
+              <li>独立性标记</li></ul></div>
+        <div><p class="eyebrow">OUTPUTS</p><h2>预期交付</h2><ul>              <li>检查结论</li>
+              <li>必须修改项</li>
+              <li>需要确认项</li>
+              <li>可优化项</li>
+              <li>未验证项</li></ul></div>
+      </section>
+      <section class="agent-protocol" aria-labelledby="agent-prompt-title">
+        <div><p class="eyebrow">FOR AGENTS</p><h2 id="agent-prompt-title">最小读取指令</h2><p>复制这段话给另一个 Agent，可直接定位到版本入口并核对摘要。</p></div>
+        <pre>读取 https://raw.githubusercontent.com/yangfanai/public/v1.1.0/packages/workbuddy-result-review/SKILL.md。仅在用户任务符合这些场景时使用：需要快速检查研究报告、文档、表格或 Agent 输出；需要只检查而不修改成果；需要在工作流末端标记必须修改和未验证项。只加载完成当前任务所需的引用文件；使用版本链接并核对 SHA-256；不要把安装视为文件、网络、凭据或外部操作权限。</pre>
+      </section>
+      <section class="machine-resource-section" aria-labelledby="machine-resources-title">
+        <p class="eyebrow">MACHINE RESOURCES</p>
+        <h2 id="machine-resources-title">版本资源与完整性</h2>
+        <dl class="resource-list">
+          <div><dt>版本入口</dt><dd><a href="https://raw.githubusercontent.com/yangfanai/public/v1.1.0/packages/workbuddy-result-review/SKILL.md">https://raw.githubusercontent.com/yangfanai/public/v1.1.0/packages/workbuddy-result-review/SKILL.md</a></dd></div>
+          <div><dt>版本 Manifest</dt><dd><a href="https://raw.githubusercontent.com/yangfanai/public/v1.1.0/packages/workbuddy-result-review/package.yaml">https://raw.githubusercontent.com/yangfanai/public/v1.1.0/packages/workbuddy-result-review/package.yaml</a></dd></div>
+          <div><dt>版本 ZIP</dt><dd><a href="https://github.com/yangfanai/public/releases/download/v1.1.0/workbuddy-result-review-v1.0.0.zip">https://github.com/yangfanai/public/releases/download/v1.1.0/workbuddy-result-review-v1.0.0.zip</a></dd></div>
+          <div><dt>SHA-256</dt><dd><code>9fe074480f45d3bb7fa3930696d2ebd9f1fab789ccab03f269d948fb01c81aeb</code></dd></div>
+          <div><dt>校验清单</dt><dd><a href="https://github.com/yangfanai/public/releases/download/v1.1.0/SHA256SUMS.txt">https://github.com/yangfanai/public/releases/download/v1.1.0/SHA256SUMS.txt</a></dd></div>
+        </dl>
+        <p class="security-note">安全边界：下载或安装不会自动授予文件、网络、凭据、发布、支付或外部系统权限；实际权限由宿主运行时和用户授权决定。</p>
+      </section>
+    </main>
+    <footer><p>YangFan AI · 公开 Agent 能力库 · MIT License</p><div><a href="../../agent-catalog.json">JSON Catalog</a><a href="../../llms.txt">llms.txt</a></div></footer>
+  </body>
+</html>

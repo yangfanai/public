@@ -1,8 +1,8 @@
 # Yangfan Public Agent Catalog
 
-> 7 个可独立安装的 Agent、Skill 与多智能体团队；面向 Codex、OpenClaw 和 WorkBuddy。
+> 11 个可独立安装的 Agent、Skill 与多智能体团队；面向 Codex、OpenClaw 和 WorkBuddy。
 
-Catalog version: 1.2.0 · Updated: 2026-08-31
+Catalog version: 1.3.0 · Updated: 2026-09-02
 
 ## Machine-readable entrypoints
 
@@ -26,6 +26,10 @@ Catalog version: 1.2.0 · Updated: 2026-08-31
 - [通用个人工作助理](https://yangfanai.github.io/public/packages/personal-work-assistant/) (`personal-work-assistant`, agent): 面向任何使用者的日常工作 Agent，完成澄清、规划、资料处理、研究、写作和自检。
 - [重大决策分析助手](https://yangfanai.github.io/public/packages/decision-advisor/) (`decision-advisor`, agent): 帮助使用者比较重要选择，区分事实、假设、推断和偏好，并形成条件性建议。
 - [固定模板报告生成器](https://yangfanai.github.io/public/packages/template-report-generator/) (`template-report-generator`, skill): 从真实模板建立独立报告配置，把零散材料稳定转换为固定结构报告和异常清单。
+- [WorkBuddy 深度研究](https://yangfanai.github.io/public/packages/workbuddy-deep-research/) (`workbuddy-deep-research`, skill): 面向 WorkBuddy 的轻量深度研究 Skill，制订研究计划、核验来源并输出事实与判断分离的结构化简报。
+- [WorkBuddy 固定报告生成](https://yangfanai.github.io/public/packages/workbuddy-fixed-report/) (`workbuddy-fixed-report`, skill): 学习用户提供的固定报告模板，把零散事实材料映射到同一结构并生成不覆盖原件的可编辑报告。
+- [WorkBuddy 结果检查](https://yangfanai.github.io/public/packages/workbuddy-result-review/) (`workbuddy-result-review`, skill): 面向 WorkBuddy 工作流末端的轻量检查 Skill，核对要求、依据、数字、遗漏和文件可用性并分级报告问题。
+- [带项目记忆的客户跟进智能体](https://yangfanai.github.io/public/packages/customer-follow-up/) (`customer-follow-up`, agent): 持续整理客户资料、沟通记录和待办，通过可确认的项目记忆生成拜访准备、机会风险和下一步行动。
 - [授信调查与报告辅助团队](https://yangfanai.github.io/public/packages/credit-investigation-team/) (`credit-investigation-team`, multi-agent-team): 围绕企业材料、经营、财务、风险和证据索引形成可复核的授信调查报告辅助包。
 - [长期自我探索伙伴](https://yangfanai.github.io/public/packages/reflective-companion/) (`reflective-companion`, agent): 由使用者首次命名、默认开启摘要式长期记忆，并通过引导式对话帮助使用者认识自己和形成行动。
 

@@ -1,0 +1,28 @@
+id: workbuddy-result-review
+name: WorkBuddy 结果检查
+version: 1.0.0
+type: skill
+language: zh-CN
+entrypoint: SKILL.md
+status: ready
+independent: true
+inputs:
+  - original_request
+  - deliverable
+  - supporting_materials
+  - review_mode
+outputs:
+  - review_report
+  - must_fix_items
+  - confirmation_items
+  - optional_improvements
+  - unverified_checks
+runtime:
+  dependencies: []
+  network: optional
+boundaries:
+  no_other_package_dependency: true
+  no_private_paths: true
+  preserve_original_files: true
+  no_false_independence_claim: true
+  no_external_side_effects_without_confirmation: true

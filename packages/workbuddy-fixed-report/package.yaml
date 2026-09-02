@@ -1,0 +1,28 @@
+id: workbuddy-fixed-report
+name: WorkBuddy 固定报告生成
+version: 1.0.0
+type: skill
+language: zh-CN
+entrypoint: SKILL.md
+status: ready
+independent: true
+inputs:
+  - report_template
+  - fact_materials
+  - report_period
+  - audience
+  - target_format
+outputs:
+  - editable_report
+  - material_mapping
+  - missing_information
+  - conflicts
+runtime:
+  dependencies: []
+  document_rendering: optional
+boundaries:
+  no_other_package_dependency: true
+  no_private_paths: true
+  preserve_original_files: true
+  no_fabricated_content: true
+  no_external_side_effects_without_confirmation: true

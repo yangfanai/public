@@ -1,8 +1,8 @@
 # Yangfan Public Agent Catalog
 
-> 7 个可独立安装的 Agent、Skill 与多智能体团队；面向 Codex、OpenClaw 和 WorkBuddy。
+> 11 个可独立安装的 Agent、Skill 与多智能体团队；面向 Codex、OpenClaw 和 WorkBuddy。
 
-Catalog version: 1.2.0 · Updated: 2026-08-31
+Catalog version: 1.3.0 · Updated: 2026-09-02
 
 ## Machine-readable entrypoints
 
@@ -56,6 +56,34 @@ Catalog version: 1.2.0 · Updated: 2026-08-31
   - Pinned entrypoint: https://raw.githubusercontent.com/yangfanai/public/v1.1.0/packages/template-report-generator/SKILL.md
   - Pinned archive: https://github.com/yangfanai/public/releases/download/v1.1.0/template-report-generator-v1.0.0.zip
   - SHA-256: `d8bd1df5223f5895c6ad25aacd077d4a8f664c095ba40bae3ae4f3c54bf541a7`
+- [WorkBuddy 深度研究](https://yangfanai.github.io/public/packages/workbuddy-deep-research/) (`workbuddy-deep-research`, skill): 面向 WorkBuddy 的轻量深度研究 Skill，制订研究计划、核验来源并输出事实与判断分离的结构化简报。
+  - Use when: 行业、企业、政策或竞品问题需要联网研究；需要核验最新信息、日期和关键数字；需要带来源的决策简报而非搜索结果堆积
+  - Capabilities: 研究计划；一手来源优先；交叉核验；事实与判断分离；无联网降级
+  - Outputs: 研究计划；带来源研究简报；机会风险与行动建议；限制与待核实项
+  - Pinned entrypoint: https://raw.githubusercontent.com/yangfanai/public/v1.1.0/packages/workbuddy-deep-research/SKILL.md
+  - Pinned archive: https://github.com/yangfanai/public/releases/download/v1.1.0/workbuddy-deep-research-v1.0.0.zip
+  - SHA-256: `54177cd89bcd3c700c8d76efe34f7c97ee17575bd880b61bb523943c93253a05`
+- [WorkBuddy 固定报告生成](https://yangfanai.github.io/public/packages/workbuddy-fixed-report/) (`workbuddy-fixed-report`, skill): 学习用户提供的固定报告模板，把零散事实材料映射到同一结构并生成不覆盖原件的可编辑报告。
+  - Use when: 在 WorkBuddy 中按既有日报或周报模板生成新报告；需要直接利用宿主文档能力模仿固定结构；允许缺失内容标记而不需要确定性脚本引擎
+  - Capabilities: 模板分析；资料栏目映射；冲突与缺失标记；可编辑格式降级；原件保护
+  - Outputs: 同结构可编辑报告；资料映射；待补充与待确认项；未复现版式说明
+  - Pinned entrypoint: https://raw.githubusercontent.com/yangfanai/public/v1.1.0/packages/workbuddy-fixed-report/SKILL.md
+  - Pinned archive: https://github.com/yangfanai/public/releases/download/v1.1.0/workbuddy-fixed-report-v1.0.0.zip
+  - SHA-256: `0c52f637cd0d5860200dcbce55e0b54e0b324b99671613c206ad393c7baefd72`
+- [WorkBuddy 结果检查](https://yangfanai.github.io/public/packages/workbuddy-result-review/) (`workbuddy-result-review`, skill): 面向 WorkBuddy 工作流末端的轻量检查 Skill，核对要求、依据、数字、遗漏和文件可用性并分级报告问题。
+  - Use when: 需要快速检查研究报告、文档、表格或 Agent 输出；需要只检查而不修改成果；需要在工作流末端标记必须修改和未验证项
+  - Capabilities: 任务覆盖检查；事实与数字抽查；一致性检查；分级问题报告；独立性标记
+  - Outputs: 检查结论；必须修改项；需要确认项；可优化项；未验证项
+  - Pinned entrypoint: https://raw.githubusercontent.com/yangfanai/public/v1.1.0/packages/workbuddy-result-review/SKILL.md
+  - Pinned archive: https://github.com/yangfanai/public/releases/download/v1.1.0/workbuddy-result-review-v1.0.0.zip
+  - SHA-256: `9fe074480f45d3bb7fa3930696d2ebd9f1fab789ccab03f269d948fb01c81aeb`
+- [带项目记忆的客户跟进智能体](https://yangfanai.github.io/public/packages/customer-follow-up/) (`customer-follow-up`, agent): 持续整理客户资料、沟通记录和待办，通过可确认的项目记忆生成拜访准备、机会风险和下一步行动。
+  - Use when: 需要长期维护客户上下文和跟进状态；拜访前需要汇总历史沟通与核心问题；会议后需要整理承诺、待办和记忆变更
+  - Capabilities: 客户资料整合；项目记忆变更预览；拜访准备；机会风险判断；公开动态研究；交付前自检
+  - Outputs: 客户上下文；拜访或跟进简报；行动清单；记忆变更预览；待确认问题
+  - Pinned entrypoint: https://raw.githubusercontent.com/yangfanai/public/v1.1.0/packages/customer-follow-up/SKILL.md
+  - Pinned archive: https://github.com/yangfanai/public/releases/download/v1.1.0/customer-follow-up-v1.0.0.zip
+  - SHA-256: `d2e44f0e6611ad746c2e1022ad56baa81bc50dc7d2d970585f8a6687093b5249`
 - [授信调查与报告辅助团队](https://yangfanai.github.io/public/packages/credit-investigation-team/) (`credit-investigation-team`, multi-agent-team): 围绕企业材料、经营、财务、风险和证据索引形成可复核的授信调查报告辅助包。
   - Use when: 企业授信材料需要系统整理；需要经营、财务和风险并行分析；报告中的关键数字必须追溯证据
   - Capabilities: 材料目录；企业调查；财务分析；风险分析；报告撰写；独立复核

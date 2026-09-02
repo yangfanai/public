@@ -20,6 +20,18 @@ packages:
   - id: template-report-generator
     type: skill
     path: packages/template-report-generator
+  - id: workbuddy-deep-research
+    type: skill
+    path: packages/workbuddy-deep-research
+  - id: workbuddy-fixed-report
+    type: skill
+    path: packages/workbuddy-fixed-report
+  - id: workbuddy-result-review
+    type: skill
+    path: packages/workbuddy-result-review
+  - id: customer-follow-up
+    type: agent
+    path: packages/customer-follow-up
   - id: credit-investigation-team
     type: multi-agent-team
     path: packages/credit-investigation-team

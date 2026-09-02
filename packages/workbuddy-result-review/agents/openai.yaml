@@ -1,0 +1,6 @@
+interface:
+  display_name: "WorkBuddy 结果检查"
+  short_description: "交付前核对要求、依据、数字、遗漏与可用性"
+  default_prompt: "Use $workbuddy-result-review to review this deliverable against the original request and supporting materials without changing it."
+policy:
+  allow_implicit_invocation: true

@@ -17,6 +17,10 @@ PACKAGE_IDS = (
     "personal-work-assistant",
     "decision-advisor",
     "template-report-generator",
+    "workbuddy-deep-research",
+    "workbuddy-fixed-report",
+    "workbuddy-result-review",
+    "customer-follow-up",
     "credit-investigation-team",
     "reflective-companion",
 )
@@ -65,6 +69,7 @@ def validate_package(package_dir: Path, run_tests: bool = True) -> list[str]:
     if package_id in {
         "personal-work-assistant",
         "decision-advisor",
+        "customer-follow-up",
         "credit-investigation-team",
         "reflective-companion",
     }:

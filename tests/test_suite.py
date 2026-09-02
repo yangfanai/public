@@ -134,8 +134,9 @@ class SuiteContractTests(unittest.TestCase):
         versioned = builder.version_static_assets(
             '<link href="./styles.css"><script src="./app.js"></script>', catalog
         )
-        self.assertIn('./styles.css?v=1.2.0', versioned)
-        self.assertIn('./app.js?v=1.2.0', versioned)
+        catalog_version = catalog["catalog_version"]
+        self.assertIn(f'./styles.css?v={catalog_version}', versioned)
+        self.assertIn(f'./app.js?v={catalog_version}', versioned)
 
     def test_catalog_builder_rejects_unsafe_package_ids(self):
         builder = load_catalog_builder()
@@ -268,7 +269,7 @@ class SuiteContractTests(unittest.TestCase):
             self.assertIn(entry["links"]["download_pinned"], detail_text)
             self.assertIn(entry["integrity"]["archive_sha256"], detail_text)
             self.assertIn('../../favicon.svg', detail_text)
-            self.assertIn('../../styles.css?v=1.2.0', detail_text)
+            self.assertIn(f'../../styles.css?v={catalog["catalog_version"]}', detail_text)
 
     def test_reflective_companion_privacy_and_memory_contract(self):
         package = ROOT / "packages" / "reflective-companion"

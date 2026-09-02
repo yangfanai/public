@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- 新增`workbuddy-deep-research`、`workbuddy-fixed-report`和`workbuddy-result-review`三个轻量 WorkBuddy Skill。
+- 新增`customer-follow-up`带项目记忆的客户跟进 Agent，并内嵌研究与结果检查能力，保证单包可运行。
+- 四个新包补齐 README、安装说明、MIT 许可证、三运行时适配、模板、参考、示例和契约测试。
+- 公开目录扩展到十一个产品，并将四个新产品纳入套件`v1.1.0`的独立 ZIP、固定入口和 SHA-256 发布闸门。
 - 新增`reflective-companion`长期自我探索伙伴：首次由使用者命名，默认开启分层记忆，支持引导式探索、记忆纠正和隐私扫描。
 - 记忆删除会清除原文和标签、仅保留无内容墓碑，并由底层存储回归测试验证。
 - 将套件发布版本与各产品版本分离，允许同一套件发布不同产品版本的独立 ZIP。
@@ -14,8 +18,8 @@
 - 增加 Catalog 构建、契约校验和自动 Pages 发布工作流。
 - 将公开账号和仓库链接统一为`yangfanai/public`。
 - 将 Catalog 升级到 schema 1.1，增加 JSON Schema、固定版本入口、固定下载地址和发布 ZIP 的 SHA-256。
-- 首页改为静态产品目录，关闭 JavaScript 时仍可读取全部七个产品及真实链接。
-- 提供七个稳定产品详情页、`llms.txt`、`llms-full.txt`和覆盖详情页的 Sitemap。
+- 首页改为静态产品目录，关闭 JavaScript 时仍可读取全部十一个产品及真实链接。
+- 提供十一个稳定产品详情页、`llms.txt`、`llms-full.txt`和覆盖详情页的 Sitemap。
 - JavaScript 降级为搜索、筛选和复制增强，不再负责首屏产品渲染。
 - 将 ZIP 构建改为字节可复现，并新增 tag、包版本、Catalog 摘要、Manifest 与实际归档的一致性发布闸门。
 - CI 新增真实 JSON Schema 2020-12 校验、恶意 JSON-LD 文本和越界 package ID 负例。

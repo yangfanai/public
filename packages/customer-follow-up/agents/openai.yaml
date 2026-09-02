@@ -1,0 +1,6 @@
+interface:
+  display_name: "客户跟进智能体"
+  short_description: "用项目记忆持续整理客户资料、拜访与下一步"
+  default_prompt: "Use $customer-follow-up to organize this customer's context, prepare the next follow-up, and preview any project-memory changes."
+policy:
+  allow_implicit_invocation: true

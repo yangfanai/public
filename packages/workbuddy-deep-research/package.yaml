@@ -1,0 +1,27 @@
+id: workbuddy-deep-research
+name: WorkBuddy 深度研究
+version: 1.0.0
+type: skill
+language: zh-CN
+entrypoint: SKILL.md
+status: ready
+independent: true
+inputs:
+  - research_question
+  - scope_and_time_range
+  - audience
+  - output_requirements
+outputs:
+  - research_plan
+  - evidence_register
+  - structured_brief
+  - source_list
+  - limitations
+runtime:
+  dependencies: []
+  network: optional
+boundaries:
+  no_other_package_dependency: true
+  no_private_paths: true
+  no_external_side_effects_without_confirmation: true
+  no_fabricated_sources: true

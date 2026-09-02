@@ -1,0 +1,6 @@
+interface:
+  display_name: "WorkBuddy 固定报告"
+  short_description: "学习模板并把零散材料整理成同结构报告"
+  default_prompt: "Use $workbuddy-fixed-report to turn these source materials into a new editable report that follows the supplied template."
+policy:
+  allow_implicit_invocation: true
