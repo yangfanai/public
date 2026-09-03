@@ -5,7 +5,7 @@ This repository is a public catalog of standalone Agent Skills, agents, and mult
 ## Discovery
 
 1. Read `agent-catalog.json` first. Its published representation is `https://yangfanai.github.io/public/agent-catalog.json`; validate fields against `agent-catalog.schema.json` when strict parsing matters. Do not recursively load the entire repository.
-2. Match the user's request against each package's `use_when`, `capabilities`, and `kind`.
+2. Match the user's request against each package's `category`, `use_when`, `capabilities`, and `kind`.
 3. Read only the selected package's `SKILL.md` and the references required for the current task.
 4. When presenting a package to a person, return its `links.page` and `links.download_latest`.
 5. When another agent needs instructions, use `links.entrypoint_raw`. Use `links.entrypoint_raw_pinned` when reproducibility matters. The legacy `skill_raw*` aliases remain for schema 1.0 consumers.

@@ -1,10 +1,11 @@
 const state = {
   query: "",
+  category: "all",
   kind: "all",
-  visibleLimit: 9,
+  visibleLimit: 24,
 };
 
-const PAGE_SIZE = 9;
+const PAGE_SIZE = 24;
 const normalize = (value) => String(value || "").toLocaleLowerCase("zh-CN");
 const copyTimers = new WeakMap();
 
@@ -15,6 +16,34 @@ function getHashTarget() {
   } catch {
     return null;
   }
+}
+
+function scrollToTarget(target, smooth = true) {
+  const targetTop = target.getBoundingClientRect().top + window.scrollY - 76;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({
+    top: Math.max(0, targetTop),
+    behavior: smooth && !reducedMotion ? "smooth" : "auto",
+  });
+}
+
+function activateButtonGroup(selector, activeButton) {
+  document.querySelectorAll(selector).forEach((item) => {
+    const isActive = item === activeButton;
+    item.classList.toggle("active", isActive);
+    item.setAttribute("aria-pressed", String(isActive));
+  });
+}
+
+function resetCatalogFilters() {
+  state.query = "";
+  state.category = "all";
+  state.kind = "all";
+  state.visibleLimit = PAGE_SIZE;
+  const search = document.querySelector("#search");
+  if (search) search.value = "";
+  activateButtonGroup(".category-button", document.querySelector('[data-category="all"]'));
+  activateButtonGroup(".filter-button", document.querySelector('[data-kind="all"]'));
 }
 
 async function copyText(text, button) {
@@ -46,9 +75,10 @@ function filterCatalog() {
   let shownCount = 0;
 
   cards.forEach((card) => {
+    const matchesCategory = state.category === "all" || card.dataset.category === state.category;
     const matchesKind = state.kind === "all" || card.dataset.kind === state.kind;
     const matchesQuery = !query || normalize(card.dataset.search).includes(query);
-    const matches = matchesKind && matchesQuery;
+    const matches = matchesCategory && matchesKind && matchesQuery;
     if (matches) matchedCount += 1;
     const isVisible = matches && shownCount < state.visibleLimit;
     card.hidden = !isVisible;
@@ -69,22 +99,39 @@ function init() {
     filterCatalog();
   });
 
+  document.querySelector("#category-filters")?.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-category]");
+    if (!button) return;
+    state.category = button.dataset.category;
+    state.visibleLimit = PAGE_SIZE;
+    activateButtonGroup(".category-button", button);
+    filterCatalog();
+  });
+
   document.querySelector("#kind-filters")?.addEventListener("click", (event) => {
     const button = event.target.closest("[data-kind]");
     if (!button) return;
     state.kind = button.dataset.kind;
     state.visibleLimit = PAGE_SIZE;
-    document.querySelectorAll(".filter-button").forEach((item) => {
-      const isActive = item === button;
-      item.classList.toggle("active", isActive);
-      item.setAttribute("aria-pressed", String(isActive));
-    });
+    activateButtonGroup(".filter-button", button);
     filterCatalog();
   });
 
   document.querySelector("#load-more")?.addEventListener("click", () => {
     state.visibleLimit += PAGE_SIZE;
     filterCatalog();
+  });
+
+  document.querySelector(".workflow-grid")?.addEventListener("click", (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link) return;
+    const target = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+    if (!target?.classList.contains("package-card")) return;
+    event.preventDefault();
+    resetCatalogFilters();
+    filterCatalog();
+    history.pushState(null, "", link.hash);
+    requestAnimationFrame(() => scrollToTarget(target, false));
   });
 
   document.querySelectorAll("[data-copy], [data-copy-target]").forEach((button) => {
@@ -103,7 +150,7 @@ function init() {
   filterCatalog();
 
   if (hashTarget) {
-    requestAnimationFrame(() => hashTarget.scrollIntoView({ block: "center" }));
+    requestAnimationFrame(() => scrollToTarget(hashTarget));
   }
 }
 

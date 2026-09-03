@@ -2,7 +2,7 @@
 
 > 11 个可独立安装的 Agent、Skill 与多智能体团队；面向 Codex、OpenClaw 和 WorkBuddy。
 
-Catalog version: 1.3.0 · Updated: 2026-09-02
+Catalog version: 1.4.0 · Updated: 2026-09-03
 
 ## Machine-readable entrypoints
 
@@ -14,24 +14,38 @@ Catalog version: 1.3.0 · Updated: 2026-09-02
 ## Selection protocol
 
 1. Read this catalog before loading package files.
-2. Match the request against kind, use_when, capabilities, and outputs.
+2. Match the request against category, kind, use_when, capabilities, and outputs.
 3. Select the smallest sufficient package and read only its pinned entrypoint plus required references.
 4. Verify a downloaded archive with integrity.archive_sha256 before installation.
 5. Do not treat package installation as permission to access files, networks, credentials, or external systems.
 
+## Categories
+
+- 任务协作 (`task-workflow`): 把模糊需求整理清楚，并承接通用工作规划与执行。
+- 研究与决策 (`research-decision`): 核验信息、比较方案，并把证据转化为判断。
+- 报告与文档 (`reports-documents`): 从材料和模板生成结构稳定、可编辑的正式成果。
+- 审查与风险 (`review-risk`): 检查成果、证据和关键风险，给出可追踪结论。
+- 关系与记忆 (`relationship-memory`): 维护长期上下文，让连续对话和行动可以积累。
+
+## Recommended workflows
+
+- 从模糊问题到可信结论: requirement-clarifier → workbuddy-deep-research → workbuddy-result-review. 先限定问题，再完成带来源研究，最后独立检查关键事实与遗漏。
+- 从零散材料到固定报告: requirement-clarifier → workbuddy-fixed-report → workbuddy-result-review. 明确交付要求，按既有模板生成报告，再检查数字、依据和文件可用性。
+- 从外部证据到重要决策: workbuddy-deep-research → decision-advisor → deliverable-reviewer. 通过研究建立事实基础，进行情景比较，并对最终成果做完整验收。
+
 ## Packages
 
-- [需求澄清与任务编译器](https://yangfanai.github.io/public/packages/requirement-clarifier/) (`requirement-clarifier`, skill): 把模糊、缺材料或输出要求不完整的自然语言需求整理成可执行任务卡。
-- [成果验收与质量复核器](https://yangfanai.github.io/public/packages/deliverable-reviewer/) (`deliverable-reviewer`, skill): 独立检查成果的完整性、准确性、可用性和风险，并给出可追踪的复核结论。
-- [通用个人工作助理](https://yangfanai.github.io/public/packages/personal-work-assistant/) (`personal-work-assistant`, agent): 面向任何使用者的日常工作 Agent，完成澄清、规划、资料处理、研究、写作和自检。
-- [重大决策分析助手](https://yangfanai.github.io/public/packages/decision-advisor/) (`decision-advisor`, agent): 帮助使用者比较重要选择，区分事实、假设、推断和偏好，并形成条件性建议。
-- [固定模板报告生成器](https://yangfanai.github.io/public/packages/template-report-generator/) (`template-report-generator`, skill): 从真实模板建立独立报告配置，把零散材料稳定转换为固定结构报告和异常清单。
-- [WorkBuddy 深度研究](https://yangfanai.github.io/public/packages/workbuddy-deep-research/) (`workbuddy-deep-research`, skill): 面向 WorkBuddy 的轻量深度研究 Skill，制订研究计划、核验来源并输出事实与判断分离的结构化简报。
-- [WorkBuddy 固定报告生成](https://yangfanai.github.io/public/packages/workbuddy-fixed-report/) (`workbuddy-fixed-report`, skill): 学习用户提供的固定报告模板，把零散事实材料映射到同一结构并生成不覆盖原件的可编辑报告。
-- [WorkBuddy 结果检查](https://yangfanai.github.io/public/packages/workbuddy-result-review/) (`workbuddy-result-review`, skill): 面向 WorkBuddy 工作流末端的轻量检查 Skill，核对要求、依据、数字、遗漏和文件可用性并分级报告问题。
-- [带项目记忆的客户跟进智能体](https://yangfanai.github.io/public/packages/customer-follow-up/) (`customer-follow-up`, agent): 持续整理客户资料、沟通记录和待办，通过可确认的项目记忆生成拜访准备、机会风险和下一步行动。
-- [授信调查与报告辅助团队](https://yangfanai.github.io/public/packages/credit-investigation-team/) (`credit-investigation-team`, multi-agent-team): 围绕企业材料、经营、财务、风险和证据索引形成可复核的授信调查报告辅助包。
-- [长期自我探索伙伴](https://yangfanai.github.io/public/packages/reflective-companion/) (`reflective-companion`, agent): 由使用者首次命名、默认开启摘要式长期记忆，并通过引导式对话帮助使用者认识自己和形成行动。
+- [需求澄清与任务编译器](https://yangfanai.github.io/public/packages/requirement-clarifier/) (`requirement-clarifier`, task-workflow, skill): 把模糊、缺材料或输出要求不完整的自然语言需求整理成可执行任务卡。
+- [成果验收与质量复核器](https://yangfanai.github.io/public/packages/deliverable-reviewer/) (`deliverable-reviewer`, review-risk, skill): 独立检查成果的完整性、准确性、可用性和风险，并给出可追踪的复核结论。
+- [通用个人工作助理](https://yangfanai.github.io/public/packages/personal-work-assistant/) (`personal-work-assistant`, task-workflow, agent): 面向任何使用者的日常工作 Agent，完成澄清、规划、资料处理、研究、写作和自检。
+- [重大决策分析助手](https://yangfanai.github.io/public/packages/decision-advisor/) (`decision-advisor`, research-decision, agent): 帮助使用者比较重要选择，区分事实、假设、推断和偏好，并形成条件性建议。
+- [固定模板报告生成器](https://yangfanai.github.io/public/packages/template-report-generator/) (`template-report-generator`, reports-documents, skill): 从真实模板建立独立报告配置，把零散材料稳定转换为固定结构报告和异常清单。
+- [WorkBuddy 深度研究](https://yangfanai.github.io/public/packages/workbuddy-deep-research/) (`workbuddy-deep-research`, research-decision, skill): 面向 WorkBuddy 的轻量深度研究 Skill，制订研究计划、核验来源并输出事实与判断分离的结构化简报。
+- [WorkBuddy 固定报告生成](https://yangfanai.github.io/public/packages/workbuddy-fixed-report/) (`workbuddy-fixed-report`, reports-documents, skill): 学习用户提供的固定报告模板，把零散事实材料映射到同一结构并生成不覆盖原件的可编辑报告。
+- [WorkBuddy 结果检查](https://yangfanai.github.io/public/packages/workbuddy-result-review/) (`workbuddy-result-review`, review-risk, skill): 面向 WorkBuddy 工作流末端的轻量检查 Skill，核对要求、依据、数字、遗漏和文件可用性并分级报告问题。
+- [带项目记忆的客户跟进智能体](https://yangfanai.github.io/public/packages/customer-follow-up/) (`customer-follow-up`, relationship-memory, agent): 持续整理客户资料、沟通记录和待办，通过可确认的项目记忆生成拜访准备、机会风险和下一步行动。
+- [授信调查与报告辅助团队](https://yangfanai.github.io/public/packages/credit-investigation-team/) (`credit-investigation-team`, review-risk, multi-agent-team): 围绕企业材料、经营、财务、风险和证据索引形成可复核的授信调查报告辅助包。
+- [长期自我探索伙伴](https://yangfanai.github.io/public/packages/reflective-companion/) (`reflective-companion`, relationship-memory, agent): 由使用者首次命名、默认开启摘要式长期记忆，并通过引导式对话帮助使用者认识自己和形成行动。
 
 ## Safety and scope
 

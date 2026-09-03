@@ -54,6 +54,14 @@ class CatalogSchemaTests(unittest.TestCase):
         bad_install["packages"][0]["install"]["format"] = "tar"
         invalid_cases["bad install format"] = bad_install
 
+        bad_category = copy.deepcopy(self.catalog)
+        bad_category["packages"][0]["category"] = "unknown-category"
+        invalid_cases["bad category"] = bad_category
+
+        bad_workflow = copy.deepcopy(self.catalog)
+        bad_workflow["workflows"][0]["package_ids"] = ["requirement-clarifier"]
+        invalid_cases["bad workflow package"] = bad_workflow
+
         for label, instance in invalid_cases.items():
             with self.subTest(label=label):
                 self.assertTrue(self.module.validation_errors(instance, self.schema))

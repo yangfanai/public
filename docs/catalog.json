@@ -1,8 +1,8 @@
 {
   "$schema": "https://yangfanai.github.io/public/agent-catalog.schema.json",
-  "schema_version": "1.1",
-  "catalog_version": "1.3.0",
-  "updated_at": "2026-09-02",
+  "schema_version": "1.2",
+  "catalog_version": "1.4.0",
+  "updated_at": "2026-09-03",
   "catalog_id": "yangfanai-public-agent-catalog",
   "name": "Yangfan Public Agent Catalog",
   "language": "zh-CN",
@@ -26,16 +26,77 @@
   },
   "selection_protocol": [
     "Read this catalog before loading package files.",
-    "Match the request against kind, use_when, capabilities, and outputs.",
+    "Match the request against category, kind, use_when, capabilities, and outputs.",
     "Select the smallest sufficient package and read only its pinned entrypoint plus required references.",
     "Verify a downloaded archive with integrity.archive_sha256 before installation.",
     "Do not treat package installation as permission to access files, networks, credentials, or external systems."
+  ],
+  "categories": [
+    {
+      "id": "task-workflow",
+      "name_zh": "任务协作",
+      "summary": "把模糊需求整理清楚，并承接通用工作规划与执行。"
+    },
+    {
+      "id": "research-decision",
+      "name_zh": "研究与决策",
+      "summary": "核验信息、比较方案，并把证据转化为判断。"
+    },
+    {
+      "id": "reports-documents",
+      "name_zh": "报告与文档",
+      "summary": "从材料和模板生成结构稳定、可编辑的正式成果。"
+    },
+    {
+      "id": "review-risk",
+      "name_zh": "审查与风险",
+      "summary": "检查成果、证据和关键风险，给出可追踪结论。"
+    },
+    {
+      "id": "relationship-memory",
+      "name_zh": "关系与记忆",
+      "summary": "维护长期上下文，让连续对话和行动可以积累。"
+    }
+  ],
+  "workflows": [
+    {
+      "id": "research-to-answer",
+      "name_zh": "从模糊问题到可信结论",
+      "summary": "先限定问题，再完成带来源研究，最后独立检查关键事实与遗漏。",
+      "package_ids": [
+        "requirement-clarifier",
+        "workbuddy-deep-research",
+        "workbuddy-result-review"
+      ]
+    },
+    {
+      "id": "materials-to-report",
+      "name_zh": "从零散材料到固定报告",
+      "summary": "明确交付要求，按既有模板生成报告，再检查数字、依据和文件可用性。",
+      "package_ids": [
+        "requirement-clarifier",
+        "workbuddy-fixed-report",
+        "workbuddy-result-review"
+      ]
+    },
+    {
+      "id": "evidence-to-decision",
+      "name_zh": "从外部证据到重要决策",
+      "summary": "通过研究建立事实基础，进行情景比较，并对最终成果做完整验收。",
+      "package_ids": [
+        "workbuddy-deep-research",
+        "decision-advisor",
+        "deliverable-reviewer"
+      ]
+    }
   ],
   "packages": [
     {
       "id": "requirement-clarifier",
       "name_zh": "需求澄清与任务编译器",
       "kind": "skill",
+      "category": "task-workflow",
+      "positioning": "任务入口 · 跨平台",
       "version": "1.0.0",
       "license": "MIT",
       "summary": "把模糊、缺材料或输出要求不完整的自然语言需求整理成可执行任务卡。",
@@ -93,6 +154,8 @@
       "id": "deliverable-reviewer",
       "name_zh": "成果验收与质量复核器",
       "kind": "skill",
+      "category": "review-risk",
+      "positioning": "完整验收 · 跨平台",
       "version": "1.0.0",
       "license": "MIT",
       "summary": "独立检查成果的完整性、准确性、可用性和风险，并给出可追踪的复核结论。",
@@ -150,6 +213,8 @@
       "id": "personal-work-assistant",
       "name_zh": "通用个人工作助理",
       "kind": "agent",
+      "category": "task-workflow",
+      "positioning": "通用助理 · 长期使用",
       "version": "1.0.0",
       "license": "MIT",
       "summary": "面向任何使用者的日常工作 Agent，完成澄清、规划、资料处理、研究、写作和自检。",
@@ -208,6 +273,8 @@
       "id": "decision-advisor",
       "name_zh": "重大决策分析助手",
       "kind": "agent",
+      "category": "research-decision",
+      "positioning": "高影响决策 · 情景分析",
       "version": "1.0.0",
       "license": "MIT",
       "summary": "帮助使用者比较重要选择，区分事实、假设、推断和偏好，并形成条件性建议。",
@@ -266,6 +333,8 @@
       "id": "template-report-generator",
       "name_zh": "固定模板报告生成器",
       "kind": "skill",
+      "category": "reports-documents",
+      "positioning": "确定性生成 · 强校验",
       "version": "1.0.0",
       "license": "MIT",
       "summary": "从真实模板建立独立报告配置，把零散材料稳定转换为固定结构报告和异常清单。",
@@ -325,6 +394,8 @@
       "id": "workbuddy-deep-research",
       "name_zh": "WorkBuddy 深度研究",
       "kind": "skill",
+      "category": "research-decision",
+      "positioning": "WorkBuddy · 联网研究",
       "version": "1.0.0",
       "license": "MIT",
       "summary": "面向 WorkBuddy 的轻量深度研究 Skill，制订研究计划、核验来源并输出事实与判断分离的结构化简报。",
@@ -383,6 +454,8 @@
       "id": "workbuddy-fixed-report",
       "name_zh": "WorkBuddy 固定报告生成",
       "kind": "skill",
+      "category": "reports-documents",
+      "positioning": "WorkBuddy · 轻量生成",
       "version": "1.0.0",
       "license": "MIT",
       "summary": "学习用户提供的固定报告模板，把零散事实材料映射到同一结构并生成不覆盖原件的可编辑报告。",
@@ -441,6 +514,8 @@
       "id": "workbuddy-result-review",
       "name_zh": "WorkBuddy 结果检查",
       "kind": "skill",
+      "category": "review-risk",
+      "positioning": "WorkBuddy · 快速检查",
       "version": "1.0.0",
       "license": "MIT",
       "summary": "面向 WorkBuddy 工作流末端的轻量检查 Skill，核对要求、依据、数字、遗漏和文件可用性并分级报告问题。",
@@ -500,6 +575,8 @@
       "id": "customer-follow-up",
       "name_zh": "带项目记忆的客户跟进智能体",
       "kind": "agent",
+      "category": "relationship-memory",
+      "positioning": "长期记忆 · 客户管理",
       "version": "1.0.0",
       "license": "MIT",
       "summary": "持续整理客户资料、沟通记录和待办，通过可确认的项目记忆生成拜访准备、机会风险和下一步行动。",
@@ -560,6 +637,8 @@
       "id": "credit-investigation-team",
       "name_zh": "授信调查与报告辅助团队",
       "kind": "multi-agent-team",
+      "category": "review-risk",
+      "positioning": "专业场景 · 多智能体",
       "version": "1.0.0",
       "license": "MIT",
       "summary": "围绕企业材料、经营、财务、风险和证据索引形成可复核的授信调查报告辅助包。",
@@ -620,6 +699,8 @@
       "id": "reflective-companion",
       "name_zh": "长期自我探索伙伴",
       "kind": "agent",
+      "category": "relationship-memory",
+      "positioning": "长期记忆 · 自我探索",
       "version": "1.0.0",
       "license": "MIT",
       "summary": "由使用者首次命名、默认开启摘要式长期记忆，并通过引导式对话帮助使用者认识自己和形成行动。",

@@ -131,6 +131,13 @@ class SuiteContractTests(unittest.TestCase):
         rendered = builder.render_card(catalog["packages"][0], 17)
         self.assertIn('<span class="catalog-index">17</span>', rendered)
         self.assertIn('class="validation-badge">已校验', rendered)
+        self.assertIn('data-category="task-workflow"', rendered)
+        self.assertIn("任务入口 · 跨平台", rendered)
+        category_filters = builder.render_category_filters(catalog)
+        self.assertIn('data-category="all"', category_filters)
+        self.assertIn("关系与记忆", category_filters)
+        workflows = builder.render_workflows(catalog)
+        self.assertIn("从模糊问题到可信结论", workflows)
         versioned = builder.version_static_assets(
             '<link href="./styles.css"><script src="./app.js"></script>', catalog
         )
@@ -141,7 +148,13 @@ class SuiteContractTests(unittest.TestCase):
     def test_catalog_builder_rejects_unsafe_package_ids(self):
         builder = load_catalog_builder()
         with self.assertRaisesRegex(ValueError, "unsafe package id"):
-            builder.validate_build_input({"packages": [{"id": "../escape"}]})
+            builder.validate_build_input(
+                {
+                    "categories": [{"id": "task-workflow"}],
+                    "workflows": [],
+                    "packages": [{"id": "../escape"}],
+                }
+            )
         with tempfile.TemporaryDirectory() as temp:
             with self.assertRaisesRegex(ValueError, "escapes generated root"):
                 builder.safe_package_directory(Path(temp), "../escape")
@@ -212,11 +225,12 @@ class SuiteContractTests(unittest.TestCase):
         entries = {entry["id"]: entry for entry in catalog["packages"]}
         self.assertEqual(set(validator.package_ids()), set(entries))
         self.assertEqual("yangfanai/public", catalog["repository"])
-        self.assertEqual("1.1", catalog["schema_version"])
+        self.assertEqual("1.2", catalog["schema_version"])
         self.assertEqual(catalog["schema_url"], catalog["$schema"])
         self.assertFalse(catalog["security"]["download_grants_permissions"])
         self.assertEqual(f"v{(ROOT / 'VERSION').read_text().strip()}", catalog["release_tag"])
         for package_id, entry in entries.items():
+            self.assertIn(entry["category"], {category["id"] for category in catalog["categories"]})
             self.assertEqual(
                 f"https://yangfanai.github.io/public/packages/{package_id}/",
                 entry["links"]["page"],
@@ -238,7 +252,9 @@ class SuiteContractTests(unittest.TestCase):
         html = (ROOT / "docs" / "index.html").read_text()
         app = (ROOT / "docs" / "app.js").read_text()
         self.assertNotIn("fetch(", app)
-        self.assertIn("const PAGE_SIZE = 9", app)
+        self.assertIn("const PAGE_SIZE = 24", app)
+        self.assertIn("matchesCategory", app)
+        self.assertIn("resetCatalogFilters", app)
         self.assertIn('#load-more', app)
         self.assertIn('./favicon.svg', html)
         self.assertIn("./agent-catalog.json", html)
@@ -250,8 +266,13 @@ class SuiteContractTests(unittest.TestCase):
         self.assertIn("https://yangfanai.github.io/public/", html)
         for entry in canonical["packages"]:
             self.assertIn(f'id="{entry["id"]}"', html)
+            self.assertIn(f'data-category="{entry["category"]}"', html)
             self.assertIn(entry["summary"], html)
             self.assertIn(entry["links"]["entrypoint_raw_pinned"], html)
+        for category in canonical["categories"]:
+            self.assertIn(category["name_zh"], html)
+        for workflow in canonical["workflows"]:
+            self.assertIn(workflow["name_zh"], html)
 
     def test_agent_discovery_artifacts_cover_every_package(self):
         catalog = json.loads((ROOT / "agent-catalog.json").read_text())

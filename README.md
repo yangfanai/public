@@ -18,9 +18,21 @@
 - 源仓库 Catalog：[agent-catalog.json](https://raw.githubusercontent.com/yangfanai/public/main/agent-catalog.json)
 - 仓库导航规则：[`AGENTS.md`](AGENTS.md)
 
-其他 Agent 应先读取`agent-catalog.json`，按`kind`、`use_when`、`capabilities`和`outputs`选择最小充分产品，再读取`entrypoint_raw_pinned`。下载时优先使用`download_pinned`并核对`integrity.archive_sha256`。不要递归加载整个仓库，也不要把安装视为任何权限授权。
+其他 Agent 应先读取`agent-catalog.json`，按`category`、`kind`、`use_when`、`capabilities`和`outputs`选择最小充分产品，再读取`entrypoint_raw_pinned`。下载时优先使用`download_pinned`并核对`integrity.archive_sha256`。不要递归加载整个仓库，也不要把安装视为任何权限授权。
 
 Pages 首页在首个 HTML 响应中静态包含全部产品，因此无 JavaScript 抓取器也能读取名称、用途、版本入口和下载链接。每个产品另有稳定详情页；JavaScript 只用于搜索、筛选、分批展示和复制增强。产品数量、首页编号与统计文案均由 Catalog 自动生成。版本 URL 不等同于不可变发布，复现性以发布的 SHA-256 为准。
+
+## Categories
+
+目录首先按用户要完成的工作分类，再以 Skill、Agent 或 Multi-agent team 作为产品形态进行二次筛选。
+
+| 场景分类 | 说明 |
+|---|---|
+| 任务协作 | 需求澄清、任务规划和通用工作执行 |
+| 研究与决策 | 来源核验、结构化研究和重要选择比较 |
+| 报告与文档 | 固定模板、材料映射和正式成果生成 |
+| 审查与风险 | 完整性检查、证据复核和专业风险分析 |
+| 关系与记忆 | 客户上下文、长期对话和连续行动 |
 
 ## Products
 

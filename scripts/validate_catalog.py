@@ -49,6 +49,8 @@ def validate() -> list[str]:
         "release_url",
         "release_tag",
         "selection_protocol",
+        "categories",
+        "workflows",
         "security",
         "packages",
     ):
@@ -64,7 +66,7 @@ def validate() -> list[str]:
         errors.append("schema_url mismatch")
     if catalog.get("$schema") != catalog.get("schema_url"):
         errors.append("$schema must match schema_url")
-    if catalog.get("schema_version") != "1.1":
+    if catalog.get("schema_version") != "1.2":
         errors.append("unsupported schema_version")
     expected_release_tag = f"v{VERSION_PATH.read_text(encoding='utf-8').strip()}"
     if catalog.get("release_tag") != expected_release_tag:
@@ -77,6 +79,12 @@ def validate() -> list[str]:
     if not isinstance(entries, list):
         return errors + ["packages must be an array"]
     expected_ids = set(package_ids())
+    categories = catalog.get("categories", [])
+    category_ids = {
+        category.get("id") for category in categories if isinstance(category, dict) and category.get("id")
+    }
+    if len(category_ids) != len(categories):
+        errors.append("category ids must be present and unique")
     seen: set[str] = set()
     for entry in entries:
         if not isinstance(entry, dict):
@@ -93,6 +101,8 @@ def validate() -> list[str]:
         for field in (
             "name_zh",
             "kind",
+            "category",
+            "positioning",
             "version",
             "license",
             "summary",
@@ -107,6 +117,8 @@ def validate() -> list[str]:
         ):
             if not entry.get(field):
                 errors.append(f"{package_id}: missing {field}")
+        if entry.get("category") not in category_ids:
+            errors.append(f"{package_id}: unknown category")
         if entry.get("version") != read_version(package_dir):
             errors.append(f"{package_id}: version mismatch")
         for relative in ("SKILL.md", "README.md", "package.yaml"):
@@ -148,6 +160,18 @@ def validate() -> list[str]:
         errors.append(f"catalog missing packages: {sorted(missing)}")
     if extra:
         errors.append(f"catalog has extra packages: {sorted(extra)}")
+
+    workflow_ids: set[str] = set()
+    for workflow in catalog.get("workflows", []):
+        if not isinstance(workflow, dict) or not workflow.get("id"):
+            errors.append("workflow must be an object with an id")
+            continue
+        if workflow["id"] in workflow_ids:
+            errors.append(f"duplicate workflow id: {workflow['id']}")
+        workflow_ids.add(workflow["id"])
+        workflow_packages = workflow.get("package_ids", [])
+        if len(workflow_packages) < 2 or not set(workflow_packages) <= seen:
+            errors.append(f"{workflow['id']}: invalid workflow packages")
 
     for pages_catalog_path in PAGES_CATALOGS:
         if not pages_catalog_path.is_file():
